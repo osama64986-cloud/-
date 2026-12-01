@@ -660,7 +660,9 @@ function canOpus() {
 }
 function loadManifest() {
   if (!manifestP) {
-    manifestP = fetch(new URL('manifest.json', AUDIO_BASE)).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((m) => {
+    // the single-file build has no audio files: skip the request, use procedural sounds
+    const noFiles = !!globalThis.__MIRROR_FILES;
+    manifestP = (noFiles ? Promise.resolve(null) : fetch(new URL('manifest.json', AUDIO_BASE))).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((m) => {
       const ok = (x) => x && typeof x === 'object' && !Array.isArray(x);
       manifest = ok(m) ? { sfx: ok(m.sfx) ? m.sfx : {}, music: ok(m.music) ? m.music : {}, layers: ok(m.layers) ? m.layers : {} } : { sfx: {}, music: {}, layers: {} };
       return manifest;

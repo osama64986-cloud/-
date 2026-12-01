@@ -19,6 +19,9 @@ function dataBase() {
 }
 
 async function getJSON(path, fallback) {
+  // single-file build (tools/build_single.mjs) embeds the data files
+  const pre = globalThis.__MIRROR_FILES;
+  if (pre && Object.prototype.hasOwnProperty.call(pre, path)) return structuredClone(pre[path]);
   try {
     const r = await fetch(path, { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status + ' ' + path);
@@ -45,6 +48,8 @@ async function loadData(base) {
 
 /** Optional modules from other builders: never let them crash the game. */
 async function optional(path) {
+  const pre = globalThis.__MIRROR_MODULES;
+  if (pre) return pre[path] || null;
   try { return await import(path); } catch (e) { console.warn('optional module missing', path); return null; }
 }
 
@@ -58,7 +63,7 @@ function addStylesheet(href) {
 async function boot() {
   const data = await loadData(dataBase());
   const [art, audioMod] = await Promise.all([optional('./art.js'), optional('./audio.js')]);
-  if (art) addStylesheet('css/art.css');
+  if (art && !globalThis.__MIRROR_MODULES) addStylesheet('css/art.css');
   const audio = audioMod?.audio || SILENT;
 
   let storage = null;
