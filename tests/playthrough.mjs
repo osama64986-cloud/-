@@ -348,4 +348,4 @@ try {
   server.close();
 }
 if (failures.length) { failures.forEach((f) => console.log('FAIL ' + f)); console.log('PLAYTHROUGH FAIL'); process.exit(1); }
-console.log(`PLAYTHROUGH OK: ${endings.length} endings, no console errors, no dialogs`);
+console.log(`PLAYTHROUGH OK: ${endings.length} endings reachable${quick ? " (quick: one per viewport)" : ""}, no console errors, no dialogs`);
