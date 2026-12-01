@@ -97,6 +97,7 @@ button { font: inherit; color: inherit; }
   position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
   background: linear-gradient(#0a1424, var(--bg)); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px;
 }
+.panel > * { flex-shrink: 0; }
 
 /* landscape / desktop: scene fills the screen, panel floats at the bottom */
 @media (orientation: landscape) and (min-aspect-ratio: 5/4) {
