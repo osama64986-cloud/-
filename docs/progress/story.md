@@ -1,24 +1,18 @@
 # Story builder progress
 
-## Done
-- (nothing yet) — read SPEC, plans, registry, scenes.
+## Status: COMPLETE — `node tools/validate.mjs` prints OK.
 
-## Method
-- Chapters are written in a compact text format in `docs/story_src/<id>.txt` and converted to JSON with
-  `python3 tools/story_build.py` (writes data/chapters/*.json and data/endings.json). Format documented at top of that script.
-- Validate: `node tools/validate.mjs --partial`.
+## Files
+- docs/STORY_BIBLE.md (tone, characters, beats, clue table, code answers, endings)
+- data/characters.json, data/clues.json
+- docs/story_src/{ch1,ch2,ch3,ch4,collapse,ch5,ch6,endings}.txt → `python3 tools/story_build.py` → data/chapters/*.json, data/endings.json
+  (format documented at top of tools/story_build.py; `%survivors` macro sets stage to the living).
 
-## Next
-- docs/STORY_BIBLE.md, characters.json, clues.json, then ch1 → ch6, collapse, endings.
+## Checks done
+- Path simulation (scratch script, not committed): careful path gets 12/12 clues and convince unlocks (layla 100, hashim 90);
+  careless path (expose Layla, panel, door shut, accuse Karim, vote Layla, recoil, skip logs) → avg trust 10 → forced copy;
+  careless + vote Yusuf → ally with trust.yusuf 5 → betrayed copy. No dead character speaks/stands after death; Guardian never
+  speaks with Yusuf on stage before ch5.
 
-## Log
-- STORY_BIBLE.md, characters.json, clues.json written.
-- ch1 done (docs/story_src/ch1.txt → data/chapters/ch1.json). Clues 1, 11. Flags first_ally, human_answer, yusuf_self_aware=false.
-- ch2 done: clues 1(backup),10,4,2; flags layla_secret_public, oxygen_for_layla, saw_code_note, read_report. Codes 1103, wires.
-- ch3 done: clues 6 (order puzzle), 3 (slip), 5 (slip); flags door_opened, accused_karim, observer6_seen, saw_karim_card. Code 0612.
-- ch4 done: clues 11(backup), 9, 8 (code 1402), 4/5 backups; vote flags voted, wrong_vote_death, kill; yusuf_locked_out, vote_failed.
-- converter: `%survivors extra` macro (may follow a `= label` line) sets stage to living layla/karim/hashim.
-- collapse done: clue 7, yusuf_self_aware=true; helper scene by who is alive.
-- ch5 done: clue 12 (plaque + backup at mirror door), read_all_logs true/false, code 1771.
-- ch6 done: memory callbacks to every decision, wires(5), final_choice + convince lock, resolve node c6_resolve.
-- NEXT: docs/story_src/endings.txt (5 endings), then full validate, then path simulation check.
+## Next (if anyone resumes)
+- Optional polish only: balance (true ending is fairly forgiving), proofreading.

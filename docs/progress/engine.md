@@ -3,12 +3,16 @@
 ## Done
 - Font: assets/fonts/noto-naskh-arabic-arabic-{400,700}-normal.woff2 + OFL.txt.
 - Pure logic: js/state.js, js/conditions.js, js/endings.js, js/save.js, js/dialogue.js (buildData/enterNode/transition + DialogueRunner).
-- DOM: index.html, css/style.css, js/ui.js, js/puzzles.js, js/main.js.
-- Fixtures: tests/fixtures (ch1, ch5, ch6, endings, clues, characters). `?data=tests/fixtures` loads them.
-- Tests: `node --test tests/` (engine.test.mjs, save.test.mjs via tests/index.js), `node tests/sim.mjs [data|tests/fixtures]`.
+- DOM: index.html, css/style.css, js/ui.js, js/puzzles.js, js/main.js. art.js/audio.js are optional dynamic imports.
+- Fixtures: tests/fixtures. `index.html?data=tests/fixtures` loads them (only allowed alternative to `data`).
+- Tests:
+  - `node --test tests/` (engine.test.mjs + save.test.mjs, loaded by tests/index.js because Node 22 cannot take a directory)
+  - `node tests/sim.mjs [data|tests/fixtures]` — proves all 5 endings (+ copy forced/betrayed) reachable, prints paths
+  - `node tests/playthrough.mjs [data|tests/fixtures] [--quick]` — Playwright, 4 viewports, screenshots in scratchpad/shots (override with SHOTS=dir)
+- Test hooks: body[data-step], body[data-wait], body[data-node], body[data-ready] (read by playthrough).
 
-## Next
-- tests/playthrough.mjs (Playwright), screenshots, layout fixes.
+## Next / ideas
+- Run playthrough on real data after each story change.
 
 ## Decisions
-- see DECISIONS.md (engine section).
+- DECISIONS.md items 8–17.

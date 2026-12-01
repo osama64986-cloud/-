@@ -10,3 +10,20 @@
 6. **التصويت على يوسف** إذا نجح (8 أدلة أو أكثر): ينطرد من الصالة وما يموت، ويرجع بالانهيار.
 7. **الرسوم والأصوات** مولّدة بالكود (SVG و Web Audio). إذا انضافت ملفات حقيقية بـ `assets/audio` تُستخدم تلقائياً.
 8. **الصوت هجين:** 17 مؤثر صوتي + موسيقى القائمة والأجواء + طبقة «deep» ملفات حقيقية (CC0 وواحد CC-BY) من opengameart.org، والباقي (11 مقطع موسيقى، 10 مؤثرات، أصوات الشخصيات، صوت الحارس، طبقة الأكسجين) مولّد بالكود. المصادر بـ `assets/audio/CREDITS.md`.
+
+## Story requests
+- Code puzzle answers are written in dialogue with Arabic-Indic digits (١٧٠٩ = 1709). The keypad should show Arabic-Indic digit labels (٠–٩) mapped to 0–9 so the player sees the same digits as in the story.
+- Story sources are compact scripts in `docs/story_src/*.txt`, compiled by `python3 tools/story_build.py` into `data/chapters/*.json` and `data/endings.json`. Edit the .txt and rebuild, or edit the JSON directly (the JSON is the shipped truth).
+- In copy, after Yusuf takes the player's face, his last lines use speaker `player` on purpose (the name box shows the player's name).
+
+## قرارات المحرك (Engine)
+8. **القيم الابتدائية:** الثقة 50 لكل شخصية، الشك 0. الاسم الافتراضي «آدم». الاسم: 16 حرفاً كحد أقصى، تُحذف رموز التحكم والاتجاه و `< > { }`.
+9. **الرجوع للاستكشاف (`back`):** يرجع لغرفة الاستكشاف بدون إعادة التأثيرات أو المؤثرات الصوتية أو نص العقدة (نفس الزيارة)، لكن يعيد مشهدها وإضاءتها.
+10. **`min_seen`:** إذا ما محدد = كل النقاط الظاهرة. ويُقص للعدد الممكن فعلاً حتى ما يعلق اللاعب أبداً.
+11. **الزلة:** النص يبقى على الشاشة حتى تنتهي نافذة الزلة (ما يقدر اللاعب يتخطاها بالغلط).
+12. **الأكسجين** يستمر أثناء الألغاز والاستكشاف، ويتوقف فقط عند فتح القوائم أو بطاقة عنوان الفصل. يُحفظ الوقت المتبقي.
+13. **قاعدة النسخة الإجبارية** تُفحص عند الانتقال إلى `ch6` (أي من الفصل الخامس). إذا ما في فصل بعدي ولا عقدة `ending` → يُحلّ المصير بـ EndingResolver.
+14. **اختيار نهائي غير معروف** → نهاية «الصمت» (احتياط فقط، ما يصير بالقصة).
+15. **الأرقام بالواجهة** هندية (٠–٩)، ولوحة الرموز تقارن بالأرقام العادية المخزنة بالبيانات.
+16. **بعد الوصول لنهاية** يُمسح الحفظ التلقائي (زر «متابعة» يتعطل)؛ الخانات اليدوية تبقى.
+17. **الاختبار على بيانات تجريبية:** `index.html?data=tests/fixtures` (المسار الوحيد المسموح غير `data`).

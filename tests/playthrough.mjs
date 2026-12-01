@@ -151,7 +151,9 @@ async function playPath(page, path, opts) {
       continue;
     }
     if (st.wait === 'say' || st.wait === 'slip') {
-      await snap(st.wait === 'slip' ? 'slip' : node?.speaker === 'guardian' ? 'guardian' : 'say');
+      const sayShot = st.wait === 'slip' ? 'slip' : node?.speaker === 'guardian' ? 'guardian' : 'say';
+      if (!opts.shots.has(sayShot)) await sleep(900);     // let the scene fade in and some text type
+      await snap(sayShot);
       if (await page.locator('#oxygen:not([hidden])').count()) await snap('oxygen');
       if (st.wait === 'slip') {
         if (!want || want.id !== nodeId || want.action.kind !== 'slip') throw new Error(`path mismatch at slip ${nodeId}`);
@@ -190,7 +192,7 @@ async function playPath(page, path, opts) {
     } else if (st.wait === 'explore') {
       await snap('explore');
       if (a.kind === 'exit') await page.click('#choices .choice.exit');
-      else if (opts.useHotspots && await page.locator(`#hotspots .hotspot[data-obj="${a.obj}"]`).isVisible()) await page.click(`#hotspots .hotspot[data-obj="${a.obj}"]`);
+      else if (opts.useHotspots && await hotspotClickable(page, a.obj)) await page.click(`#hotspots .hotspot[data-obj="${a.obj}"]`);
       else {
         const name = data.scenes[node.scene].objects[a.obj].name;
         await page.locator('#choices .choice.spot', { hasText: name }).first().click();
@@ -198,6 +200,17 @@ async function playPath(page, path, opts) {
     } else throw new Error('unexpected wait ' + st.wait);
   }
   throw new Error('playthrough did not end');
+}
+
+/** True when the hotspot is shown and is the top element at its center (not covered by another hotspot/panel). */
+function hotspotClickable(page, obj) {
+  return page.evaluate((o) => {
+    const h = document.querySelector(`#hotspots .hotspot[data-obj="${o}"]`);
+    if (!h || h.hidden) return false;
+    const r = h.getBoundingClientRect();
+    const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return !!top && h.contains(top);
+  }, obj);
 }
 
 async function checkLayout(page, tag) {

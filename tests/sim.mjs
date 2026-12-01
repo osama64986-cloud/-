@@ -113,7 +113,12 @@ function search(data, { maxStates, exclude, bucket, score, perNode }, acc) {
       try { r = transition(data, st2, id, a); } catch (e) { acc.deadEnds.add(`${id}: ${e.message}`); continue; }
       const label = describe(data, id, a);
       const link = { parent: here, label, step: { id, action: a, label } };
-      if (r.end) { if (!acc.found[r.end]) acc.found[r.end] = pathOf(link); continue; }
+      if (r.end) {
+        if (!acc.found[r.end]) acc.found[r.end] = pathOf(link);
+        if (r.end === 'copy' && st2.flags.betrayed === true && !acc.variants.copy_betrayed) acc.variants.copy_betrayed = pathOf(link);
+        if (r.end === 'copy' && st2.flags.betrayed !== true && !acc.variants.copy_forced) acc.variants.copy_forced = pathOf(link);
+        continue;
+      }
       if (r.stop) { acc.deadEnds.add(id); continue; }
       if (r.to && data.nodes.has(r.to)) acc.nodesSeen.add(r.to);
       const depth = item.depth + 1;
@@ -140,8 +145,8 @@ const OBJECTIVES = [
  * exclude: action kinds to skip (the UI playthrough excludes 'expire' to avoid waiting for real oxygen timers).
  */
 export function simulate(data, { maxStates = 150000, exclude = [], perNode = 40 } = {}) {
-  const acc = { found: {}, nodesSeen: new Set(), deadEnds: new Set(), visited: 0, capped: false };
-  const done = () => ENDING_IDS.every((e) => acc.found[e]);
+  const acc = { found: {}, variants: {}, nodesSeen: new Set(), deadEnds: new Set(), visited: 0, capped: false };
+  const done = () => ENDING_IDS.every((e) => acc.found[e]) && acc.variants.copy_betrayed && acc.variants.copy_forced;
   search(data, { maxStates, exclude, bucket: 1, score: null, perNode: 0 }, acc);
   if (!done() && acc.capped) {
     for (const score of OBJECTIVES) {
@@ -151,10 +156,14 @@ export function simulate(data, { maxStates = 150000, exclude = [], perNode = 40 
       }
       if (done()) break;
     }
-    search(data, { maxStates, exclude, bucket: 10, score: null, perNode: 8 }, acc);  // breadth for node coverage
+    // coverage passes: breadth, then seeded random priorities for variety
+    search(data, { maxStates, exclude, bucket: 10, score: null, perNode: 8 }, acc);
+    let seed = 12345;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    for (let i = 0; i < 3; i++) search(data, { maxStates: maxStates / 3, exclude, bucket: 10, score: () => rnd() * 1000, perNode: 12 }, acc);
   }
   const unvisitedNodes = [...data.nodes.keys()].filter((id) => !acc.nodesSeen.has(id));
-  return { found: acc.found, visited: acc.visited, deadEnds: [...acc.deadEnds], unvisitedNodes, capped: acc.capped };
+  return { found: acc.found, variants: acc.variants, visited: acc.visited, deadEnds: [...acc.deadEnds], unvisitedNodes, capped: acc.capped };
 }
 
 // CLI
@@ -170,6 +179,10 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       console.log(`\nREACHABLE ${e} (${r.found[e].length} قرار):`);
       r.found[e].forEach((s) => console.log('   ' + s.label));
     } else console.log(`\nUNREACHABLE ${e}`);
+  }
+  for (const v of ['copy_forced', 'copy_betrayed']) {
+    if (r.variants[v]) { console.log(`\nREACHABLE ${v} (${r.variants[v].length} قرار), آخر القرارات:`); r.variants[v].slice(-3).forEach((s) => console.log('   ' + s.label)); }
+    else console.log(`\nWARN ${v} not found`);
   }
   if (r.deadEnds.length) console.log('\nDEAD ENDS:', r.deadEnds.join(', '));
   if (r.unvisitedNodes.length) console.log('\nNEVER VISITED:', r.unvisitedNodes.slice(0, 50).join(', '));

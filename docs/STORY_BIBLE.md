@@ -157,14 +157,15 @@ confirms and protects him. Yusuf: there is a voice in this station that knows me
 | ch3 sealed door panel | **0612** | Karim: "السادس من الشهر الثاني عشر... ٠٦١٢" |
 | ch4 security archive | **1402** | Hashim: "الرابع عشر من الشهر الثاني" |
 | ch5 mirror room | **1771** | dark-section plaque "١٧ — ٧١" |
-Other puzzles: ch2 wires (4 pairs), ch3 order (timeline), ch6 wires (5 pairs) / order (core sequence).
+Other puzzles: ch2 wires (4 pairs), ch3 order (timeline of Guardian broadcasts vs Yusuf's entrances), ch6 wires (5 pairs, manual control of the core).
 Digits in text are Arabic-Indic; the keypad's digits map 0–9.
 
 ## 7. The eight decisions (flags)
 1 `first_ally` yusuf|karim (ch1) · 2 `layla_secret_public` (ch2) · 3 `oxygen_for_layla` (ch2) · 4 `door_opened` (ch3) ·
 5 `accused_karim` (ch3) · 6 `voted` + `wrong_vote_death` (ch4) · 7 `read_all_logs` (ch5) · 8 `final_choice` (ch6) ·
 layer `yusuf_self_aware` (false in ch1 start, true in collapse). Extra story flags: `human_answer`, `saw_code_note`,
-`read_report`, `yusuf_locked_out`, `vote_failed`, `observer6_seen`.
+`read_report`, `saw_vial`, `saw_pod_note`, `saw_karim_card`, `saw_plaque`, `yusuf_locked_out`, `vote_failed`,
+`observer6_seen`, `manual_control`. `betrayed` is set by the EndingResolver (SPEC §10.3).
 
 Trust guidance: trust starts at 50. Kind/brave choices +5..+15, cold/cruel choices −5..−25. The true-ending path
 (saving Layla, protecting her, supporting Karim's open door, listening to Hashim, reading all logs) reaches

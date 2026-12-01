@@ -103,10 +103,10 @@ button { font: inherit; color: inherit; }
   #scene-wrap { position: absolute; inset: 0; height: auto; }
   .panel {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: min(100%, 1000px); max-height: 58%; background: var(--panel); border: 1px solid var(--line);
+    width: min(100%, 1000px); max-height: 58%; background: var(--panel); z-index: 8; border: 1px solid var(--line);
     border-bottom: 0; border-radius: 16px 16px 0 0; box-shadow: 0 -8px 40px rgba(0, 0, 0, .5);
   }
-  .stage { bottom: 30%; }
+  .stage { bottom: 24%; height: 68%; }
 }
 
 /* scene fallbacks when js/art.js is missing */
@@ -188,7 +188,7 @@ button { font: inherit; color: inherit; }
 @keyframes blink { 50% { opacity: .45; } }
 
 .toast {
-  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 7; max-width: 92%;
+  position: absolute; top: 54px; left: 50%; transform: translateX(-50%); z-index: 7; max-width: 92%; width: max-content;
   padding: 6px 16px; border-radius: 10px; background: rgba(8, 20, 28, .92); border: 1px solid var(--green-dim); color: var(--green);
   font-size: .9em; text-align: center;
 }

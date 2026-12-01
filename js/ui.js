@@ -483,7 +483,11 @@ export class UI {
   /** Stage characters (dimmed) + the current speaker (lit). */
   renderStage(state, node) {
     const stage = $('#stage');
-    const speaker = node.speaker;
+    // a node without text (e.g. a bare choice) keeps the previous speaker lit, matching the line still on screen
+    const speaker = node.text ? (node.speaker || 'narrator') : (node.speaker || this.lastSpeaker);
+    this.lastSpeaker = speaker;
+    const expr0 = node.text || node.speaker ? node.expr : this.lastExpr;
+    this.lastExpr = expr0;
     const chars = this.data.registry.characters;
     const list = state.stage.filter((c) => chars.includes(c));
     const speaking = chars.includes(speaker) ? speaker : null;
@@ -493,7 +497,7 @@ export class UI {
     list.forEach((c, i) => {
       let p = stage.querySelector(`[data-char="${c}"]`);
       const dim = c !== speaking;
-      const expr = c === speaking ? (node.expr || 'neutral') : 'neutral';
+      const expr = c === speaking ? (expr0 || 'neutral') : 'neutral';
       const key = c + '|' + expr + '|' + dim;
       if (!p) { p = document.createElement('div'); p.className = 'portrait'; p.dataset.char = c; stage.append(p); }
       if (p.dataset.key !== key) {
@@ -536,24 +540,26 @@ export class UI {
     });
   }
 
-  /** Position hotspots with the same slice scaling as the SVG; clamp ones cropped off-screen back into view. */
+  /**
+   * Position hotspots with the same slice scaling as the SVG. Objects cropped mostly off-screen (narrow phones)
+   * are hidden: the spot list under the dialogue always offers every spot. Smaller rects sit on top of bigger ones
+   * (e.g. a door window inside a door).
+   */
   layoutHotspots() {
     if (!this.spots) return;
     const scene = $('#scene');
     const bw = scene.clientWidth, bh = scene.clientHeight;
     if (!bw || !bh) return;
-    const MIN = 40;
     $('#hotspots').querySelectorAll('.hotspot').forEach((h) => {
       const s = this.spots.find((x) => x.obj === h.dataset.obj);
       if (!s?.rect) return;
-      let { left, top, width, height } = sliceMap(s.rect, bw, bh);
-      width = Math.max(width, MIN); height = Math.max(height, MIN);
-      // keep at least a MIN-sized part visible
-      left = Math.min(Math.max(left, -width + MIN), bw - MIN);
-      top = Math.min(Math.max(top, -height + MIN), bh - MIN);
+      const { left, top, width, height } = sliceMap(s.rect, bw, bh);
       const l = Math.max(0, left), t = Math.max(0, top);
       const w = Math.min(bw, left + width) - l, hgt = Math.min(bh, top + height) - t;
-      Object.assign(h.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: hgt + 'px' });
+      const visible = w > 0 && hgt > 0 ? (w * hgt) / (width * height) : 0;
+      h.hidden = visible < 0.4 || w < 24 || hgt < 24;
+      Object.assign(h.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: hgt + 'px',
+        zIndex: String(Math.max(1, 1000 - Math.round(Math.sqrt(s.rect[2] * s.rect[3]) / 2))) });
     });
   }
 
