@@ -113,10 +113,14 @@ def arrow(head):
 def compile_blocks(blocks, book):
     pending_links = []  # node ids that fall through
     for blk in blocks:
+        mlabel = None
+        if blk[0].startswith('= ') and len(blk) > 1 and blk[1].startswith('%survivors'):
+            mlabel = book.rid(blk[0][2:]); blk = blk[1:]
         if blk[0].startswith('%survivors'):
             extra = blk[0].split()[1:]
             base = f'{book.prefix}_sv{book.n:03d}'; book.n += 1
             ids = [base + s for s in 'abcd']
+            if mlabel: ids[0] = mlabel
             combos = [
                 ('alive.layla && alive.karim && alive.hashim', ['layla', 'karim', 'hashim']),
                 ('!alive.layla', ['karim', 'hashim']),

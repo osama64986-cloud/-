@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- game layout: portrait = scene on top, panel below ---------- */
 #screen-game { display: flex; flex-direction: column; background: var(--bg); }
-#scene-wrap { position: relative; flex: 0 0 auto; height: clamp(190px, 72vw, 52dvh); overflow: hidden; }
+#scene-wrap { position: relative; flex: 0 0 auto; height: clamp(190px, 86vw, 54dvh); overflow: hidden; }
 .scene { position: absolute; inset: 0; overflow: hidden; background: #03060c; }
 .scene-art { position: absolute; inset: 0; }
 .scene-art svg { display: block; width: 100%; height: 100%; }
@@ -200,9 +200,9 @@ button { font: inherit; color: inherit; }
 .speaker-name { font-weight: 700; color: var(--green); font-size: .95em; line-height: 1.5; }
 .line { white-space: pre-line; overflow-wrap: anywhere; }
 .line .rest { color: transparent; }
-.dialogue.narrator .line { font-style: italic; color: #b9c7cf; }
-.dialogue.guardian .line { color: #e3c8ca; letter-spacing: 0; }
-.dialogue.guardian .speaker-name { color: var(--red); }
+.dialogue.is-narrator .line { font-style: italic; color: #b9c7cf; }
+.dialogue.is-guardian .line { color: #e3c8ca; letter-spacing: 0; }
+.dialogue.is-guardian .speaker-name { color: var(--red); }
 .advance-mark { position: absolute; left: 4px; bottom: 4px; color: var(--green); animation: nudge 1.2s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateX(-4px); opacity: .5; } }
 

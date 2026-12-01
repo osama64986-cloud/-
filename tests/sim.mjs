@@ -26,7 +26,32 @@ export function loadData(base) {
 
 const clone = (s) => JSON.parse(JSON.stringify(s));
 // Everything that can influence future behavior (log and exact oxygen seconds do not).
-const keyOf = (id, s) => id + '|' + JSON.stringify([s.trust, s.suspicion, s.alive, s.flags, s.clues, s.explore, s.exploreAt, s.oxygen && s.oxygen.expire, s.ending, s.chapter]);
+/** Every condition variable the data (or the EndingResolver) can read. State nobody reads is left out of the dedupe key. */
+function readVars(data) {
+  const vars = new Set(['flags.final_choice', 'flags.wrong_vote_death', 'flags.betrayed', 'flags.read_all_logs', 'avg_trust', 'alive.layla', 'alive.hashim', 'clues']);
+  const walk = (c) => { if (!c || typeof c !== 'object') return; if (c.var) vars.add(c.var); [].concat(c.all || [], c.any || []).forEach(walk); if (c.not) walk(c.not); };
+  for (const n of data.nodes.values()) {
+    walk(n.if);
+    (n.choices || []).forEach((c) => walk(c.if));
+    (n.explore?.spots || []).forEach((sp) => walk(sp.if));
+  }
+  return vars;
+}
+
+/** Dedupe key: node + only the state that can still change behavior (exact for flags/suspicion; explore keeps the current room only).
+ * bucket > 1 groups trust/suspicion values (coarser search for big stories; found paths are still exact replays). */
+function makeKey(data, bucket) {
+  const b = (v) => (bucket > 1 ? Math.floor(v / bucket) : v);
+  const per = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, b(v)]));
+  const vars = readVars(data);
+  const flagNames = [...vars].filter((v) => v.startsWith('flags.')).map((v) => v.slice(6)).sort();
+  const susp = [...vars].some((v) => v.startsWith('suspicion.'));
+  return (id, s) => id + '|' + JSON.stringify([
+    per(s.trust), susp ? per(s.suspicion) : 0, s.alive, flagNames.map((f) => s.flags[f]), s.clues,
+    s.exploreAt ? [s.exploreAt, [...(s.explore[s.exploreAt] || [])].sort()] : 0,
+    s.oxygen && s.oxygen.expire, s.ending, s.chapter,
+  ]);
+}
 
 function describe(data, id, a) {
   const n = data.nodes.get(id);
@@ -41,49 +66,95 @@ function describe(data, id, a) {
   }
 }
 
+/** Min-heap on `pri` (lower first). */
+class Heap {
+  constructor() { this.a = []; }
+  get size() { return this.a.length; }
+  push(x) { const a = this.a; a.push(x); let i = a.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (a[p].pri <= a[i].pri) break; [a[p], a[i]] = [a[i], a[p]]; i = p; } }
+  pop() {
+    const a = this.a; const top = a[0]; const last = a.pop();
+    if (a.length) { a[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < a.length && a[l].pri < a[m].pri) m = l; if (r < a.length && a[r].pri < a[m].pri) m = r; if (m === i) break; [a[m], a[i]] = [a[i], a[m]]; i = m; } }
+    return top;
+  }
+}
+
 /**
- * Breadth-first search over play states. Returns { found: {ending: [steps]}, visited, deadEnds, unvisitedNodes, capped }.
+ * One search over play states. score(state) = null -> breadth-first; otherwise best-first on the score (higher first),
+ * keeping at most `perNode` distinct states per node so big stories stay finite.
  */
-export function simulate(data, { maxStates = 400000 } = {}) {
+function search(data, { maxStates, exclude, bucket, score, perNode }, acc) {
   const first = data.order[0];
-  const s0 = newState('اختبار');
-  const queue = [{ st: s0, id: data.chapters[first].start, mode: 'fresh', parent: null, label: null }];
+  const heap = new Heap();
+  let seq = 0;
+  heap.push({ pri: 0, st: newState('اختبار'), id: data.chapters[first].start, mode: 'fresh', parent: null, depth: 0 });
   const seen = new Set();
-  const nodesSeen = new Set();
-  const found = {};
-  const deadEnds = new Set();
-  let head = 0;
-  const pathOf = (item) => { const out = []; for (let x = item; x; x = x.parent) if (x.label) out.push(x.label); return out.reverse(); };
-  while (head < queue.length && seen.size < maxStates) {
-    const item = queue[head];
-    queue[head++] = undefined;            // let finished items be collected (parents keep what paths need)
+  const perCount = new Map();
+  const keyOf = makeKey(data, bucket);
+  const pathOf = (item) => { const out = []; for (let x = item; x; x = x.parent) if (x.label) out.push(x.step); return out.reverse(); };
+  while (heap.size && seen.size < maxStates) {
+    const item = heap.pop();
     const st = clone(item.st);
     let entered;
-    try { entered = enterNode(data, st, item.id, item.mode); } catch (e) { deadEnds.add(`${item.id}: ${e.message}`); continue; }
+    try { entered = enterNode(data, st, item.id, item.mode); } catch (e) { acc.deadEnds.add(`${item.id}: ${e.message}`); continue; }
     st.log = [];
-    const { id } = entered;
-    nodesSeen.add(id);
+    const { id, node: nodeObj } = entered;
+    acc.nodesSeen.add(id);
     const key = keyOf(id, st);
     if (seen.has(key)) continue;
+    if (perNode) { const c = perCount.get(id) || 0; if (c >= perNode) continue; perCount.set(id, c + 1); }
     seen.add(key);
-    const here = { parent: item.parent, label: item.label };
+    const here = item.parent;
     for (const a of actionsFor(data, st, id)) {
+      if (exclude.includes(a.kind)) continue;
+      // oxygen can run out anywhere in the UI; for reachability it is enough to try it at interactive nodes
+      if (a.kind === 'expire' && !(nodeObj.choices || nodeObj.puzzle || nodeObj.explore)) continue;
       const st2 = clone(st);
       let r;
-      try { r = transition(data, st2, id, a); } catch (e) { deadEnds.add(`${id}: ${e.message}`); continue; }
+      try { r = transition(data, st2, id, a); } catch (e) { acc.deadEnds.add(`${id}: ${e.message}`); continue; }
       const label = describe(data, id, a);
-      const node = { parent: here, label };
-      if (r.end) {
-        if (!found[r.end]) found[r.end] = pathOf(node);
-        continue;
-      }
-      if (r.stop) { deadEnds.add(id); continue; }
-      if (r.to && data.nodes.has(r.to)) nodesSeen.add(r.to);
-      queue.push({ st: st2, id: r.to, mode: r.mode || 'fresh', parent: label ? node : here, label: null });
+      const link = { parent: here, label, step: { id, action: a, label } };
+      if (r.end) { if (!acc.found[r.end]) acc.found[r.end] = pathOf(link); continue; }
+      if (r.stop) { acc.deadEnds.add(id); continue; }
+      if (r.to && data.nodes.has(r.to)) acc.nodesSeen.add(r.to);
+      const depth = item.depth + 1;
+      const pri = score ? -(score(st2) + depth * 0.05) : ++seq;
+      heap.push({ pri, st: st2, id: r.to, mode: r.mode || 'fresh', parent: label ? link : here, depth });
     }
   }
-  const unvisitedNodes = [...data.nodes.keys()].filter((id) => !nodesSeen.has(id));
-  return { found, visited: seen.size, deadEnds: [...deadEnds], unvisitedNodes, capped: seen.size >= maxStates };
+  acc.visited += seen.size;
+  acc.capped = acc.capped || seen.size >= maxStates;
+}
+
+// Objectives for the guided searches (used when exhaustive search is too big for the story).
+const OBJECTIVES = [
+  (s) => s.clues.length * 12 + s.trust.layla + s.trust.hashim + (s.alive.layla ? 60 : 0) + (s.alive.hashim ? 60 : 0) + (s.flags.read_all_logs === true ? 80 : 0) + s.trust.yusuf * 0.3,
+  (s) => s.trust.yusuf * 2 + s.clues.length * 3,
+  (s) => -(s.trust.layla + s.trust.karim + s.trust.hashim + s.trust.yusuf) + (s.flags.wrong_vote_death === true ? 200 : 0),
+  (s) => -s.trust.yusuf * 2 - s.clues.length,
+];
+
+/**
+ * Find an example play path to each ending. Small stories: exhaustive breadth-first search.
+ * Big stories: then guided best-first searches (exact replays, pruned per node).
+ * Returns { found: {ending: [{id, action, label}]}, visited, deadEnds, unvisitedNodes, capped }.
+ * exclude: action kinds to skip (the UI playthrough excludes 'expire' to avoid waiting for real oxygen timers).
+ */
+export function simulate(data, { maxStates = 150000, exclude = [], perNode = 40 } = {}) {
+  const acc = { found: {}, nodesSeen: new Set(), deadEnds: new Set(), visited: 0, capped: false };
+  const done = () => ENDING_IDS.every((e) => acc.found[e]);
+  search(data, { maxStates, exclude, bucket: 1, score: null, perNode: 0 }, acc);
+  if (!done() && acc.capped) {
+    for (const score of OBJECTIVES) {
+      for (const bucket of [1, 10]) {
+        search(data, { maxStates, exclude, bucket, score, perNode }, acc);
+        if (done()) break;
+      }
+      if (done()) break;
+    }
+    search(data, { maxStates, exclude, bucket: 10, score: null, perNode: 8 }, acc);  // breadth for node coverage
+  }
+  const unvisitedNodes = [...data.nodes.keys()].filter((id) => !acc.nodesSeen.has(id));
+  return { found: acc.found, visited: acc.visited, deadEnds: [...acc.deadEnds], unvisitedNodes, capped: acc.capped };
 }
 
 // CLI
@@ -97,7 +168,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   for (const e of ENDING_IDS) {
     if (r.found[e]) {
       console.log(`\nREACHABLE ${e} (${r.found[e].length} قرار):`);
-      r.found[e].forEach((s) => console.log('   ' + s));
+      r.found[e].forEach((s) => console.log('   ' + s.label));
     } else console.log(`\nUNREACHABLE ${e}`);
   }
   if (r.deadEnds.length) console.log('\nDEAD ENDS:', r.deadEnds.join(', '));

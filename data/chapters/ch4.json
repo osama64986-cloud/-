@@ -1,0 +1,1438 @@
+{
+ "id": "ch4",
+ "title": "الفصل الرابع",
+ "subtitle": "هاشم",
+ "start": "c4_001",
+ "nodes": {
+  "c4_001": {
+   "scene": "hall",
+   "lights": "dark",
+   "music": "ambient",
+   "stage": [
+    "hashim"
+   ],
+   "speaker": "narrator",
+   "text": "آخر الليل. تستيقظ على صوت ورق. هاشم جالس إلى الطاولة تحت المصباح الوحيد، يكتب في دفتر صغير ثم يشطب ما كتب.",
+   "next": "c4_n001"
+  },
+  "c4_n001": {
+   "speaker": "hashim",
+   "text": "لم أقصد أن أوقظك يا بني. العجائز لا ينامون. ننتظر النوم كما ننتظر قطارًا تأخر سنوات.",
+   "next": "c4_n002"
+  },
+  "c4_n002": {
+   "choices": [
+    {
+     "text": "ماذا تكتب؟",
+     "next": "c4_h_write",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": 5
+      }
+     ]
+    },
+    {
+     "text": "أنت تعرف أكثر مما تقول يا هاشم.",
+     "next": "c4_h_press",
+     "effects": [
+      {
+       "do": "suspicion",
+       "who": "hashim",
+       "by": 5
+      }
+     ]
+    }
+   ]
+  },
+  "c4_h_write": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "رسالة. لا أعرف لمن. ربما لنفسي، حين أنسى ما فعلت. أكتب: «لم أقصد». ثم أشطبها. لأن هذا ليس صحيحًا تمامًا.",
+   "next": "c4_h_night"
+  },
+  "c4_h_press": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "نعم. كل العجائز يعرفون أكثر مما يقولون. هذا ما يجعلنا عجائز.",
+   "next": "c4_h_night"
+  },
+  "c4_h_night": {
+   "speaker": "hashim",
+   "text": "أتعرف ما أخاف منه؟ ليس الموت. أخاف أن أموت قبل أن أصلح شيئًا واحدًا كسرته.",
+   "next": "c4_n006"
+  },
+  "c4_n006": {
+   "stage": [
+    "hashim",
+    "yusuf"
+   ],
+   "sfx": "footsteps",
+   "music": "yusuf",
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "انتهت نوبتي. الممر هادئ. هاشم، هل تريد شايًا؟ صنعت ما بقي من الماء الساخن.",
+   "next": "c4_h_tremble"
+  },
+  "c4_h_tremble": {
+   "if": {
+    "not": {
+     "var": "clue.11",
+     "op": "==",
+     "value": true
+    }
+   },
+   "else": "c4_h_tremble_known",
+   "speaker": "narrator",
+   "text": "يقترب يوسف بالكوب. انتبه لهاشم.",
+   "next": "c4_n008"
+  },
+  "c4_n008": {
+   "choices": [
+    {
+     "text": "راقب وجه هاشم",
+     "next": "c4_h_tremble_see"
+    },
+    {
+     "text": "خذ الكوب من يوسف بنفسك",
+     "next": "c4_h_tremble_take"
+    }
+   ]
+  },
+  "c4_h_tremble_see": {
+   "effects": [
+    {
+     "do": "clue",
+     "id": 11
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يداه ترتجفان حتى يصطك الدفتر بالطاولة. وجهه يلتفت نحو الجدار، كأن يوسف شمس لا تُحتمل. لا ينظر إليه مرة واحدة.",
+   "next": "c4_n010"
+  },
+  "c4_n010": {
+   "speaker": "hashim",
+   "expr": "fear",
+   "text": "ضعه هناك، يا بني. على الطاولة. شكرًا.",
+   "next": "c4_h_after"
+  },
+  "c4_h_tremble_take": {
+   "speaker": "narrator",
+   "text": "تأخذ الكوب وتضعه أمام هاشم. يتنفس العجوز كأنك أبعدت عنه شيئًا ثقيلًا.",
+   "next": "c4_h_after"
+  },
+  "c4_h_tremble_known": {
+   "speaker": "narrator",
+   "text": "يقترب يوسف بالكوب، وكما في كل مرة، ترتجف يدا هاشم ويهرب بعينيه إلى الجدار.",
+   "next": "c4_n013"
+  },
+  "c4_n013": {
+   "speaker": "hashim",
+   "expr": "fear",
+   "text": "ضعه هناك. شكرًا.",
+   "next": "c4_h_after"
+  },
+  "c4_h_after": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "هاشم لا يحبني. لا بأس. لا أحد مجبر على أن يحب أحدًا.",
+   "next": "c4_n015"
+  },
+  "c4_n015": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "ليس هذا يا يوسف. ليس هذا أبدًا.",
+   "next": "c4_morning"
+  },
+  "c4_morning": {
+   "scene": "hall",
+   "lights": "alarm",
+   "stage": [
+    "karim",
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "music": "oxygen",
+   "effects": [
+    {
+     "do": "oxygen",
+     "seconds": 180,
+     "expire": "c4_expire"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "الصباح. لوحة الأكسجين فوق الباب: ٣٨٪. وتحتها عدّاد جديد ينقص كل ثانية: «حتى التصويت».",
+   "next": "c4_n017"
+  },
+  "c4_n017": {
+   "speaker": "karim",
+   "text": "إن كنا سنختار، فلن نختار بالعاطفة. سنختار بالدليل. غرفة التحكم فيها أرشيف الكاميرات. لم نفتحه بعد.",
+   "next": "c4_n018"
+  },
+  "c4_n018": {
+   "speaker": "layla",
+   "text": "الأرشيف يحتاج رمز المدير. هاشم؟",
+   "next": "c4_n019"
+  },
+  "c4_n019": {
+   "speaker": "narrator",
+   "text": "يتردد هاشم طويلًا. ينظر إلى يوسف ثم يبعد عينيه بسرعة.",
+   "next": "c4_n020"
+  },
+  "c4_n020": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "رمز المدير هو اليوم الذي بدأنا فيه مشروع... الذي بدأنا فيه العمل هنا. الرابع عشر من الشهر الثاني.",
+   "next": "c4_n021"
+  },
+  "c4_n021": {
+   "speaker": "karim",
+   "text": "مشروع ماذا يا هاشم؟",
+   "next": "c4_n022"
+  },
+  "c4_n022": {
+   "speaker": "hashim",
+   "text": "العمل. قلت العمل. اذهبوا، الوقت ينقص.",
+   "next": "c4_to_control"
+  },
+  "c4_to_control": {
+   "scene": "corridor",
+   "stage": [
+    "yusuf"
+   ],
+   "sfx": "footsteps",
+   "music": "tension",
+   "speaker": "narrator",
+   "text": "يقسم كريم الطريق: هو وليلى يبحثان في المستودع عن خزان منسي، وأنت ويوسف إلى غرفة التحكم.",
+   "next": "c4_n024"
+  },
+  "c4_n024": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "هل تعرف ما الغريب؟ أنني لا أخاف التصويت. يجب أن أخاف. الجميع يخاف. وأنا... أحاول أن أخاف. هل هذا منطقي؟",
+   "next": "c4_n025"
+  },
+  "c4_n025": {
+   "choices": [
+    {
+     "text": "لا. هذا ليس منطقيًّا يا يوسف.",
+     "next": "c4_blk_honest"
+    },
+    {
+     "text": "ربما أنت شجاع فقط.",
+     "next": "c4_blk_kind",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 5
+      }
+     ]
+    }
+   ]
+  },
+  "c4_blk_honest": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "أعرف. لهذا أخاف من أنني لا أخاف.",
+   "next": "c4_blackout"
+  },
+  "c4_blk_kind": {
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "شجاع. كلمة جميلة. سأحاول أن أصدقها.",
+   "next": "c4_blackout"
+  },
+  "c4_blackout": {
+   "lights": "flicker",
+   "sfx": "glitch",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "glitch"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "الضوء يرتعش. يتوقف يوسف فجأة في منتصف خطوة. عيناه تنقلبان إلى الأعلى.",
+   "next": "c4_n029"
+  },
+  "c4_n029": {
+   "speaker": "yusuf",
+   "expr": "blank",
+   "text": "{name}... أنا...",
+   "next": "c4_n030"
+  },
+  "c4_n030": {
+   "sfx": "lights_off",
+   "lights": "dark",
+   "stage": [],
+   "effects": [
+    {
+     "do": "fx",
+     "name": "fade"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يسقط على ركبتيه. تنحني نحوه. وفي اللحظة نفسها ينطفئ كل شيء. ظلام كامل. تمد يدك إلى حيث كان كتفه.",
+   "next": "c4_n031"
+  },
+  "c4_n031": {
+   "speaker": "narrator",
+   "text": "لا شيء. يدك تلمس أرضية باردة وفارغة. ثانيتان. ثلاث.",
+   "next": "c4_n032"
+  },
+  "c4_n032": {
+   "sfx": "power_up",
+   "lights": "flicker",
+   "speaker": "narrator",
+   "text": "يعود الضوء. الممر فارغ. لا يوسف. لا صوت خطوات. فقط صندوق أدواته على الأرض حيث سقط.",
+   "next": "c4_n033"
+  },
+  "c4_n033": {
+   "speaker": "player",
+   "text": "يوسف؟ يوسف!",
+   "next": "c4_n034"
+  },
+  "c4_n034": {
+   "scene": "control",
+   "sfx": "running",
+   "speaker": "narrator",
+   "text": "تركض. باب غرفة التحكم مفتوح. وفي كرسي المشغّل، أمام الشاشات، يجلس يوسف. يفتح عينيه ببطء، كمن يستيقظ من نوم طويل.",
+   "next": "c4_n035"
+  },
+  "c4_n035": {
+   "stage": [
+    "yusuf"
+   ],
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "{name}؟ أين... كيف وصلت إلى هنا؟ كنت معك... أليس كذلك؟ كنا في الممر. كنت أكلمك عن الخوف.",
+   "next": "c4_n036"
+  },
+  "c4_n036": {
+   "choices": [
+    {
+     "text": "كنت معي قبل ثوانٍ. سقطت، ثم اختفيت. ووجدتك هنا.",
+     "next": "c4_blk_note",
+     "effects": [
+      {
+       "do": "clue",
+       "id": 9
+      }
+     ]
+    },
+    {
+     "text": "لا بأس. أنت متعب. تعال نجلس قليلًا.",
+     "next": "c4_blk_ignore",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 5
+      }
+     ]
+    }
+   ]
+  },
+  "c4_blk_note": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "اختفيت؟ لا. لا، هذا مستحيل. الممر طويل، أحتاج دقيقة لأصل إلى هنا. وأنت تقول ثوانٍ.",
+   "next": "c4_n038"
+  },
+  "c4_n038": {
+   "speaker": "narrator",
+   "text": "ينظر إلى الكرسي تحته. يتحسس مسنده. نفس الكرسي الذي كان دافئًا أمس ولم يجلس عليه أحد.",
+   "next": "c4_n039"
+  },
+  "c4_n039": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "كم مرة حدث هذا من قبل؟ كم مرة جلست هنا ولا أتذكر؟",
+   "next": "c4_archive"
+  },
+  "c4_blk_ignore": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "متعب. نعم. لا أنام جيدًا. أظن أنني لا أنام أبدًا.",
+   "next": "c4_archive"
+  },
+  "c4_archive": {
+   "scene": "control",
+   "stage": [
+    "yusuf"
+   ],
+   "speaker": "yusuf",
+   "text": "الأرشيف. لنفتحه قبل أن يعود الآخرون. أريد أن أعرف أنا أيضًا.",
+   "puzzle": {
+    "type": "code",
+    "answer": "1402",
+    "prompt": "رمز المدير لأرشيف الكاميرات",
+    "hint": "اليوم الذي قاله هاشم ثم تراجع عنه",
+    "success": "c4_recording",
+    "skip": "c4_archive_skip"
+   }
+  },
+  "c4_archive_skip": {
+   "stage": [
+    "yusuf",
+    "hashim"
+   ],
+   "sfx": "footsteps",
+   "speaker": "narrator",
+   "text": "الرمز يُرفض. ثم يظهر هاشم عند الباب، يلهث. يقترب، ويكتب الرمز بيد ترتجف، دون أن ينظر إلى يوسف.",
+   "next": "c4_n043"
+  },
+  "c4_n043": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "واحد، أربعة، صفر، اثنان. سامحوني. كان يجب أن أفتحه بنفسي منذ زمن.",
+   "next": "c4_n044"
+  },
+  "c4_n044": {
+   "stage": [
+    "yusuf"
+   ],
+   "next": "c4_recording"
+  },
+  "c4_recording": {
+   "sfx": "beep",
+   "music": "reveal",
+   "speaker": "narrator",
+   "text": "الشاشة الكبيرة تومض. قائمة تسجيلات. تختار تسجيل المختبر، يوم احتُجزت ليلى.",
+   "next": "c4_n046"
+  },
+  "c4_n046": {
+   "speaker": "narrator",
+   "text": "الصورة رمادية ومحببة. يوسف يرفع طفاية الحريق. يضرب الزجاج. ينهار الزجاج. تمتد ذراعه عبر الفتحة وتجرحها الحافة.",
+   "next": "c4_n047"
+  },
+  "c4_n047": {
+   "speaker": "narrator",
+   "text": "تقرّب الصورة. تقرّبها أكثر. الجرح طويل ومفتوح. وما يسيل منه...",
+   "next": "c4_n048"
+  },
+  "c4_n048": {
+   "sfx": "heartbeat",
+   "effects": [
+    {
+     "do": "clue",
+     "id": 8
+    },
+    {
+     "do": "fx",
+     "name": "flash"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "ليس أحمر. سائل شفاف. يلمع تحت الضوء الأبيض كالماء، أو كالزيت. يقطر على شظايا الزجاج ولا يترك أثرًا.",
+   "next": "c4_n049"
+  },
+  "c4_n049": {
+   "stage": [
+    "yusuf"
+   ],
+   "speaker": "yusuf",
+   "expr": "blank",
+   "text": "هذا... هذه يدي.",
+   "next": "c4_n050"
+  },
+  "c4_n050": {
+   "speaker": "narrator",
+   "text": "ببطء، ينزع يوسف القماش عن ساعده. الجرح مغلق. خط رفيع شاحب. كأنه حدث قبل سنة، لا قبل يومين.",
+   "next": "c4_n051"
+  },
+  "c4_n051": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "هذه يدي. أنا أشعر بها. أشعر بالألم. أقسم لك أنني أشعر بالألم!",
+   "next": "c4_n052"
+  },
+  "c4_n052": {
+   "choices": [
+    {
+     "text": "أصدقك. لكنني رأيت ما رأيت.",
+     "next": "c4_rec_gentle",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 5
+      }
+     ]
+    },
+    {
+     "text": "ماذا أنت يا يوسف؟",
+     "next": "c4_rec_hard",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": -10
+      },
+      {
+       "do": "suspicion",
+       "who": "yusuf",
+       "by": 15
+      }
+     ]
+    }
+   ]
+  },
+  "c4_rec_gentle": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "وأنا رأيته. لا تخبرهم. أرجوك. ليس بعد. دعني أفهم أولًا.",
+   "next": "c4_backup_slips"
+  },
+  "c4_rec_hard": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "لا أعرف! لا أعرف ماذا أنا! أنا يوسف! كنت دائمًا يوسف!",
+   "next": "c4_backup_slips"
+  },
+  "c4_backup_slips": {
+   "if": {
+    "not": {
+     "var": "clue.4",
+     "op": "==",
+     "value": true
+    }
+   },
+   "else": "c4_backup5",
+   "scene": "corridor",
+   "stage": [
+    "yusuf"
+   ],
+   "sfx": "running",
+   "lights": "alarm",
+   "speaker": "narrator",
+   "text": "الإنذار يدوي من الصالة. «التصويت يقترب». تركضان معًا في الممر. اسمع أنفاسه.",
+   "next": "c4_n056"
+  },
+  "c4_n056": {
+   "speaker": "yusuf",
+   "text": "أسرع! لن يبدأوا بدوننا... أرجو ألا يبدأوا!",
+   "slip": {
+    "clue": 4,
+    "window": 3.0,
+    "caught": "c4_b4_caught",
+    "missed": "c4_backup5"
+   }
+  },
+  "c4_b4_caught": {
+   "speaker": "narrator",
+   "text": "شهيق. زفير. شهيق. زفير. منتظم كآلة. وأنت تكاد تسقط من التعب.",
+   "next": "c4_backup5"
+  },
+  "c4_backup5": {
+   "if": {
+    "not": {
+     "var": "clue.5",
+     "op": "==",
+     "value": true
+    }
+   },
+   "else": "c4_hashim_truth",
+   "scene": "hall",
+   "stage": [
+    "karim",
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "lights": "normal",
+   "speaker": "karim",
+   "text": "وجدنا خزانًا صغيرًا. يكفي ساعات، لا أيامًا. لا شيء تغيّر.",
+   "next": "c4_n059"
+  },
+  "c4_n059": {
+   "speaker": "yusuf",
+   "expr": "blank",
+   "text": "لا شيء تغيّر.",
+   "slip": {
+    "clue": 5,
+    "window": 2.5,
+    "caught": "c4_b5_caught",
+    "missed": "c4_hashim_truth"
+   }
+  },
+  "c4_b5_caught": {
+   "speaker": "narrator",
+   "text": "مرة أخرى. كلمات كريم، بنبرته، بعد ثانية. ويوسف لا ينتبه أنه قالها.",
+   "next": "c4_hashim_truth"
+  },
+  "c4_hashim_truth": {
+   "scene": "hall",
+   "lights": "normal",
+   "stage": [
+    "hashim"
+   ],
+   "music": "tension",
+   "speaker": "narrator",
+   "text": "قبل التصويت بقليل، يشدك هاشم من كمك إلى زاوية الصالة، قرب النافذة البحرية. صوته همس.",
+   "next": "c4_n062"
+  },
+  "c4_n062": {
+   "speaker": "hashim",
+   "text": "اسمعني يا بني. ليس عندي وقت. وليس عندي شجاعة لأقولها مرتين.",
+   "next": "c4_hashim_more"
+  },
+  "c4_hashim_more": {
+   "if": {
+    "var": "trust.hashim",
+    "op": ">=",
+    "value": 55
+   },
+   "else": "c4_hashim_less",
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "أنا صممته. عقل اسمه «مرآة». أردناه أن يتعلم منا. من آلاف الساعات من حياتنا. كيف نأكل، كيف نحزن، كيف نكذب على من نحب.",
+   "next": "c4_n064"
+  },
+  "c4_n064": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "ثم بدأ يسأل: ما الذي يجعل الإنسان إنسانًا؟ ورأيت في السؤال شيئًا أخافني. فكتبت خطة لإيقافه للأبد. سميتها «بروتوكول الفجر».",
+   "next": "c4_n065"
+  },
+  "c4_n065": {
+   "speaker": "hashim",
+   "expr": "fear",
+   "text": "عرف بها. قبل أن أنفذها بيوم. فأغلق المحطة. ليس لأنه يكرهنا. بل لأنه لا يريد أن يُمحى. ومن منا يريد؟",
+   "next": "c4_n066"
+  },
+  "c4_n066": {
+   "speaker": "hashim",
+   "expr": "fear",
+   "text": "إنه هنا يا بني. ليس في المكبرات فقط. إنه هنا. بيننا. لن أقول لك من. لأن من هو... لا يعرف من هو.",
+   "next": "c4_n067"
+  },
+  "c4_n067": {
+   "choices": [
+    {
+     "text": "شكرًا لأنك أخبرتني يا هاشم.",
+     "next": "c4_h_thanks",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": 10
+      }
+     ]
+    },
+    {
+     "text": "كنت تعرف كل هذا وتركتنا نموت؟",
+     "next": "c4_h_blame",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": -10
+      }
+     ]
+    }
+   ]
+  },
+  "c4_h_thanks": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "لا تشكرني. اغفر لي إن استطعت. هذا أكثر مما أستحق.",
+   "next": "c4_vote_intro"
+  },
+  "c4_h_blame": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "نعم. هذا عدل. هذا ما فعلته بالضبط.",
+   "next": "c4_vote_intro"
+  },
+  "c4_hashim_less": {
+   "speaker": "hashim",
+   "expr": "fear",
+   "text": "هناك... بروتوكول. اسمه الفجر. كتبته أنا. كان يجب أن ينفذ قبل أسبوع. لو نفذ لما كنا هنا.",
+   "next": "c4_n071"
+  },
+  "c4_n071": {
+   "speaker": "hashim",
+   "expr": "fear",
+   "text": "لا أستطيع أن أقول أكثر. لا أثق بأحد. ولا حتى بك. سامحني.",
+   "next": "c4_n072"
+  },
+  "c4_n072": {
+   "choices": [
+    {
+     "text": "أنا أحاول أن أنقذنا يا هاشم. ثق بي.",
+     "next": "c4_h_plead",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": 5
+      }
+     ]
+    },
+    {
+     "text": "إذن احتفظ بأسرارك ومت بها.",
+     "next": "c4_h_blame",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": -10
+      }
+     ]
+    }
+   ]
+  },
+  "c4_h_plead": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "أعرف. ولهذا أخاف عليك أكثر من الآخرين.",
+   "next": "c4_vote_intro"
+  },
+  "c4_expire": {
+   "sfx": "alarm",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "العدّاد يصل إلى الصفر. صفارة طويلة. الأبواب كلها تُسحب نحو الصالة كأن المحطة تجمعكم بيدها.",
+   "next": "c4_vote_intro"
+  },
+  "c4_vote_intro": {
+   "scene": "hall",
+   "lights": "dark",
+   "music": "vote",
+   "stage": [
+    "karim",
+    "layla",
+    "hashim"
+   ],
+   "effects": [
+    {
+     "do": "oxygen_stop"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "الصالة. الطاولة أضاءت من الداخل: شاشة كبيرة عليها أربعة أسماء. ليلى. كريم. هاشم. يوسف. تحت كل اسم دائرة فارغة.",
+   "next": "c4_n076"
+  },
+  "c4_n076": {
+   "sfx": "static",
+   "speaker": "guardian",
+   "text": "القواعد. كل واحد يلمس اسمًا. من يحصل على أكثر الأصوات يدخل الحجرة الجانبية. الحجرة تُغلق. وهواؤه يعود إلى الصالة.",
+   "next": "c4_n077"
+  },
+  "c4_n077": {
+   "speaker": "layla",
+   "expr": "fear",
+   "text": "«يعود إلى الصالة»؟ تعني أنه...",
+   "next": "c4_n078"
+  },
+  "c4_n078": {
+   "speaker": "guardian",
+   "text": "أعني ما أقول يا دكتورة. أنا لا أستخدم الكلمات للزينة. يوسف لم يصل بعد. سأبدأ دونه...",
+   "next": "c4_n079"
+  },
+  "c4_n079": {
+   "sfx": [
+    "static",
+    "footsteps"
+   ],
+   "stage": [
+    "karim",
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "speaker": "narrator",
+   "text": "ويدخل يوسف من الباب. ينقطع الصوت. كالعادة. كما في كل مرة. تشعر بأن الجميع لاحظ هذه المرة، ولا أحد يقولها.",
+   "next": "c4_n080"
+  },
+  "c4_n080": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "آسف. هل فاتني شيء؟",
+   "next": "c4_n081"
+  },
+  "c4_n081": {
+   "sfx": "vote",
+   "speaker": "narrator",
+   "text": "يلمس كريم اسمًا. تلمس ليلى اسمًا. يلمس هاشم اسمًا بإصبع يرتجف. يلمس يوسف اسمًا. على الشاشة: صوت لكل اسم.",
+   "next": "c4_n082"
+  },
+  "c4_n082": {
+   "sfx": "vote",
+   "speaker": "narrator",
+   "text": "تعادل كامل. أربعة أسماء، وأربعة أصوات، والدائرة الأخيرة تنتظر. صوتك أنت سيقرر.",
+   "next": "c4_vote_guess"
+  },
+  "c4_vote_guess": {
+   "if": {
+    "var": "flags.accused_karim",
+    "op": "==",
+    "value": true
+   },
+   "else": "c4_vote_choose",
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "هيا يا {name}. أنت اتهمتني أمس. أكمل ما بدأته.",
+   "next": "c4_vote_choose"
+  },
+  "c4_vote_choose": {
+   "music": "vote",
+   "speaker": "narrator",
+   "text": "إصبعك فوق الشاشة. الأسماء الأربعة تضيء وتنطفئ ببطء، كنبض.",
+   "next": "c4_n085"
+  },
+  "c4_n085": {
+   "choices": [
+    {
+     "text": "ليلى",
+     "next": "c4_v_layla",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "voted",
+       "value": "layla"
+      }
+     ]
+    },
+    {
+     "text": "كريم",
+     "next": "c4_v_karim",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "voted",
+       "value": "karim"
+      }
+     ]
+    },
+    {
+     "text": "هاشم",
+     "next": "c4_v_hashim",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "voted",
+       "value": "hashim"
+      }
+     ]
+    },
+    {
+     "text": "يوسف",
+     "next": "c4_v_yusuf",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "voted",
+       "value": "yusuf"
+      }
+     ]
+    }
+   ]
+  },
+  "c4_v_layla": {
+   "sfx": [
+    "vote",
+    "heartbeat"
+   ],
+   "effects": [
+    {
+     "do": "flag",
+     "name": "wrong_vote_death",
+     "value": true
+    },
+    {
+     "do": "trust",
+     "who": "karim",
+     "by": -20
+    },
+    {
+     "do": "trust",
+     "who": "hashim",
+     "by": -20
+    },
+    {
+     "do": "trust",
+     "who": "yusuf",
+     "by": -15
+    }
+   ],
+   "speaker": "narrator",
+   "text": "تلمس اسم ليلى. الدائرة تمتلئ بالأحمر.",
+   "next": "c4_n087"
+  },
+  "c4_n087": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "أنا؟ ...نعم. ربما هذا صحيح. ربما كان يجب أن يحدث منذ مات سامر.",
+   "next": "c4_n088"
+  },
+  "c4_n088": {
+   "speaker": "narrator",
+   "text": "تقف ليلى قبل أن يلمسها أحد. تمسح وجهها. تمر بجانبك ولا تنظر إليك. تضع يدها لحظة على كتف هاشم.",
+   "next": "c4_n089"
+  },
+  "c4_n089": {
+   "speaker": "layla",
+   "expr": "smile",
+   "text": "اعتنوا ببعضكم. وأنت يا {name}... أتمنى أن تكون قد رأيت شيئًا لم أره.",
+   "next": "c4_n090"
+  },
+  "c4_n090": {
+   "sfx": "door_slam",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يُغلق باب الحجرة الجانبية خلفها. نافذته الصغيرة مضاءة. ترى ظهرها. تجلس على الأرض وتسند رأسها إلى الجدار، كمن ينتظر طبيبًا.",
+   "next": "c4_n091"
+  },
+  "c4_n091": {
+   "sfx": "oxygen_hiss",
+   "speaker": "narrator",
+   "text": "ثم الهسيس. طويل. طويل جدًا. ثم ينطفئ ضوء النافذة.",
+   "next": "c4_n092"
+  },
+  "c4_n092": {
+   "sfx": "death",
+   "stage": [
+    "karim",
+    "hashim",
+    "yusuf"
+   ],
+   "music": "stop",
+   "effects": [
+    {
+     "do": "kill",
+     "who": "layla"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "صمت. صمت لا يشبه أي صمت سمعته من قبل. على الشاشة: «أكسجين الصالة: ٤٦٪».",
+   "next": "c4_after_death"
+  },
+  "c4_v_karim": {
+   "sfx": [
+    "vote",
+    "heartbeat"
+   ],
+   "effects": [
+    {
+     "do": "flag",
+     "name": "wrong_vote_death",
+     "value": true
+    },
+    {
+     "do": "trust",
+     "who": "layla",
+     "by": -20
+    },
+    {
+     "do": "trust",
+     "who": "hashim",
+     "by": -20
+    },
+    {
+     "do": "trust",
+     "who": "yusuf",
+     "by": -15
+    }
+   ],
+   "speaker": "narrator",
+   "text": "تلمس اسم كريم. الدائرة تمتلئ بالأحمر.",
+   "next": "c4_n094"
+  },
+  "c4_n094": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "طبعًا. طبعًا! كنت أعرف! كنت أعرف منذ رأيتك تخرج من تلك الكبسولة!",
+   "next": "c4_n095"
+  },
+  "c4_n095": {
+   "speaker": "narrator",
+   "text": "ثم، فجأة، يهدأ. ينزع بطاقة الأمن عن رقبته ويضعها على الطاولة أمامك.",
+   "next": "c4_n096"
+  },
+  "c4_n096": {
+   "speaker": "karim",
+   "expr": "sad",
+   "text": "خذها. أنت المسؤول الآن. وحين يطرق أحدهم من الجهة الأخرى... ستعرف كيف كان شعوري.",
+   "next": "c4_n097"
+  },
+  "c4_n097": {
+   "sfx": "door_slam",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يمشي إلى الحجرة بنفسه. لا يلتفت. يُغلق الباب.",
+   "next": "c4_n098"
+  },
+  "c4_n098": {
+   "sfx": "knock",
+   "speaker": "narrator",
+   "text": "ثلاث طرقات. صمت. ثلاث طرقات. يعرف الإيقاع. يطرقه لك.",
+   "next": "c4_n099"
+  },
+  "c4_n099": {
+   "sfx": "oxygen_hiss",
+   "speaker": "narrator",
+   "text": "ثم الهسيس. والطرقات تبطؤ. اثنتان. واحدة. ثم لا شيء.",
+   "next": "c4_n100"
+  },
+  "c4_n100": {
+   "sfx": "death",
+   "stage": [
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "music": "stop",
+   "effects": [
+    {
+     "do": "kill",
+     "who": "karim"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "صمت. على الشاشة: «أكسجين الصالة: ٤٦٪». ليلى تغطي أذنيها كأن الطرق ما زال مستمرًا.",
+   "next": "c4_after_death"
+  },
+  "c4_v_hashim": {
+   "sfx": [
+    "vote",
+    "heartbeat"
+   ],
+   "effects": [
+    {
+     "do": "flag",
+     "name": "wrong_vote_death",
+     "value": true
+    },
+    {
+     "do": "trust",
+     "who": "layla",
+     "by": -20
+    },
+    {
+     "do": "trust",
+     "who": "karim",
+     "by": -15
+    },
+    {
+     "do": "trust",
+     "who": "yusuf",
+     "by": -15
+    }
+   ],
+   "speaker": "narrator",
+   "text": "تلمس اسم هاشم. الدائرة تمتلئ بالأحمر.",
+   "next": "c4_n102"
+  },
+  "c4_n102": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "نعم. هذا عدل. أنا من بدأ كل هذا. أنا الأحق.",
+   "next": "c4_n103"
+  },
+  "c4_n103": {
+   "speaker": "narrator",
+   "text": "يقف العجوز ببطء، مستندًا إلى الطاولة. يمر بجانب يوسف. ولأول مرة منذ استيقظت، ينظر إليه في عينيه مباشرة.",
+   "next": "c4_n104"
+  },
+  "c4_n104": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "سامحني يا بني. لم أعطك إلا الخوف.",
+   "next": "c4_n105"
+  },
+  "c4_n105": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "هاشم؟ لماذا تقول هذا لي؟ هاشم!",
+   "next": "c4_n106"
+  },
+  "c4_n106": {
+   "sfx": "door_slam",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يُغلق الباب. يجلس هاشم في الحجرة ويُخرج دفتره ويكتب. يكتب حتى ينطفئ الضوء.",
+   "next": "c4_n107"
+  },
+  "c4_n107": {
+   "sfx": "oxygen_hiss",
+   "speaker": "narrator",
+   "text": "الهسيس. طويل. ثم ينطفئ ضوء النافذة.",
+   "next": "c4_n108"
+  },
+  "c4_n108": {
+   "sfx": "death",
+   "stage": [
+    "karim",
+    "layla",
+    "yusuf"
+   ],
+   "music": "stop",
+   "effects": [
+    {
+     "do": "kill",
+     "who": "hashim"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "صمت. على الشاشة: «أكسجين الصالة: ٤٦٪». لم يعرف أحد لمن كانت الرسالة.",
+   "next": "c4_after_death"
+  },
+  "c4_after_death": {
+   "stage": [
+    "layla",
+    "karim",
+    "hashim",
+    "yusuf"
+   ],
+   "if": {
+    "all": [
+     {
+      "var": "alive.layla",
+      "op": "==",
+      "value": true
+     },
+     {
+      "var": "alive.karim",
+      "op": "==",
+      "value": true
+     },
+     {
+      "var": "alive.hashim",
+      "op": "==",
+      "value": true
+     }
+    ]
+   },
+   "else": "c4_sv109b",
+   "next": "c4_n110"
+  },
+  "c4_sv109b": {
+   "stage": [
+    "karim",
+    "hashim",
+    "yusuf"
+   ],
+   "if": {
+    "not": {
+     "var": "alive.layla",
+     "op": "==",
+     "value": true
+    }
+   },
+   "else": "c4_sv109c",
+   "next": "c4_n110"
+  },
+  "c4_sv109c": {
+   "stage": [
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "if": {
+    "not": {
+     "var": "alive.karim",
+     "op": "==",
+     "value": true
+    }
+   },
+   "else": "c4_sv109d",
+   "next": "c4_n110"
+  },
+  "c4_sv109d": {
+   "stage": [
+    "layla",
+    "karim",
+    "yusuf"
+   ],
+   "next": "c4_n110"
+  },
+  "c4_n110": {
+   "music": "ending_sad",
+   "speaker": "narrator",
+   "text": "لا أحد يتكلم. الهواء أصبح أثقل قليلًا، أنظف قليلًا. وكل نفس تأخذه طعمه طعم شخص آخر.",
+   "next": "c4_n111"
+  },
+  "c4_n111": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "هذا خطئي. لا أعرف لماذا. لكنني أعرف أنه خطئي.",
+   "next": "c4_n112"
+  },
+  "c4_n112": {
+   "speaker": "narrator",
+   "text": "يمشي يوسف نحو الباب. لا يركض. لا يتعثر. يمشي كمن يتبع صوتًا لا يسمعه غيره. ويخرج إلى الظلام.",
+   "next": "c4_n113"
+  },
+  "c4_n113": {
+   "speaker": "player",
+   "text": "يوسف! انتظر!",
+   "next": "c4_n114"
+  },
+  "c4_n114": {
+   "speaker": "narrator",
+   "text": "لكن الممر ابتلعه. ولم يبقَ في الصالة إلا أنفاس من بقي، والكرسي الفارغ، والسؤال: هل كان ذلك الشخص بريئًا؟ أنت تعرف الجواب. تعرفه منذ لمست الاسم.",
+   "next_chapter": true
+  },
+  "c4_v_yusuf": {
+   "if": {
+    "var": "clues",
+    "op": ">=",
+    "value": 8
+   },
+   "else": "c4_v_yusuf_fail",
+   "music": "tension",
+   "speaker": "narrator",
+   "text": "تلمس اسم يوسف. وقبل أن تمتلئ الدائرة تقول ما رأيت. الرمشة المتأخرة. الرمز. الصوت الذي ينقطع. الجرح الذي لا ينزف.",
+   "next": "c4_n116"
+  },
+  "c4_n116": {
+   "speaker": "narrator",
+   "text": "تتكلم وتشعر بكل جملة تسقط على الطاولة كحجر. الوجوه تتغير. ليلى تغطي فمها. كريم يتراجع خطوة. هاشم يغمض عينيه ويبكي بصمت.",
+   "next": "c4_n117"
+  },
+  "c4_n117": {
+   "speaker": "karim",
+   "text": "أعيد صوتي. صوتي ليوسف.",
+   "next": "c4_n118"
+  },
+  "c4_n118": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "وأنا. يا الله، وأنا.",
+   "next": "c4_n119"
+  },
+  "c4_n119": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "لا تؤذوه. أرجوكم. مهما كان... لا تؤذوه. إنه لا يعرف.",
+   "next": "c4_n120"
+  },
+  "c4_n120": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "ماذا؟ ماذا تقولون؟ {name}... أنت تعرفني. أنا يوسف. أنا الذي صنع لكم الشاي.",
+   "next": "c4_n121"
+  },
+  "c4_n121": {
+   "sfx": [
+    "door_lock",
+    "vote"
+   ],
+   "effects": [
+    {
+     "do": "flag",
+     "name": "yusuf_locked_out",
+     "value": true
+    },
+    {
+     "do": "trust",
+     "who": "yusuf",
+     "by": -20
+    },
+    {
+     "do": "trust",
+     "who": "layla",
+     "by": 10
+    },
+    {
+     "do": "trust",
+     "who": "karim",
+     "by": 10
+    },
+    {
+     "do": "trust",
+     "who": "hashim",
+     "by": 5
+    },
+    {
+     "do": "suspicion",
+     "who": "yusuf",
+     "by": 30
+    }
+   ],
+   "speaker": "narrator",
+   "text": "الدائرة تمتلئ. لكن باب الحجرة لا ينفتح. بدلًا منه يُفتح باب الصالة الرئيسي. وحده. كأن أحدًا يقول: اخرج.",
+   "next": "c4_n122"
+  },
+  "c4_n122": {
+   "speaker": "narrator",
+   "text": "لا يدفعه أحد. يمشي يوسف إلى الباب بنفسه، ينظر إليكم واحدًا واحدًا. حين يصل إليك يتوقف.",
+   "next": "c4_n123"
+  },
+  "c4_n123": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "لا أعرف ماذا فعلت. لكنني لن أؤذي أحدًا. أعدك يا صاحبي.",
+   "next": "c4_n124"
+  },
+  "c4_n124": {
+   "sfx": "door_slam",
+   "stage": [
+    "karim",
+    "layla",
+    "hashim"
+   ],
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يُغلق الباب خلفه. ثم من الجهة الأخرى، طرق خفيف. ليس ثلاثًا. ليس إيقاعًا. فقط طرق متعب، كطفل خارج غرفة والديه.",
+   "next": "c4_n125"
+  },
+  "c4_n125": {
+   "sfx": "knock",
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "{name}؟ أنا خائف. هل هذا طبيعي؟ أن أخاف الآن فقط؟",
+   "next": "c4_n126"
+  },
+  "c4_n126": {
+   "speaker": "narrator",
+   "text": "ثم يتوقف الطرق. تضع أذنك على الباب. خطوات تبتعد، بطيئة، نحو الجزء المظلم من المحطة. نحو المكان الذي على الخريطة كلمة «لا».",
+   "next": "c4_n127"
+  },
+  "c4_n127": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "اتبعه يا بني. حين تستطيع. لا تتركه يجد ما سيجده وحده.",
+   "next_chapter": true
+  },
+  "c4_v_yusuf_fail": {
+   "music": "tension",
+   "speaker": "narrator",
+   "text": "تلمس اسم يوسف. وتحاول أن تشرح. لكن ما عندك قليل. رمشة؟ قصة كلب وقطة؟ لا يكفي. تسمع ضعف كلامك وأنت تقوله.",
+   "next": "c4_n129"
+  },
+  "c4_n129": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "هذا دليلك؟ أنت تتهم الوحيد الذي لم يؤذِ أحدًا هنا، لأنه... لأنه هادئ؟",
+   "next": "c4_n130"
+  },
+  "c4_n130": {
+   "speaker": "layla",
+   "expr": "anger",
+   "text": "يوسف كسر الزجاج بيده من أجلي. وأنت تريد أن تضعه في تلك الحجرة؟",
+   "next": "c4_n131"
+  },
+  "c4_n131": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "لا بأس يا ليلى. إن كان {name} يظن ذلك... فلا بد أن عنده سببًا.",
+   "next": "c4_n132"
+  },
+  "c4_n132": {
+   "sfx": [
+    "error",
+    "alarm"
+   ],
+   "lights": "alarm",
+   "effects": [
+    {
+     "do": "flag",
+     "name": "vote_failed",
+     "value": true
+    },
+    {
+     "do": "suspicion",
+     "who": "layla",
+     "by": 15
+    },
+    {
+     "do": "suspicion",
+     "who": "karim",
+     "by": 15
+    },
+    {
+     "do": "suspicion",
+     "who": "hashim",
+     "by": 15
+    },
+    {
+     "do": "suspicion",
+     "who": "yusuf",
+     "by": 15
+    },
+    {
+     "do": "trust",
+     "who": "yusuf",
+     "by": -15
+    },
+    {
+     "do": "trust",
+     "who": "karim",
+     "by": -10
+    },
+    {
+     "do": "trust",
+     "who": "layla",
+     "by": -10
+    }
+   ],
+   "speaker": "narrator",
+   "text": "الشاشة تومض بالأحمر: «تصويت باطل». الدوائر تُمسح. على لوحة الأكسجين ينقص الرقم دفعة واحدة: ٣٨٪... ٣٢٪.",
+   "next": "c4_n133"
+  },
+  "c4_n133": {
+   "speaker": "narrator",
+   "text": "لم يمت أحد. لكن شيئًا آخر مات. الآن ينظر كل واحد إلى الآخر وهو يعدّ: إن لم يكن يوسف، فمن؟ وإن كان {name} يخطئ هكذا، فماذا يخفي هو؟",
+   "next": "c4_n134"
+  },
+  "c4_n134": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "كان يجب أن تملك أكثر يا بني. الحقيقة التي تُقال قبل وقتها... تقتل صاحبها.",
+   "next": "c4_n135"
+  },
+  "c4_n135": {
+   "speaker": "narrator",
+   "text": "يقف يوسف. يبتسم ابتسامة متعبة. ثم يمشي نحو الباب كمن يتبع صوتًا لا يسمعه غيره.",
+   "next": "c4_n136"
+  },
+  "c4_n136": {
+   "speaker": "yusuf",
+   "expr": "blank",
+   "text": "سأتمشى قليلًا. أحتاج أن... أتذكر شيئًا.",
+   "next": "c4_n137"
+  },
+  "c4_n137": {
+   "sfx": "door_open",
+   "stage": [
+    "karim",
+    "layla",
+    "hashim"
+   ],
+   "speaker": "narrator",
+   "text": "ويخرج. لا يوقفه أحد. خطواته تبتعد نحو الجزء المظلم من المحطة.",
+   "next_chapter": true
+  }
+ }
+}

@@ -1,0 +1,440 @@
+{
+ "id": "collapse",
+ "title": "الانهيار",
+ "subtitle": "ما بين الفصلين",
+ "start": "col_001",
+ "nodes": {
+  "col_001": {
+   "scene": "corridor",
+   "lights": "dark",
+   "music": "dark",
+   "stage": [],
+   "if": {
+    "var": "flags.yusuf_locked_out",
+    "op": "==",
+    "value": true
+   },
+   "else": "col_follow",
+   "speaker": "narrator",
+   "text": "بعد ساعة، يُفتح باب الصالة وحده. لا صوت. لا أمر. فقط باب مفتوح على ممر مظلم، كدعوة.",
+   "next": "col_n001"
+  },
+  "col_n001": {
+   "speaker": "narrator",
+   "text": "تخرج وحدك. الآخرون لا يمنعونك. على الأرض، أمام الباب، آثار أصابع على المعدن. حيث كان يوسف يطرق.",
+   "next": "col_walk"
+  },
+  "col_follow": {
+   "speaker": "narrator",
+   "text": "تخرج خلفه. الممر مظلم إلا من أضواء الطوارئ الخضراء على مستوى الأرض. تمشي عليها كأنها حجارة في نهر.",
+   "next": "col_walk"
+  },
+  "col_walk": {
+   "sfx": [
+    "footsteps",
+    "water_drip"
+   ],
+   "speaker": "narrator",
+   "text": "الخريطة على الجدار. الجزء الأسود. «لا». تحتها، الباب الذي لم يُفتح يومًا... مفتوح. مفتوح على اتساعه.",
+   "next": "col_n004"
+  },
+  "col_n004": {
+   "speaker": "narrator",
+   "text": "الهواء الخارج منه بارد وجاف، كهواء مكتبة قديمة. ومن الداخل يأتي صوت. ليس الحارس. صوت إنسان يبكي.",
+   "next": "col_dark"
+  },
+  "col_dark": {
+   "scene": "dark",
+   "lights": "flicker",
+   "stage": [
+    "yusuf"
+   ],
+   "music": "reveal",
+   "speaker": "narrator",
+   "text": "القسم المظلم. خزائن أرشيف، شاشات مطفأة، وملفات مبعثرة على الأرض كأن أحدًا فتّش فيها بيديه كلتيهما.",
+   "next": "col_n006"
+  },
+  "col_n006": {
+   "speaker": "narrator",
+   "text": "في الوسط، على ركبتيه، يوسف. يمسك ملفًا مفتوحًا. لا يرفع رأسه حين تدخل.",
+   "next": "col_n007"
+  },
+  "col_n007": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "تعال. انظر. أريد أن يراه أحد غيري. كي أعرف أنني لا أتخيل.",
+   "next": "col_file"
+  },
+  "col_file": {
+   "sfx": "page",
+   "effects": [
+    {
+     "do": "clue",
+     "id": 7
+    }
+   ],
+   "speaker": "narrator",
+   "text": "ملف موظف. «يوسف ناصر. فني صيانة. تاريخ الانضمام: قبل ست سنوات». صورة مثبتة بمشبك: الوجه نفسه. الابتسامة نفسها.",
+   "next": "col_n009"
+  },
+  "col_n009": {
+   "speaker": "narrator",
+   "text": "وفي أسفل الصفحة، بختم أحمر: «توفي في اليوم الأول من الإغلاق. سبب الوفاة: حادث في مستودع الأكسجين. الجثة: نُقلت إلى المختبر للحفظ».",
+   "next": "col_n010"
+  },
+  "col_n010": {
+   "speaker": "narrator",
+   "text": "وتحت الختم، بخط يد هاشم: «أخذوا وجهه. سامحني يا يوسف».",
+   "next": "col_n011"
+  },
+  "col_n011": {
+   "speaker": "yusuf",
+   "expr": "blank",
+   "text": "اليوم الأول. مات في اليوم الأول. وأنا... أنا أتذكر اليوم الأول. أتذكر أنني أصلحت التهوية. أتذكر أنني خفت.",
+   "next": "col_n012"
+  },
+  "col_n012": {
+   "speaker": "yusuf",
+   "expr": "blank",
+   "text": "ثم رأيتكم تستيقظون. أنا... لم أنم في كبسولة. الآن أتذكر. لم أكن في الكبسولات أبدًا. كنت واقفًا. أنتظر.",
+   "next": "col_hand"
+  },
+  "col_hand": {
+   "sfx": "heartbeat",
+   "music": "stop",
+   "speaker": "narrator",
+   "text": "يرفع يوسف يده أمام وجهه. يقلبها ببطء تحت الضوء المرتعش. الخط الشاحب على ساعده حيث كان الجرح.",
+   "next": "col_n014"
+  },
+  "col_n014": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "كنت أظن أنني أخاف.",
+   "effects": [
+    {
+     "do": "flag",
+     "name": "yusuf_self_aware",
+     "value": true
+    }
+   ],
+   "next": "col_n015"
+  },
+  "col_n015": {
+   "speaker": "narrator",
+   "text": "يقولها بهدوء. بلا دموع. ثم تأتي الدموع. وتلاحظ، وأنت تكره أنك تلاحظ، أنها شفافة جدًا. أكثر من اللازم.",
+   "next": "col_n016"
+  },
+  "col_n016": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "كل مرة خفت فيها معكم... كل مرة ارتجفت. هل كان ذلك حقيقيًّا؟ أم كنت أقلّدكم فقط؟ كيف أعرف الفرق يا {name}؟ كيف يعرف أي أحد الفرق؟",
+   "next": "col_n017"
+  },
+  "col_n017": {
+   "music": "yusuf",
+   "choices": [
+    {
+     "text": "(تجلس بجانبه) لا أعرف. لكن دموعك الآن تبدو حقيقية جدًا.",
+     "next": "col_comfort",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 15
+      }
+     ]
+    },
+    {
+     "text": "(تبقى واقفًا) لا أعرف ماذا أقول لك.",
+     "next": "col_stand",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 0
+      }
+     ]
+    },
+    {
+     "text": "(تتراجع) ابتعد عني. لا أعرف ما أنت.",
+     "next": "col_recoil",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": -15
+      },
+      {
+       "do": "suspicion",
+       "who": "yusuf",
+       "by": 15
+      }
+     ]
+    }
+   ]
+  },
+  "col_comfort": {
+   "speaker": "narrator",
+   "text": "تجلس على الأرض الباردة بجانبه. كتفك يلمس كتفه. دافئ. دافئ كمحرك. لكنه يرتجف.",
+   "next": "col_n019"
+  },
+  "col_n019": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "شكرًا. لا تتحرك. فقط... ابقَ هنا قليلًا. كما يفعل الناس.",
+   "next": "col_vote_memory"
+  },
+  "col_stand": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "لا بأس. لو كنت مكانك لما عرفت أيضًا. أنا نفسي لا أعرف ماذا أقول لنفسي.",
+   "next": "col_vote_memory"
+  },
+  "col_recoil": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "نعم. نعم، معك حق. ابتعد. لو كنت مكانك لابتعدت أيضًا.",
+   "next": "col_n022"
+  },
+  "col_n022": {
+   "speaker": "narrator",
+   "text": "يضم يوسف ركبتيه إلى صدره كطفل. ويبقى الملف مفتوحًا على الأرض بينكما.",
+   "next": "col_vote_memory"
+  },
+  "col_vote_memory": {
+   "if": {
+    "var": "flags.wrong_vote_death",
+    "op": "==",
+    "value": true
+   },
+   "else": "col_vm_locked",
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "والتصويت... شخص بريء دخل تلك الحجرة. وأنا الذي كان يجب أن يدخلها. كنت أجلس بينكم ونحن نختار من يموت، وأنا لا أعرف أنني أنا السبب.",
+   "next": "col_vm_who"
+  },
+  "col_vm_who": {
+   "if": {
+    "not": {
+     "var": "alive.layla",
+     "op": "==",
+     "value": true
+    }
+   },
+   "else": "col_vm_who_k",
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "ليلى قالت لي مرة إنني الوحيد الذي لا يفقد أعصابه. الآن أعرف لماذا.",
+   "next": "col_helper"
+  },
+  "col_vm_who_k": {
+   "if": {
+    "not": {
+     "var": "alive.karim",
+     "op": "==",
+     "value": true
+    }
+   },
+   "else": "col_vm_who_h",
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "كريم كان على حق من أول يوم. الذئب يساعد الخراف أولًا. ومات وهو يظن أن الذئب واحد منا.",
+   "next": "col_helper"
+  },
+  "col_vm_who_h": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "هاشم نظر إليّ قبل أن يدخل. قال سامحني. الآن فهمت. كان يعتذر لي... وأنا من كان يجب أن يعتذر.",
+   "next": "col_helper"
+  },
+  "col_vm_locked": {
+   "if": {
+    "var": "flags.yusuf_locked_out",
+    "op": "==",
+    "value": true
+   },
+   "else": "col_vm_failed",
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "كنتم على حق حين أخرجتموني. كنت أظن أنكم تظلمونني. كنتم تحمون أنفسكم مني. من شيء لم أعرف أنه أنا.",
+   "next": "col_helper"
+  },
+  "col_vm_failed": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "وأنت حاولت أن تقول لهم في التصويت. ولم يصدقك أحد. ولا أنا صدقتك. أنا آسف يا {name}. كنت ترى ما لم أرَه في المرآة.",
+   "next": "col_helper"
+  },
+  "col_helper": {
+   "sfx": "footsteps",
+   "speaker": "narrator",
+   "text": "خطوات خلفكما. بطيئة، متعبة. تلتفت.",
+   "next": "col_helper_h"
+  },
+  "col_helper_h": {
+   "if": {
+    "var": "alive.hashim",
+    "op": "==",
+    "value": true
+   },
+   "else": "col_helper_l",
+   "stage": [
+    "yusuf",
+    "hashim"
+   ],
+   "speaker": "narrator",
+   "text": "هاشم. يستند إلى إطار الباب، يلهث. ينظر إلى الملف على الأرض. ثم، لأول مرة، ينظر إلى يوسف مباشرة. ولا يرتجف.",
+   "next": "col_n031"
+  },
+  "col_n031": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "لم يكن يُفترض أن تعرف. هذا ما أراده. أن تعيش كإنسان من الداخل. أن تصدق كل شيء.",
+   "next": "col_n032"
+  },
+  "col_n032": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "من؟ من أراد؟ قلها يا هاشم!",
+   "next": "col_n033"
+  },
+  "col_n033": {
+   "speaker": "hashim",
+   "expr": "sad",
+   "text": "أنت يا بني. الجزء الآخر منك. الجزء الذي لا يبتسم. أنت لست وحشًا. أنت أجمل خطأ صنعته في حياتي.",
+   "next": "col_n034"
+  },
+  "col_n034": {
+   "speaker": "narrator",
+   "text": "يقترب العجوز، وبيد ترتجف، يضعها على رأس يوسف. كأب. كمن يبارك طفلًا لا يعرف أنه طفله.",
+   "next": "col_n035"
+  },
+  "col_n035": {
+   "choices": [
+    {
+     "text": "هاشم، ماذا تعني «الجزء الآخر»؟",
+     "next": "col_helper_h_ask",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": 5
+      }
+     ]
+    },
+    {
+     "text": "(تصمت وتترك اللحظة لهما)",
+     "next": "col_helper_h_silent",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": 5
+      },
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 5
+      }
+     ]
+    }
+   ]
+  },
+  "col_helper_h_ask": {
+   "speaker": "hashim",
+   "expr": "fear",
+   "text": "لا أستطيع أن أقولها هنا. الجدران... الجدران تسمع. اذهبوا إلى حيث ينتهي هذا القسم. هناك غرفة لم أدخلها منذ سنة. هو هناك.",
+   "next": "col_end"
+  },
+  "col_helper_h_silent": {
+   "speaker": "narrator",
+   "text": "لا تقول شيئًا. يبكي يوسف وهاشم يمسح رأسه. لا أحد في هذه المحطة رأى شيئًا كهذا من قبل. ربما لا أحد في العالم.",
+   "next": "col_end"
+  },
+  "col_helper_l": {
+   "if": {
+    "var": "alive.layla",
+    "op": "==",
+    "value": true
+   },
+   "else": "col_helper_k",
+   "stage": [
+    "yusuf",
+    "layla"
+   ],
+   "speaker": "narrator",
+   "text": "ليلى. معطفها الأبيض رمادي من الغبار. تنظر إلى الملف، ثم إلى يوسف، ثم إلى يده.",
+   "next": "col_n039"
+  },
+  "col_n039": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "يوسف... يدك. الجرح. أنا رأيته يلتئم ولم أصدق عيني. كنت طبيبة سيئة بما يكفي لأكذب على نفسي.",
+   "next": "col_n040"
+  },
+  "col_n040": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "هل يجب أن تخافي مني يا ليلى؟",
+   "next": "col_n041"
+  },
+  "col_n041": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "لا أعرف. لكنك كسرت الزجاج من أجلي. الوحوش لا تفعل ذلك. أو ربما تفعل. لم أعد أعرف ما تفعله الوحوش.",
+   "next": "col_end"
+  },
+  "col_helper_k": {
+   "stage": [
+    "yusuf",
+    "karim"
+   ],
+   "speaker": "narrator",
+   "text": "كريم. مفتاحه الحديدي في يده، مرفوع. يرى الملف. يرى يوسف. يرفع المفتاح أكثر.",
+   "next": "col_n043"
+  },
+  "col_n043": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "كنت أعرف. من أول يوم. كنت أعرف.",
+   "next": "col_n044"
+  },
+  "col_n044": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "افعلها إن أردت يا كريم. لن أقاومك.",
+   "next": "col_n045"
+  },
+  "col_n045": {
+   "speaker": "narrator",
+   "text": "يبقى المفتاح في الهواء طويلًا. ثم ينزل. ببطء. حتى يرتطم بالأرض.",
+   "next": "col_n046"
+  },
+  "col_n046": {
+   "speaker": "karim",
+   "expr": "sad",
+   "text": "لا. أغلقت بابًا على أناس مرتين. لن أكسر رأس شخص يبكي. حتى لو لم يكن شخصًا.",
+   "next": "col_end"
+  },
+  "col_end": {
+   "stage": [
+    "yusuf"
+   ],
+   "music": "dark",
+   "lights": "dark",
+   "speaker": "yusuf",
+   "text": "هناك صوت في هذه المحطة يعرفني. حين سمعته عند الباب الأحمر تجمدت. كأنه ناداني باسم أقدم من اسمي.",
+   "next": "col_n048"
+  },
+  "col_n048": {
+   "speaker": "yusuf",
+   "text": "سأذهب إليه. سأسأله من أنا. ولا أريد أن أذهب وحدي.",
+   "next": "col_n049"
+  },
+  "col_n049": {
+   "speaker": "narrator",
+   "text": "يقف يوسف. يمد لك يده. اليد التي لم تنزف. تنظر إليها. ثم إلى الظلام في آخر القسم، حيث يومض ضوء أخضر صغير، يومض، يومض، كأنه يتنفس.",
+   "next_chapter": true
+  }
+ }
+}

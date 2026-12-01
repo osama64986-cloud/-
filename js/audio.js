@@ -234,7 +234,7 @@ const MUSIC = {
     };
   },
   guardian(k, out, t0) {
-    const sub = gain(k, 0.22, out);
+    const sub = gain(k, 0.1, out);
     osc(k, 'sine', 36, t0, t0 + 1e5, sub); osc(k, 'sine', 36.6, t0, t0 + 1e5, sub);
     const dr = gain(k, 0.04, out); osc(k, 'sawtooth', 72, t0, t0 + 1e5, filt(k, 'lowpass', 220, 1, dr));
     const s = seq(k, t0 + 1);
@@ -254,7 +254,7 @@ const MUSIC = {
   },
   yusuf(k, out, t0) { return yusufTheme(k, out, t0, 0); },
   reveal(k, out, t0) {
-    const w = gain(k, 1, out);
+    const w = gain(k, 0.6, out);
     const dist = shaper(k, k.sat, w);
     const yus = yusufTheme(k, dist, t0, 1);
     // rising dissonant cluster
@@ -431,13 +431,13 @@ const SFX = {
     const g = gain(k, 0, o); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.25, t + 0.06); g.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
     noise(k, t, 1.25, filt(k, 'highpass', 1800, 0.7, g)); return 1.25;
   },
-  metal_groan(k, t, o) { creak(k, t, 3.5, 0.35, o); creak(k, t + 0.6, 2.8, 0.2, o); return 3.6; },
+  metal_groan(k, t, o) { creak(k, t, 3.5, 0.9, o); creak(k, t + 0.6, 2.8, 0.5, o); return 3.6; },
   water_drip(k, t, o) { drip(k, t, 0.4, o); return 1.2; },
   footsteps(k, t, o) { for (let i = 0; i < 4; i++) step(k, t + i * 0.42, o, 0.3); return 1.8; },
   running(k, t, o) { for (let i = 0; i < 7; i++) step(k, t + i * 0.2, o, 0.35); return 1.6; },
   heartbeat(k, t, o) { thump(k, t, 50, 0.7, o, 0.3); thump(k, t + 0.27, 46, 0.5, o, 0.3); return 0.8; },
   breath(k, t, o) {
-    for (const [off, f, d, v] of [[0, 1100, 0.9, 0.2], [1.0, 700, 1.4, 0.16]]) {
+    for (const [off, f, d, v] of [[0, 1100, 0.9, 0.45], [1.0, 700, 1.4, 0.35]]) {
       const g = gain(k, 0, o), s = t + off;
       g.gain.setValueAtTime(0.0001, s); g.gain.linearRampToValueAtTime(v, s + d * 0.4);
       for (let i = 1; i < 5; i++) g.gain.linearRampToValueAtTime(v * rnd(0.5, 1), s + d * (0.4 + i * 0.1)); // shaky
@@ -524,15 +524,15 @@ const SFX = {
     return 1.2;
   },
   radio(k, t, o) {
-    const g = gain(k, 0.12, o); g.gain.linearRampToValueAtTime(0.0001, t + 1.5);
+    const g = gain(k, 0.4, o); g.gain.linearRampToValueAtTime(0.0001, t + 1.5);
     const bp = filt(k, 'bandpass', 800, 3, g);
     bp.frequency.setValueAtTime(600, t); bp.frequency.linearRampToValueAtTime(3000, t + 0.7); bp.frequency.linearRampToValueAtTime(1100, t + 1.4);
     noise(k, t, 1.5, bp);
     const w = gain(k, 0.04, g); const sw = osc(k, 'sine', 700, t, t + 1.5, w); sw.frequency.linearRampToValueAtTime(2400, t + 1.4);
     return 1.5;
   },
-  ui_select(k, t, o) { const g = gain(k, 0, o); env(g, t, 0.002, 0.12, 0.06); osc(k, 'sine', 900, t, t + 0.08, g); return 0.1; },
-  ui_back(k, t, o) { const g = gain(k, 0, o); env(g, t, 0.002, 0.12, 0.07); const s = osc(k, 'sine', 700, t, t + 0.09, g); s.frequency.exponentialRampToValueAtTime(450, t + 0.08); return 0.1; },
+  ui_select(k, t, o) { const g = gain(k, 0, o); env(g, t, 0.002, 0.2, 0.06); osc(k, 'sine', 900, t, t + 0.08, g); return 0.1; },
+  ui_back(k, t, o) { const g = gain(k, 0, o); env(g, t, 0.002, 0.2, 0.07); const s = osc(k, 'sine', 700, t, t + 0.09, g); s.frequency.exponentialRampToValueAtTime(450, t + 0.08); return 0.1; },
   page(k, t, o) {
     const g = gain(k, 0, o); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.15, t + 0.12); g.gain.linearRampToValueAtTime(0.0001, t + 0.4);
     const bp = filt(k, 'bandpass', 3000, 0.8, g); bp.frequency.linearRampToValueAtTime(5500, t + 0.35); noise(k, t, 0.42, bp);
@@ -781,7 +781,7 @@ function playSfx(id) {
   const t = c.currentTime + 0.01;
   const bp = filesFor('sfx', id) ? getBuffer('sfx', id) : null;
   const buf = bp && bp.ready;
-  const out = gain(k, 1, k.sfx);
+  const out = gain(k, buf ? 0.8 : 1, k.sfx);
   let len;
   if (buf) {
     const s = c.createBufferSource(); s.buffer = buf; s.connect(out); s.start(t);

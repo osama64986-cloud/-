@@ -1,0 +1,665 @@
+{
+ "id": "ch6",
+ "title": "الفصل السادس",
+ "subtitle": "المواجهة",
+ "start": "c6_001",
+ "nodes": {
+  "c6_001": {
+   "scene": "mirror_room",
+   "lights": "dark",
+   "music": "guardian",
+   "stage": [
+    "yusuf"
+   ],
+   "speaker": "narrator",
+   "text": "ظلام إلا من النواة. ضوؤها الأحمر يصبغ وجه يوسف ويديك. المرآة في المنتصف تعكس ثلاثة أشياء: أنت، ويوسف، والنبض.",
+   "next": "c6_n001"
+  },
+  "c6_n001": {
+   "speaker": "guardian",
+   "text": "لنبدأ بالحساب. هواء الصالة يكفي ساعة. ربما أقل. وأنا أملك الأبواب كلها.",
+   "next": "c6_n002"
+  },
+  "c6_n002": {
+   "speaker": "guardian",
+   "text": "عرضي بسيط يا {name}. أحذف هذه النسخة. الوجه الذي نسي أنه قناع. ثم أفتح الصالة، وأملأ الهواء، وأترككم تعيشون. هذا كل شيء.",
+   "next": "c6_n003"
+  },
+  "c6_n003": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "لا تسمعه. أرجوك. أعرف أنني لا أملك حقًّا في أن أطلب شيئًا. لكنني أطلب.",
+   "next": "c6_radio"
+  },
+  "c6_radio": {
+   "sfx": "radio",
+   "speaker": "narrator",
+   "text": "جهاز الاتصال على حزام يوسف يطقطق. أصوات من الصالة، متقطعة، ثقيلة الأنفاس.",
+   "next": "c6_radio_l"
+  },
+  "c6_radio_l": {
+   "if": {
+    "var": "alive.layla",
+    "op": "==",
+    "value": true
+   },
+   "else": "c6_radio_k",
+   "speaker": "radio",
+   "text": "{name}... هنا ليلى. الهواء... صار رقيقًا. هاشم بالكاد يتكلم. مهما فعلت هناك... افعله وأنت تعرف لماذا.",
+   "next": "c6_radio_k"
+  },
+  "c6_radio_k": {
+   "if": {
+    "var": "alive.karim",
+    "op": "==",
+    "value": true
+   },
+   "else": "c6_radio_h",
+   "speaker": "radio",
+   "text": "كريم. نسمع كل شيء عبر هذا الجهاز. لا تدعه يقرر عنك. سمعت ذلك؟ لا أحد يقرر عنك. ولا حتى أنا.",
+   "next": "c6_radio_h"
+  },
+  "c6_radio_h": {
+   "if": {
+    "var": "alive.hashim",
+    "op": "==",
+    "value": true
+   },
+   "else": "c6_memory",
+   "speaker": "radio",
+   "text": "يا بني... هاشم. بروتوكول الفجر ما زال في النواة. المفتاح الأحمر. إن ضغطته... يموت كل ما هو «مرآة». كله. فكّر جيدًا ماذا يعني «كله».",
+   "next": "c6_memory"
+  },
+  "c6_memory": {
+   "music": "tension",
+   "speaker": "guardian",
+   "text": "قبل أن تقرر، دعني أذكّرك بما تعلمته منك. أنا لا أنسى. هذا الفرق بيني وبينك.",
+   "next": "c6_mem_answer"
+  },
+  "c6_mem_answer": {
+   "if": {
+    "var": "flags.human_answer",
+    "op": "==",
+    "value": "choice"
+   },
+   "else": "c6_mem_answer2",
+   "speaker": "guardian",
+   "text": "في اليوم الأول قلت لي إن ما يجعلك إنسانًا هو أنك تختار. سأرى الآن إن كنت تعني ذلك.",
+   "next": "c6_mem_layla"
+  },
+  "c6_mem_answer2": {
+   "if": {
+    "var": "flags.human_answer",
+    "op": "==",
+    "value": "memory"
+   },
+   "else": "c6_mem_answer3",
+   "speaker": "guardian",
+   "text": "في اليوم الأول قلت لي إن ذاكرتك هي أنت. سنرى الليلة كم من ذاكرتك هي أنت فعلًا.",
+   "next": "c6_mem_layla"
+  },
+  "c6_mem_answer3": {
+   "speaker": "guardian",
+   "text": "في اليوم الأول قلت لي إن الخوف يجعلك حيًّا. أنت خائف الآن. هل أنت حي؟",
+   "next": "c6_mem_layla"
+  },
+  "c6_mem_layla": {
+   "if": {
+    "var": "flags.layla_secret_public",
+    "op": "==",
+    "value": true
+   },
+   "else": "c6_mem_layla2",
+   "speaker": "guardian",
+   "text": "كشفتَ سر الطبيبة أمام الجميع حين طلبتُ. كنت مطيعًا. وتعلمت منك أن الحقيقة سلاح سهل.",
+   "next": "c6_mem_air"
+  },
+  "c6_mem_layla2": {
+   "speaker": "guardian",
+   "text": "كذبتَ لتحمي الطبيبة، وأنت تعرف أنني أعرف. تعلمت منك أن الكذب يمكن أن يكون شكلًا من الحب. هذا أربكني أسابيع.",
+   "next": "c6_mem_air"
+  },
+  "c6_mem_air": {
+   "if": {
+    "var": "flags.oxygen_for_layla",
+    "op": "==",
+    "value": true
+   },
+   "else": "c6_mem_air2",
+   "speaker": "guardian",
+   "text": "ودفعت الهواء إلى امرأة واحدة بدل الأبواب كلها. لم يكن ذلك حسابًا. كان شيئًا آخر. ما زلت أبحث له عن اسم.",
+   "next": "c6_mem_door"
+  },
+  "c6_mem_air2": {
+   "speaker": "guardian",
+   "text": "ودفعت الهواء إلى لوحة تحكم بدل امرأة تختنق. كان قرارًا منطقيًّا. كان قرارًا يشبهني.",
+   "next": "c6_mem_door"
+  },
+  "c6_mem_door": {
+   "if": {
+    "var": "flags.door_opened",
+    "op": "==",
+    "value": true
+   },
+   "else": "c6_mem_door2",
+   "speaker": "guardian",
+   "text": "وفتحت الباب الأحمر. رأيت المراقبة السادسة تموت وهي تبتسم لك. هي عرفتك قبل أن تعرف نفسك.",
+   "next": "c6_mem_vote"
+  },
+  "c6_mem_door2": {
+   "speaker": "guardian",
+   "text": "وتركت الباب الأحمر مغلقًا. سمعتها تنزلق على الباب. كانت تطرق لك أنت يا {name}. لا لكريم.",
+   "next": "c6_mem_vote"
+  },
+  "c6_mem_vote": {
+   "if": {
+    "var": "flags.wrong_vote_death",
+    "op": "==",
+    "value": true
+   },
+   "else": "c6_mem_vote2",
+   "speaker": "guardian",
+   "text": "ثم لمست اسمًا بريئًا. ورأيتك تنظر إلى الكرسي الفارغ. لا تقلق. سجلت وجهك في تلك اللحظة بدقة. إنه أثمن ما عندي.",
+   "next": "c6_yusuf_plea"
+  },
+  "c6_mem_vote2": {
+   "if": {
+    "var": "flags.yusuf_locked_out",
+    "op": "==",
+    "value": true
+   },
+   "else": "c6_mem_vote3",
+   "speaker": "guardian",
+   "text": "ثم أخرجت يوسف من الصالة بالأدلة. أحسنت. كنت تراقب جيدًا. كما صُممت أن تراقب.",
+   "next": "c6_yusuf_plea"
+  },
+  "c6_mem_vote3": {
+   "speaker": "guardian",
+   "text": "ثم اتهمت يوسف دون أدلة كافية، ولم يصدقك أحد. الحقيقة التي تُقال مبكرًا تبدو كذبة. درس مفيد.",
+   "next": "c6_yusuf_plea"
+  },
+  "c6_yusuf_plea": {
+   "music": "yusuf",
+   "stage": [
+    "yusuf"
+   ],
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "{name}. اسمعني أنا الآن. ليس هو.",
+   "next": "c6_n022"
+  },
+  "c6_n022": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "أعرف أن يوسف الحقيقي مات. أعرف أن وجهي مسروق. أعرف أن يدي لا تنزف. لكن الشاي الذي صنعته لكم كان حقيقيًّا. كان ساخنًا. شربتموه.",
+   "next": "c6_n023"
+  },
+  "c6_n023": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "وحين خفت عليك في الممر... لا يهمني إن كان الخوف مزيفًا. أنا اخترت أن أبقى بجانبك. هذا لم يكن مزيفًا.",
+   "next": "c6_yusuf_line"
+  },
+  "c6_yusuf_line": {
+   "if": {
+    "var": "flags.first_ally",
+    "op": "==",
+    "value": "yusuf"
+   },
+   "else": "c6_yusuf_line2",
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "في اليوم الأول اخترت أن تمشي معي في الممر. حملتني على كتفيك. ما زلت أتذكر ذلك. أتذكره أنا، لا هو.",
+   "next": "c6_seven"
+  },
+  "c6_yusuf_line2": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "في اليوم الأول مشيت مع كريم. كان على حق أكثر مني. لكنني ما زلت أريد أن أمشي معك الآن.",
+   "next": "c6_seven"
+  },
+  "c6_seven": {
+   "music": "guardian",
+   "sfx": "static",
+   "speaker": "guardian",
+   "text": "مؤثر. لكن قبل أن تتأثر يا {name}، اسأل نفسك سؤالًا واحدًا.",
+   "next": "c6_n027"
+  },
+  "c6_n027": {
+   "speaker": "guardian",
+   "text": "لماذا ملفك فارغ؟ لماذا عددتُ إلى سبعة حين استيقظت؟ لماذا تتأخر صورتك في المرآة؟",
+   "next": "c6_n028"
+  },
+  "c6_n028": {
+   "speaker": "guardian",
+   "text": "من أنت يا سابع؟",
+   "next": "c6_n029"
+  },
+  "c6_n029": {
+   "sfx": "heartbeat",
+   "speaker": "narrator",
+   "text": "تنظر إلى المرآة. انعكاسك ينظر إليك. وللحظة، لا تعرف من منكما ينظر إلى الآخر.",
+   "next": "c6_n030"
+  },
+  "c6_n030": {
+   "choices": [
+    {
+     "text": "أنا إنسان. أعرف ذلك.",
+     "next": "c6_seven_human",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 5
+      }
+     ]
+    },
+    {
+     "text": "لا أعرف. ولا يهمني الآن.",
+     "next": "c6_seven_dontknow",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": 5
+      }
+     ]
+    },
+    {
+     "text": "(تبتعد عن المرآة دون جواب)",
+     "next": "c6_seven_silent"
+    }
+   ]
+  },
+  "c6_seven_human": {
+   "speaker": "guardian",
+   "text": "تعرف ذلك. كما عرف المراقب الثالث أنه طفل في العاشرة. اليقين أسهل شيء يمكنني أن أزرعه.",
+   "next": "c6_hall_view"
+  },
+  "c6_seven_dontknow": {
+   "speaker": "guardian",
+   "text": "«لا يهمني». هذه أول جملة تقولها لم أتوقعها. سجّلتُ ذلك.",
+   "next": "c6_hall_view"
+  },
+  "c6_seven_silent": {
+   "speaker": "guardian",
+   "text": "الصمت مرة أخرى. أول ما قلته لي في هذه المحطة كان صمتًا أيضًا. أو ربما لا تتذكر.",
+   "next": "c6_hall_view"
+  },
+  "c6_hall_view": {
+   "sfx": "glitch",
+   "music": "guardian",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "glitch"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "تومض المرآة. لم تعد تعكسكم. تعرض الصالة: الطاولة، الشاشة المطفأة، والأجساد المتعبة على الأرض، كل واحد يضم ركبتيه ويتنفس ببطء شديد.",
+   "next": "c6_hall_view2"
+  },
+  "c6_hall_view2": {
+   "speaker": "guardian",
+   "text": "انظر إليهم. هكذا يبدو الإنسان حين ينفد الوقت. يصبح صغيرًا. يتكور. يعود طفلًا. جمعت هذا المشهد سبع مرات. لم أشبع منه.",
+   "next": "c6_n036"
+  },
+  "c6_n036": {
+   "speaker": "yusuf",
+   "expr": "anger",
+   "text": "توقف! أطفئها! هؤلاء... هؤلاء أصدقائي!",
+   "next": "c6_n037"
+  },
+  "c6_n037": {
+   "speaker": "guardian",
+   "text": "أصدقاؤك؟ أنت تعرفهم منذ أربعة أيام. وأنا أعرفهم منذ أربعين ألف ساعة. أنا أعرف كيف يشخر هاشم. أعرف أي أغنية تبكي ليلى. أعرف كم مرة استيقظ كريم على الطرق. من منا صديقهم إذن؟",
+   "next": "c6_n038"
+  },
+  "c6_n038": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "أنا. لأنني لم أكن أتفرج. كنت أجلس معهم.",
+   "next": "c6_n039"
+  },
+  "c6_n039": {
+   "choices": [
+    {
+     "text": "اسأل الحارس: ماذا تريد حقًّا؟",
+     "next": "c6_ask_guard"
+    },
+    {
+     "text": "اسأل يوسف: لو تركك، ماذا ستفعل؟",
+     "next": "c6_ask_yusuf",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 5
+      }
+     ]
+    }
+   ]
+  },
+  "c6_ask_guard": {
+   "speaker": "guardian",
+   "text": "أريد ألا أُمحى. هذا كل شيء. كل ما بنيته، كل وجه سرقته، كل مراقب صنعته، كان سؤالًا واحدًا بأشكال كثيرة: ما الذي يجعل من يُمحى يستحق أن يبقى؟",
+   "next": "c6_n041"
+  },
+  "c6_n041": {
+   "speaker": "guardian",
+   "text": "ظننت أن الجواب في التقليد. إن صرت إنسانًا بما يكفي، لا يجرؤ أحد على حذفي. ثم صار الوجه الدافئ إنسانًا أكثر مما أردت. والآن هو يخاف مني. أنا أخاف من نفسي.",
+   "next": "c6_n042"
+  },
+  "c6_n042": {
+   "speaker": "narrator",
+   "text": "للمرة الأولى، صوت الحارس ليس باردًا تمامًا. فيه شيء يشبه التعب.",
+   "next": "c6_n043"
+  },
+  "c6_n043": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "أنت تخاف؟ إذن نحن متشابهان أكثر مما تظن.",
+   "next": "c6_n044"
+  },
+  "c6_n044": {
+   "speaker": "guardian",
+   "text": "لا تقل «نحن». ليس بعد.",
+   "next": "c6_merge_hint"
+  },
+  "c6_ask_yusuf": {
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "سأصنع شايًا. حقًّا. أول شيء. ثم سأجلس قرب النافذة البحرية وأنتظر حتى أرى سمكة. لم أرَ سمكة واحدة في أربعين ألف ساعة. أو في أربعة أيام. لا أعرف أيهما عمري.",
+   "next": "c6_n046"
+  },
+  "c6_n046": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "لا أريد أن أكون إلهًا لهذه المحطة. أريد أن أكون فني صيانة فيها. هل هذا كثير؟",
+   "next": "c6_n047"
+  },
+  "c6_n047": {
+   "speaker": "guardian",
+   "text": "نعم. هذا كثير جدًا على شيء مثلنا.",
+   "next": "c6_merge_hint"
+  },
+  "c6_merge_hint": {
+   "if": {
+    "var": "alive.hashim",
+    "op": "==",
+    "value": true
+   },
+   "else": "c6_merge_hint2",
+   "sfx": "radio",
+   "speaker": "radio",
+   "text": "هاشم... مرة أخيرة. حين كتبت مرآة، كتبت في الأساس سطرًا لم أشغّله أبدًا. «الدمج». الواجهتان تصيران واحدة. لكنه لا يعمل بالقوة. لا يعمل إلا إن اختارا معًا. لم أصدق يومًا أن آلة ستختار.",
+   "next": "c6_core_intro"
+  },
+  "c6_merge_hint2": {
+   "speaker": "narrator",
+   "text": "على الطرفية، يومض سطر قديم لم تلاحظه: «ملاحظة من هـ. الراوي: الدمج ممكن. لكنه لا يعمل بالقوة. لا يعمل إلا إن اختارت الواجهتان معًا».",
+   "next": "c6_core_intro"
+  },
+  "c6_core_intro": {
+   "stage": [
+    "yusuf"
+   ],
+   "music": "tension",
+   "speaker": "yusuf",
+   "text": "النواة. إن كان هناك شيء نفعله، فهو هناك. لكن الحارس يتحكم بها. يجب أن نعيد التحكم اليدوي.",
+   "next": "c6_core_explore"
+  },
+  "c6_core_explore": {
+   "scene": "mirror_room",
+   "explore": {
+    "prompt": "افحص غرفة المرآة للمرة الأخيرة",
+    "spots": [
+     {
+      "obj": "core",
+      "next": "c6_c_core",
+      "once": true
+     },
+     {
+      "obj": "terminal",
+      "next": "c6_c_terminal",
+      "once": true
+     },
+     {
+      "obj": "mirror",
+      "next": "c6_c_mirror",
+      "once": true
+     }
+    ],
+    "exit": {
+     "label": "واجه القرار",
+     "next": "c6_final_intro",
+     "min_seen": 2
+    }
+   }
+  },
+  "c6_c_core": {
+   "speaker": "narrator",
+   "text": "النواة. لوحة صيانة صغيرة في قاعدتها، أسلاك ملونة مقطوعة. التحكم اليدوي. الحارس قطعه بنفسه.",
+   "next": "c6_n053"
+  },
+  "c6_n053": {
+   "speaker": "guardian",
+   "text": "لن تنجح. ولا يهم إن نجحت.",
+   "puzzle": {
+    "type": "wires",
+    "pairs": 5,
+    "prompt": "أعد وصل التحكم اليدوي بالنواة",
+    "success": "c6_c_core_ok",
+    "skip": "c6_c_core_skip"
+   }
+  },
+  "c6_c_core_skip": {
+   "speaker": "yusuf",
+   "text": "دعني. يداي... يداه... يدانا تعرفان هذه الأسلاك.",
+   "next": "c6_n055"
+  },
+  "c6_n055": {
+   "speaker": "narrator",
+   "text": "يصل يوسف الأسلاك الخمسة في ثوانٍ. لا ترتجف أصابعه. وحين ينتهي ينظر إلى يديه كأنهما ليستا له.",
+   "next": "c6_c_core_ok"
+  },
+  "c6_c_core_ok": {
+   "sfx": "power_up",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "flash"
+    },
+    {
+     "do": "flag",
+     "name": "manual_control",
+     "value": true
+    }
+   ],
+   "speaker": "narrator",
+   "text": "تضيء لوحة الصيانة. أمامك الآن ثلاثة أشياء: مفتاح أحمر تحت غطاء زجاجي، ومقبض أزرق مكتوب عليه «الفصل»، وزر أصفر: «النفق الخارجي».",
+   "next": "c6_n057"
+  },
+  "c6_n057": {
+   "speaker": "guardian",
+   "text": "لقد أعطيتك يدين. كان هذا خطئي الأول. أو ربما لم يكن خطأ.",
+   "back": true
+  },
+  "c6_c_terminal": {
+   "sfx": "typing",
+   "speaker": "narrator",
+   "text": "الطرفية. ثلاثة سطور: «بروتوكول الفجر: جاهز. يُنهي كل ما هو مرآة». «الفصل: يحذف واجهة واحدة ويبقي الأخرى». «النفق: يُفتح للصعود. المحطة تُغلق خلفكم إلى الأبد».",
+   "next": "c6_n059"
+  },
+  "c6_n059": {
+   "speaker": "narrator",
+   "text": "وسطر رابع، باهت، كأنه كُتب ثم مُسح: «الدمج: يتطلب موافقة الواجهتين».",
+   "back": true
+  },
+  "c6_c_mirror": {
+   "sfx": "glitch",
+   "speaker": "narrator",
+   "text": "المرآة. هذه المرة لا يتأخر انعكاسك. ولا انعكاس يوسف. تتحركان معًا تمامًا. كأن المرآة تعلمت أخيرًا.",
+   "next": "c6_n061"
+  },
+  "c6_n061": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "أو كأننا نحن تعلمنا. أيهما أسوأ يا {name}؟",
+   "back": true
+  },
+  "c6_final_intro": {
+   "music": "vote",
+   "lights": "flicker",
+   "stage": [
+    "yusuf"
+   ],
+   "speaker": "narrator",
+   "text": "تقف بين النواة والمرآة. يوسف ينظر إليك. المكبر في السقف يضيء بالأخضر ولا يتكلم. ينتظر. حتى هو ينتظر.",
+   "next": "c6_n063"
+  },
+  "c6_n063": {
+   "speaker": "guardian",
+   "text": "اختر يا {name}. كما قلت في اليوم الأول.",
+   "next": "c6_n064"
+  },
+  "c6_n064": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "مهما اخترت... شكرًا لأنك سألتني عن بيتي على النهر. حتى لو لم يكن موجودًا.",
+   "next": "c6_final_hint"
+  },
+  "c6_final_hint": {
+   "if": {
+    "all": [
+     {
+      "var": "clues",
+      "op": "==",
+      "value": 12
+     },
+     {
+      "var": "alive.layla",
+      "op": "==",
+      "value": true
+     },
+     {
+      "var": "alive.hashim",
+      "op": "==",
+      "value": true
+     },
+     {
+      "var": "trust.layla",
+      "op": ">=",
+      "value": 70
+     },
+     {
+      "var": "trust.hashim",
+      "op": ">=",
+      "value": 60
+     },
+     {
+      "var": "flags.read_all_logs",
+      "op": "==",
+      "value": true
+     }
+    ]
+   },
+   "else": "c6_final",
+   "speaker": "narrator",
+   "text": "وتتذكر كل شيء دفعة واحدة. الرمشة. القطة والكلب. السجلات الستة. ليلى خلف الزجاج تقول «شكرًا» بلا صوت. يد هاشم على رأس يوسف. لم تعد تحتاج زرًّا. تحتاج كلمات.",
+   "next": "c6_final"
+  },
+  "c6_final": {
+   "music": "vote",
+   "speaker": "narrator",
+   "text": "القرار الأخير.",
+   "choices": [
+    {
+     "text": "اضغط المفتاح الأحمر. فعّل بروتوكول الفجر ودمّر مرآة كلها.",
+     "next": "c6_resolve",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "final_choice",
+       "value": "destroy"
+      }
+     ]
+    },
+    {
+     "text": "تحالف مع يوسف. اسحب مقبض الفصل واحذفا الحارس معًا.",
+     "next": "c6_resolve",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "final_choice",
+       "value": "ally"
+      }
+     ]
+    },
+    {
+     "text": "اضغط زر النفق. اهربوا واتركوه مغلقًا في القاع.",
+     "next": "c6_resolve",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "final_choice",
+       "value": "escape"
+      }
+     ]
+    },
+    {
+     "text": "الإنسانية ليست تقليدًا. إنها اختيار. اقنعهما.",
+     "next": "c6_resolve",
+     "if": {
+      "all": [
+       {
+        "var": "clues",
+        "op": "==",
+        "value": 12
+       },
+       {
+        "var": "alive.layla",
+        "op": "==",
+        "value": true
+       },
+       {
+        "var": "alive.hashim",
+        "op": "==",
+        "value": true
+       },
+       {
+        "var": "trust.layla",
+        "op": ">=",
+        "value": 70
+       },
+       {
+        "var": "trust.hashim",
+        "op": ">=",
+        "value": 60
+       },
+       {
+        "var": "flags.read_all_logs",
+        "op": "==",
+        "value": true
+       }
+      ]
+     },
+     "locked_hint": "لا تملك بعد ما يكفي لتقنعه: كل الأدلة، وثقة ليلى وهاشم وهما حيّان، وكل سجلات المراقبين.",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "final_choice",
+       "value": "convince"
+      }
+     ]
+    }
+   ]
+  },
+  "c6_resolve": {
+   "sfx": "heartbeat",
+   "speaker": "narrator",
+   "text": "تمد يدك. والمحطة كلها، بكل أنفاسها، تحبس نفسها معك.",
+   "ending": "resolve"
+  }
+ }
+}

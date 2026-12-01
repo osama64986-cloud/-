@@ -162,6 +162,13 @@ export class UI {
     return { promise, settle };
   }
 
+  /** Marks the UI as waiting for the player (read by tests/playthrough.mjs; harmless otherwise). */
+  ready(kind) {
+    const b = document.body.dataset;
+    b.wait = kind;
+    b.step = String((Number(b.step) || 0) + 1);
+  }
+
   saved(state) {
     document.body.dataset.node = state.node;   // read by tests/playthrough.mjs
     if (state.ending && this.data.nodes.get(state.node)?.end) return;
@@ -213,8 +220,8 @@ export class UI {
     const shown = $('#line .shown');
     const rest = $('#line .rest');
     const mark = $('#advance-mark');
-    box.classList.toggle('narrator', speaker === 'narrator');
-    box.classList.toggle('guardian', speaker === 'guardian');
+    box.classList.toggle('is-narrator', speaker === 'narrator');
+    box.classList.toggle('is-guardian', speaker === 'guardian');
     const name = this.speakerName(speaker);
     nameEl.textContent = name;
     nameEl.hidden = !name;
@@ -289,6 +296,7 @@ export class UI {
       p.settle({ caught });
     };
     box.focus({ preventScroll: true });
+    this.ready(slip ? 'slip' : 'say');
     return p.promise;
   }
 
@@ -320,6 +328,7 @@ export class UI {
       } else {
         b.addEventListener('click', () => { this.sfx('ui_select'); p.settle(c.index); });
       }
+      b.dataset.index = String(c.index);
       enabled[n] = c.enabled ? c.index : null;
       wrap.append(b);
     });
@@ -339,6 +348,7 @@ export class UI {
       });
     }
     wrap.querySelector('button:not([disabled])')?.focus({ preventScroll: true });
+    this.ready('choose');
     return p.promise;
   }
 
@@ -346,14 +356,15 @@ export class UI {
     const handle = openPuzzle($('#puzzle'), spec, { sfx: (id) => this.sfx(id) });
     const p = this.prompt(() => handle.close());
     handle.promise.then((r) => p.settle(r));
+    this.ready('puzzle');
     return p.promise;
   }
 
   /** Explore: hotspots over the scene + a list of the same spots as buttons. */
   explore(view) {
     const box = $('#dialogue');
-    box.classList.add('narrator');
-    box.classList.remove('guardian');
+    box.classList.add('is-narrator');
+    box.classList.remove('is-guardian');
     $('#speaker-name').hidden = true;
     $('#line .shown').textContent = view.prompt;
     $('#line .rest').textContent = '';
@@ -399,6 +410,7 @@ export class UI {
     this.spots = view.spots;
     this.choiceKeys = (n) => { if (keyed[n]) pick(keyed[n]); };
     this.layoutHotspots();
+    this.ready('explore');
     return p.promise;
   }
 
@@ -423,6 +435,7 @@ export class UI {
     removeTimer = () => clearInterval(iv);
     this.titleDone = () => { if (left < 2.6) p.settle(); };
     this.advanceHandler = this.titleDone;
+    this.ready('title');
     return p.promise;
   }
 
@@ -436,6 +449,7 @@ export class UI {
     $('#ending-count').textContent = `وصلت إلى ${arNum(seen.length)} من ${arNum(ENDING_IDS.length)} نهايات`;
     this.show('screen-ending');
     $('#screen-ending .btn-primary').focus({ preventScroll: true });
+    this.ready('ending');
     return Promise.resolve();
   }
 

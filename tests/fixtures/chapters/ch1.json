@@ -40,7 +40,7 @@
     "c1_090": { "lights": "dark", "effects": [ { "do": "flag", "name": "oxygen_for_layla", "value": false }, { "do": "trust", "who": "layla", "by": -20 }, { "do": "fx", "name": "fade" } ], "speaker": "narrator", "text": "نفد الأكسجين. سقطت على الأرض… ثم عادت الأنوار وحدها.", "next": "c1_030" },
     "c1_030": { "scene": "hall", "music": "vote", "lights": "normal", "stage": ["layla", "karim", "hashim", "yusuf"], "sfx": "static", "speaker": "guardian", "text": "صوّتوا. واحد منكم ليس كما يبدو.", "next": "c1_031" },
     "c1_031": { "speaker": "narrator", "text": "الجميع ينظر إليك.", "choices": [
-      { "text": "أصوّت على كريم.", "next": "c1_040", "effects": [ { "do": "flag", "name": "voted", "value": "karim" }, { "do": "kill", "who": "karim" }, { "do": "flag", "name": "wrong_vote_death", "value": true }, { "do": "trust", "who": "layla", "by": -30 }, { "do": "trust", "who": "hashim", "by": -30 }, { "do": "trust", "who": "yusuf", "by": -30 } ] },
+      { "text": "أصوّت على كريم.", "next": "c1_040", "effects": [ { "do": "flag", "name": "voted", "value": "karim" }, { "do": "kill", "who": "karim" }, { "do": "flag", "name": "wrong_vote_death", "value": true }, { "do": "trust", "who": "layla", "by": -35 }, { "do": "trust", "who": "hashim", "by": -35 }, { "do": "trust", "who": "yusuf", "by": -35 } ] },
       { "text": "أصوّت على يوسف.", "next": "c1_040", "if": { "var": "clues", "op": ">=", "value": 3 }, "locked_hint": "لا تملك أدلة كافية.", "effects": [ { "do": "flag", "name": "voted", "value": "yusuf" } ] },
       { "text": "أمتنع عن التصويت.", "next": "c1_040", "effects": [ { "do": "suspicion", "who": "hashim", "by": 10 } ] }
     ] },
