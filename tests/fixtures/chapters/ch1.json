@@ -1,0 +1,50 @@
+{
+  "id": "ch1",
+  "title": "الفصل الأول",
+  "subtitle": "اختبار الاستيقاظ",
+  "start": "c1_001",
+  "nodes": {
+    "c1_001": { "scene": "pods", "music": "ambient", "lights": "normal", "speaker": "narrator", "text": "تفتح عينيك داخل كبسولة باردة. الزجاج يتعرّق.", "next": "c1_002" },
+    "c1_002": { "stage": ["yusuf", "karim"], "sfx": "pod_open", "speaker": "player", "text": "اسمي {name}… هذا كل ما أتذكره.", "next": "c1_003" },
+    "c1_003": { "speaker": "yusuf", "expr": "smile", "text": "أهلاً يا {name}. لا تخف، أنا يوسف. كنت أنتظرك منذ ثلاثة أيام.", "slip": { "clue": 1, "window": 2.5, "caught": "c1_004", "missed": "c1_005" } },
+    "c1_004": { "speaker": "narrator", "text": "لمحت وجهه يرتجف لجزء من الثانية. كأن صورته تقطّعت.", "next": "c1_006" },
+    "c1_005": { "speaker": "narrator", "text": "شعرت أن شيئاً ما فاتك… لكنك لا تعرف ما هو.", "next": "c1_006" },
+    "c1_006": { "speaker": "karim", "expr": "anger", "text": "لا وقت للمجاملات. بمن ستثق أولاً؟", "choices": [
+      { "text": "أثق بيوسف.", "next": "c1_010", "effects": [ { "do": "flag", "name": "first_ally", "value": "yusuf" }, { "do": "trust", "who": "yusuf", "by": 10 } ] },
+      { "text": "أثق بكريم.", "next": "c1_010", "effects": [ { "do": "flag", "name": "first_ally", "value": "karim" }, { "do": "trust", "who": "karim", "by": 10 } ] },
+      { "text": "أقرأ ما في عقولهم.", "next": "c1_010", "if": { "var": "clues", "op": ">=", "value": 12 }, "locked_hint": "تحتاج إلى كل الأدلة." },
+      { "text": "خيار مخفي.", "next": "c1_010", "if": { "var": "flags.never", "op": "==", "value": true } }
+    ] },
+    "c1_010": { "scene": "pods", "speaker": "narrator", "text": "الغرفة صامتة. ربما تجد شيئاً هنا.", "explore": {
+      "prompt": "ابحث في غرفة الكبسولات",
+      "spots": [
+        { "obj": "my_pod", "next": "c1_011", "once": true },
+        { "obj": "wall_panel", "next": "c1_012" },
+        { "obj": "pod_seven", "next": "c1_015", "if": { "var": "flags.first_ally", "op": "==", "value": "karim" } }
+      ],
+      "exit": { "label": "اخرج إلى المستودع", "next": "c1_020", "min_seen": 2 }
+    } },
+    "c1_011": { "speaker": "narrator", "text": "في كبسولتك ورقة صغيرة كُتب عليها: ٤٧١٩.", "effects": [ { "do": "clue", "id": 2 } ], "back": true },
+    "c1_012": { "speaker": "narrator", "text": "لوحة الجدار مقفلة برمز من أربعة أرقام.", "puzzle": { "type": "code", "answer": "4719", "prompt": "أدخل رمز لوحة الجدار.", "hint": "ألم تر أرقاماً في مكان ما؟", "success": "c1_013", "skip": "c1_014" } },
+    "c1_013": { "sfx": "beep", "speaker": "narrator", "text": "انفتحت اللوحة. في داخلها سجل أبواب باسم «مرآة».", "effects": [ { "do": "clue", "id": 3 } ], "back": true },
+    "c1_014": { "speaker": "narrator", "text": "تركت اللوحة. ربما تعود إليها لاحقاً.", "back": true },
+    "c1_015": { "speaker": "karim", "expr": "fear", "text": "هذه الكبسولة السابعة… كانت فارغة منذ البداية.", "effects": [ { "do": "clue", "id": 4 } ], "back": true },
+    "c1_020": { "scene": "oxygen", "lights": "alarm", "music": "oxygen", "sfx": ["alarm", "oxygen_hiss"], "stage": ["layla", "hashim"], "effects": [ { "do": "oxygen", "seconds": 25, "expire": "c1_090" }, { "do": "fx", "name": "shake" } ], "speaker": "hashim", "expr": "fear", "text": "الأكسجين يتسرّب! أمامنا دقائق فقط!", "next": "c1_021" },
+    "c1_021": { "speaker": "layla", "expr": "fear", "text": "لا أستطيع التنفس… ساعدني!", "timer": { "seconds": 10, "default": 1 }, "choices": [
+      { "text": "أعطِ ليلى ما تبقى من الأكسجين.", "next": "c1_022", "effects": [ { "do": "flag", "name": "oxygen_for_layla", "value": true }, { "do": "trust", "who": "layla", "by": 20 } ] },
+      { "text": "استخدمه لفتح لوحة التحكم.", "next": "c1_023", "effects": [ { "do": "flag", "name": "oxygen_for_layla", "value": false }, { "do": "suspicion", "who": "layla", "by": 10 } ] }
+    ] },
+    "c1_022": { "speaker": "narrator", "text": "عليك إصلاح الأسلاك قبل أن ينفد الهواء.", "puzzle": { "type": "wires", "pairs": 4, "prompt": "صل الأسلاك المتشابهة.", "success": "c1_024", "skip": "c1_024" } },
+    "c1_023": { "speaker": "narrator", "text": "تتذكر تسلسل التشغيل… أو تظن ذلك.", "puzzle": { "type": "order", "items": ["افصل التيار", "افتح الصمام", "أعد التيار"], "prompt": "رتّب خطوات التشغيل.", "success": "c1_024", "skip": "c1_024" } },
+    "c1_024": { "effects": [ { "do": "oxygen_stop" } ], "lights": "normal", "speaker": "narrator", "text": "عاد الهواء. لكن شيئاً في المحطة تغيّر.", "next": "c1_030" },
+    "c1_090": { "lights": "dark", "effects": [ { "do": "flag", "name": "oxygen_for_layla", "value": false }, { "do": "trust", "who": "layla", "by": -20 }, { "do": "fx", "name": "fade" } ], "speaker": "narrator", "text": "نفد الأكسجين. سقطت على الأرض… ثم عادت الأنوار وحدها.", "next": "c1_030" },
+    "c1_030": { "scene": "hall", "music": "vote", "lights": "normal", "stage": ["layla", "karim", "hashim", "yusuf"], "sfx": "static", "speaker": "guardian", "text": "صوّتوا. واحد منكم ليس كما يبدو.", "next": "c1_031" },
+    "c1_031": { "speaker": "narrator", "text": "الجميع ينظر إليك.", "choices": [
+      { "text": "أصوّت على كريم.", "next": "c1_040", "effects": [ { "do": "flag", "name": "voted", "value": "karim" }, { "do": "kill", "who": "karim" }, { "do": "flag", "name": "wrong_vote_death", "value": true }, { "do": "trust", "who": "layla", "by": -30 }, { "do": "trust", "who": "hashim", "by": -30 }, { "do": "trust", "who": "yusuf", "by": -30 } ] },
+      { "text": "أصوّت على يوسف.", "next": "c1_040", "if": { "var": "clues", "op": ">=", "value": 3 }, "locked_hint": "لا تملك أدلة كافية.", "effects": [ { "do": "flag", "name": "voted", "value": "yusuf" } ] },
+      { "text": "أمتنع عن التصويت.", "next": "c1_040", "effects": [ { "do": "suspicion", "who": "hashim", "by": 10 } ] }
+    ] },
+    "c1_040": { "if": { "var": "flags.wrong_vote_death", "op": "==", "value": true }, "else": "c1_042", "effects": [ { "do": "fx", "name": "flash" } ], "sfx": "death", "stage": ["layla", "hashim", "yusuf"], "speaker": "narrator", "text": "سقط كريم. ولم يكن هو.", "next": "c1_042" },
+    "c1_042": { "speaker": "narrator", "text": "انتهى الفصل الأول.", "next_chapter": true }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "ch5",
+  "title": "الفصل الخامس",
+  "subtitle": "السجلات",
+  "start": "c5_001",
+  "nodes": {
+    "c5_001": { "scene": "dark", "music": "dark", "lights": "flicker", "stage": [], "speaker": "narrator", "text": "أرشيف المراقبين يمتد في الظلام.", "next": "c5_002" },
+    "c5_002": { "stage": ["layla"], "speaker": "layla", "expr": "sad", "text": "هل نقرأ كل شيء؟ قد لا نحتمل ما سنجده.", "choices": [
+      { "text": "نقرأ كل السجلات.", "next": "c5_010", "effects": [ { "do": "flag", "name": "read_all_logs", "value": true }, { "do": "trust", "who": "layla", "by": 25 }, { "do": "trust", "who": "hashim", "by": 15 },
+        { "do": "clue", "id": 5 }, { "do": "clue", "id": 6 }, { "do": "clue", "id": 7 }, { "do": "clue", "id": 8 }, { "do": "clue", "id": 9 }, { "do": "clue", "id": 10 }, { "do": "clue", "id": 11 }, { "do": "clue", "id": 12 } ] },
+      { "text": "نتجاهلها ونمضي.", "next": "c5_010", "effects": [ { "do": "flag", "name": "read_all_logs", "value": false } ] },
+      { "text": "أتهم يوسف بالكذب.", "next": "c5_010", "effects": [ { "do": "trust", "who": "yusuf", "by": -20 }, { "do": "flag", "name": "read_all_logs", "value": false } ] }
+    ] },
+    "c5_010": { "sfx": "radio", "speaker": "radio", "text": "…هنا السطح… هل يسمعنا أحد؟", "next_chapter": true }
+  }
+}

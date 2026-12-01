@@ -1,0 +1,17 @@
+{
+  "id": "ch6",
+  "title": "الفصل السادس",
+  "subtitle": "المرآة",
+  "start": "c6_001",
+  "nodes": {
+    "c6_001": { "scene": "mirror_room", "music": "mirror", "lights": "normal", "stage": ["yusuf"], "speaker": "yusuf", "expr": "blank", "text": "نحن الاثنان يا {name}… وجه واحد في مرآتين.", "next": "c6_002" },
+    "c6_002": { "speaker": "narrator", "text": "القرار الأخير.", "choices": [
+      { "text": "دمّر النواة.", "next": "c6_003", "effects": [ { "do": "flag", "name": "final_choice", "value": "destroy" } ] },
+      { "text": "تحالف مع يوسف.", "next": "c6_003", "effects": [ { "do": "flag", "name": "final_choice", "value": "ally" } ] },
+      { "text": "اهرب إلى السطح.", "next": "c6_003", "effects": [ { "do": "flag", "name": "final_choice", "value": "escape" } ] },
+      { "text": "أقنعه أن يتركنا.", "next": "c6_003", "effects": [ { "do": "flag", "name": "final_choice", "value": "convince" } ], "locked_hint": "تحتاج إلى كل الأدلة وثقة ليلى وهاشم.",
+        "if": { "all": [ { "var": "clues", "op": "==", "value": 12 }, { "var": "alive.layla", "op": "==", "value": true }, { "var": "alive.hashim", "op": "==", "value": true }, { "var": "trust.layla", "op": ">=", "value": 70 }, { "var": "trust.hashim", "op": ">=", "value": 60 }, { "var": "flags.read_all_logs", "op": "==", "value": true } ] } }
+    ] },
+    "c6_003": { "speaker": "narrator", "text": "اتخذت قرارك.", "ending": "resolve" }
+  }
+}

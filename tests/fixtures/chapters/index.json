@@ -1,0 +1,1 @@
+{ "order": ["ch1", "ch5", "ch6"], "_note": "Test fixture: tiny game exercising every node feature. ch5 -> ch6 triggers the forced copy check." }

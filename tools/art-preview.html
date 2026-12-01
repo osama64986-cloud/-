@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>معاينة الرسوم</title>
+<link rel="stylesheet" href="../css/art.css">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 16px; background: #05090f; color: #cfe3dc; font-family: system-ui, sans-serif; }
+  h1, h2 { font-weight: 600; } h2 { margin-top: 32px; border-bottom: 1px solid #1f3a48; padding-bottom: 6px; }
+  .bar {  background: #05090fe6; padding: 8px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  button, label { background: #10283d; color: #cfe3dc; border: 1px solid #2c5670; border-radius: 6px; padding: 6px 10px; font: inherit; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 14px; }
+  .box { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #000; }
+  .box > svg { position: absolute; inset: 0; }
+  .rects { display: none; } .show-rects .rects { display: block; }
+  figure { margin: 0; } figcaption { padding: 4px 2px; font-size: 14px; opacity: .8; direction: ltr; text-align: left; }
+  .pgrid { display: grid; grid-template-columns: 90px repeat(6, minmax(0, 1fr)); gap: 6px; align-items: end; direction: ltr; }
+  .pgrid .cell { aspect-ratio: 2 / 3; background: radial-gradient(ellipse at 50% 70%, #10283d, #05090f 70%); border-radius: 6px; overflow: hidden; }
+  .pgrid .hd { font-size: 13px; text-align: center; opacity: .75; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .row .cell { width: 200px; aspect-ratio: 2 / 3; background: #0a1520; border-radius: 6px; }
+  .wide { max-width: 960px; }
+</style>
+</head>
+<body>
+<h1>معاينة رسوم «مرآة»</h1>
+<div class="bar">
+  <button id="toggleRects" type="button">إظهار/إخفاء مستطيلات الأشياء</button>
+</div>
+<h2>المشاهد</h2>
+<div id="scenes" class="grid"></div>
+<h2>الشخصيات</h2>
+<div id="portraits" class="pgrid"></div>
+<h2>الحارس</h2>
+<div id="guardian" class="row"></div>
+<h2>صورة العنوان</h2>
+<div id="title" class="wide"></div>
+<h2>الإضاءة والمؤثرات</h2>
+<div class="bar" id="fxbar"></div>
+<div id="lights" class="grid"></div>
+<script type="module" src="art-preview.js"></script>
+</body>
+</html>

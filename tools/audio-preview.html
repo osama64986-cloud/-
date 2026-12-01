@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>مرآة — تجربة الأصوات</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 16px; background: #07131f; color: #cfe3da; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 1.3rem; margin: 0 0 8px; } h2 { font-size: 1.05rem; margin: 20px 0 8px; color: #8fb9a8; }
+  .grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { background: #10283a; color: #cfe3da; border: 1px solid #2c5367; border-radius: 6px; padding: 8px 12px; font: inherit; cursor: pointer; }
+  button:hover { background: #18384f; } button.real { border-color: #6fa88c; } button.on { background: #2c5367; }
+  small { color: #7b98a0; } label { display: inline-flex; gap: 6px; align-items: center; margin-inline-end: 14px; }
+  textarea { width: 100%; max-width: 600px; background: #0c1e2c; color: inherit; border: 1px solid #2c5367; }
+  #status { color: #8fb9a8; }
+</style>
+</head>
+<body>
+<h1>مرآة — تجربة الأصوات</h1>
+<p><small>الأزرار ذات الإطار الأخضر تستخدم ملف تسجيل حقيقي؛ الباقي مولّد بالكود.</small> <span id="status"></span></p>
+<p><button id="unlock">تشغيل الصوت</button> <button id="stop">إيقاف الموسيقى</button></p>
+<div id="vols"></div>
+<h2>الموسيقى</h2><div class="grid" id="music"></div>
+<h2>المؤثرات</h2><div class="grid" id="sfx"></div>
+<h2>أصوات الشخصيات</h2>
+<p><textarea id="text" rows="2">لا تثقوا بالصوت الذي يتكلم من السقف.</textarea></p>
+<div class="grid" id="voices"></div>
+<h2>الأكسجين</h2>
+<p><label>المستوى <input type="range" id="oxy" min="0" max="1" step="0.01" value="1"></label> <button id="oxyon">تشغيل</button> <button id="oxyoff">إيقاف</button></p>
+<script type="module" src="audio-preview.js"></script>
+</body>
+</html>

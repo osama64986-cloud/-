@@ -1,0 +1,88 @@
+{
+ "sfx": {
+  "footsteps": [
+   "sfx/footsteps.ogg",
+   "sfx/footsteps.mp3"
+  ],
+  "running": [
+   "sfx/running.ogg",
+   "sfx/running.mp3"
+  ],
+  "door_open": [
+   "sfx/door_open.ogg",
+   "sfx/door_open.mp3"
+  ],
+  "door_slam": [
+   "sfx/door_slam.ogg",
+   "sfx/door_slam.mp3"
+  ],
+  "door_lock": [
+   "sfx/door_lock.ogg",
+   "sfx/door_lock.mp3"
+  ],
+  "metal_groan": [
+   "sfx/metal_groan.ogg",
+   "sfx/metal_groan.mp3"
+  ],
+  "water_drip": [
+   "sfx/water_drip.ogg",
+   "sfx/water_drip.mp3"
+  ],
+  "heartbeat": [
+   "sfx/heartbeat.ogg",
+   "sfx/heartbeat.mp3"
+  ],
+  "breath": [
+   "sfx/breath.ogg",
+   "sfx/breath.mp3"
+  ],
+  "pod_open": [
+   "sfx/pod_open.ogg",
+   "sfx/pod_open.mp3"
+  ],
+  "oxygen_hiss": [
+   "sfx/oxygen_hiss.ogg",
+   "sfx/oxygen_hiss.mp3"
+  ],
+  "static": [
+   "sfx/static.ogg",
+   "sfx/static.mp3"
+  ],
+  "radio": [
+   "sfx/radio.ogg",
+   "sfx/radio.mp3"
+  ],
+  "typing": [
+   "sfx/typing.ogg",
+   "sfx/typing.mp3"
+  ],
+  "page": [
+   "sfx/page.ogg",
+   "sfx/page.mp3"
+  ],
+  "vote": [
+   "sfx/vote.ogg",
+   "sfx/vote.mp3"
+  ],
+  "knock": [
+   "sfx/knock.ogg",
+   "sfx/knock.mp3"
+  ]
+ },
+ "music": {
+  "menu": [
+   "music/menu.ogg",
+   "music/menu.mp3"
+  ],
+  "ambient": [
+   "music/ambient.ogg",
+   "music/ambient.mp3"
+  ]
+ },
+ "layers": {
+  "deep": [
+   "music/deep.ogg",
+   "music/deep.mp3"
+  ]
+ }
+}

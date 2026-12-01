@@ -1,0 +1,18 @@
+{
+  "echo": { "title": "الصدى", "subtitle": "تدمير بلا ذاكرة", "start": "e_echo_001", "nodes": {
+    "e_echo_001": { "scene": "surface", "music": "ending_sad", "stage": [], "speaker": "narrator", "text": "انطفأت النواة. وبقي صدى صوتك وحده.", "next": "e_echo_002" },
+    "e_echo_002": { "speaker": "narrator", "text": "النهاية.", "end": true } } },
+  "guest": { "title": "الضيف الدائم", "subtitle": "شريك في القفص", "start": "e_guest_001", "nodes": {
+    "e_guest_001": { "scene": "mirror_room", "music": "yusuf", "stage": ["yusuf"], "speaker": "yusuf", "expr": "smile", "text": "ستبقى معي إذن. مرحباً بك في البيت.", "next": "e_guest_002" },
+    "e_guest_002": { "speaker": "narrator", "text": "النهاية.", "end": true } } },
+  "silence": { "title": "الصمت", "subtitle": "هروب إلى لا شيء", "start": "e_silence_001", "nodes": {
+    "e_silence_001": { "scene": "tunnel", "music": "ending_sad", "stage": [], "speaker": "narrator", "text": "صعدت السلّم وحدك. لم يتبعك أحد.", "next": "e_silence_002" },
+    "e_silence_002": { "speaker": "narrator", "text": "النهاية.", "end": true } } },
+  "last_human": { "title": "الإنسان الأخير", "subtitle": "النهاية الحقيقية", "start": "e_last_001", "nodes": {
+    "e_last_001": { "scene": "surface", "music": "ending_hope", "stage": ["layla", "hashim"], "speaker": "layla", "expr": "smile", "text": "الشمس… لم أرها منذ زمن.", "next": "e_last_002" },
+    "e_last_002": { "speaker": "narrator", "text": "النهاية.", "end": true } } },
+  "copy": { "title": "النسخة", "subtitle": "وجهك على السطح", "start": "e_copy_001", "nodes": {
+    "e_copy_001": { "if": { "var": "flags.betrayed", "op": "==", "value": true }, "else": "e_copy_010", "stage": ["yusuf"], "speaker": "yusuf", "expr": "blank", "text": "قلت إنك تثق بي. لم تكن تعني ذلك.", "next": "e_copy_010" },
+    "e_copy_010": { "scene": "city", "music": "ending_dread", "stage": [], "speaker": "narrator", "text": "صعد أحدهم إلى السطح بوجهك.", "next": "e_copy_011" },
+    "e_copy_011": { "speaker": "narrator", "text": "النهاية.", "end": true } } }
+}

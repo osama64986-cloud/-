@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d18">
+<title>مرآة</title>
+<link rel="preload" href="assets/fonts/noto-naskh-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body class="text-size-1">
+<div id="app">
+
+  <!-- loading -->
+  <section id="screen-loading" class="screen">
+    <p class="loading-text">جارٍ التحميل…</p>
+  </section>
+
+  <!-- main menu -->
+  <section id="screen-menu" class="screen" hidden>
+    <div id="title-art" class="title-art" aria-hidden="true"></div>
+    <div class="menu-inner">
+      <h1 class="game-title">مرآة</h1>
+      <p class="game-subtitle">ثريا-٩</p>
+      <nav class="menu-buttons">
+        <button type="button" class="btn btn-big" data-action="new">لعبة جديدة</button>
+        <button type="button" class="btn btn-big" data-action="continue">متابعة</button>
+        <button type="button" class="btn btn-big" data-action="load">تحميل</button>
+        <button type="button" class="btn btn-big" data-action="settings">الإعدادات</button>
+        <button type="button" class="btn btn-big" data-action="gallery">معرض النهايات</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- name entry -->
+  <section id="screen-name" class="screen" hidden>
+    <form class="name-box" id="name-form" novalidate>
+      <p class="name-lead">تفتح عينيك في الظلام. لا تتذكر الأيام الثلاثة الأخيرة… لكنك تتذكر اسمك.</p>
+      <label for="name-input" class="name-label">ما اسمك؟</label>
+      <input id="name-input" type="text" maxlength="16" autocomplete="off" spellcheck="false" dir="auto" placeholder="آدم">
+      <div class="row">
+        <button type="submit" class="btn btn-big btn-primary">ابدأ</button>
+        <button type="button" class="btn btn-big" data-action="menu">رجوع</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- game -->
+  <section id="screen-game" class="screen" hidden>
+    <div id="scene-wrap">
+      <div id="scene" class="scene lights-normal">
+        <div id="scene-art" class="scene-art" aria-hidden="true"></div>
+        <div id="stage" class="stage"></div>
+        <div id="guardian" class="guardian" hidden aria-hidden="true"></div>
+        <div id="hotspots" class="hotspots"></div>
+        <button type="button" id="slip-tap" class="slip-tap" hidden aria-label="شيء غريب"></button>
+      </div>
+      <div id="hud" class="hud">
+        <div id="oxygen" class="oxygen" hidden>
+          <span class="oxygen-label">الأكسجين</span>
+          <div class="oxygen-bar"><div id="oxygen-fill" class="oxygen-fill"></div></div>
+          <span id="oxygen-time" class="oxygen-time"></span>
+        </div>
+        <div class="hud-buttons">
+          <button type="button" class="btn btn-hud" data-action="journal" title="الدفتر">الدفتر</button>
+          <button type="button" class="btn btn-hud" data-action="log" title="السجل">السجل</button>
+          <button type="button" class="btn btn-hud" data-action="pause" title="القائمة">القائمة</button>
+        </div>
+      </div>
+      <div id="toast" class="toast" hidden role="status"></div>
+    </div>
+    <div id="panel" class="panel">
+      <div id="dialogue" class="dialogue" tabindex="0">
+        <div id="speaker-name" class="speaker-name"></div>
+        <p id="line" class="line"><span class="shown"></span><span class="rest" aria-hidden="true"></span></p>
+        <span id="advance-mark" class="advance-mark" hidden aria-hidden="true">◂</span>
+      </div>
+      <div id="timer" class="timer" hidden><div id="timer-fill" class="timer-fill"></div></div>
+      <div id="choices" class="choices"></div>
+    </div>
+    <div id="puzzle" class="puzzle" hidden></div>
+    <div id="title-card" class="title-card" hidden>
+      <p id="title-card-title" class="tc-title"></p>
+      <p id="title-card-sub" class="tc-sub"></p>
+    </div>
+  </section>
+
+  <!-- ending -->
+  <section id="screen-ending" class="screen" hidden>
+    <div class="ending-box">
+      <p class="ending-kicker">النهاية</p>
+      <h2 id="ending-title" class="ending-title"></h2>
+      <p id="ending-sub" class="ending-sub"></p>
+      <p id="ending-count" class="ending-count"></p>
+      <div class="row">
+        <button type="button" class="btn btn-big" data-action="gallery">معرض النهايات</button>
+        <button type="button" class="btn btn-big btn-primary" data-action="menu">القائمة الرئيسية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- overlays -->
+  <div id="ov-pause" class="overlay" hidden>
+    <div class="sheet">
+      <h2 class="sheet-title">القائمة</h2>
+      <div class="col">
+        <button type="button" class="btn btn-big btn-primary" data-action="close">متابعة اللعب</button>
+        <button type="button" class="btn btn-big" data-action="save">حفظ</button>
+        <button type="button" class="btn btn-big" data-action="load">تحميل</button>
+        <button type="button" class="btn btn-big" data-action="journal">الدفتر</button>
+        <button type="button" class="btn btn-big" data-action="log">سجل الحوار</button>
+        <button type="button" class="btn btn-big" data-action="settings">الإعدادات</button>
+        <button type="button" class="btn btn-big" data-action="quit">القائمة الرئيسية</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ov-journal" class="overlay" hidden>
+    <div class="sheet sheet-tall">
+      <div class="sheet-head"><h2 class="sheet-title">الدفتر</h2><button type="button" class="btn btn-close" data-action="close">إغلاق</button></div>
+      <p id="journal-count" class="muted"></p>
+      <ol id="journal-list" class="journal-list"></ol>
+    </div>
+  </div>
+
+  <div id="ov-log" class="overlay" hidden>
+    <div class="sheet sheet-tall">
+      <div class="sheet-head"><h2 class="sheet-title">سجل الحوار</h2><button type="button" class="btn btn-close" data-action="close">إغلاق</button></div>
+      <div id="log-list" class="log-list"></div>
+    </div>
+  </div>
+
+  <div id="ov-settings" class="overlay" hidden>
+    <div class="sheet sheet-tall">
+      <div class="sheet-head"><h2 class="sheet-title">الإعدادات</h2><button type="button" class="btn btn-close" data-action="close">إغلاق</button></div>
+      <div class="settings">
+        <label class="set-row"><span>الصوت العام</span><input type="range" min="0" max="100" step="5" data-vol="master"></label>
+        <label class="set-row"><span>الموسيقى</span><input type="range" min="0" max="100" step="5" data-vol="music"></label>
+        <label class="set-row"><span>المؤثرات</span><input type="range" min="0" max="100" step="5" data-vol="sfx"></label>
+        <label class="set-row"><span>الأصوات</span><input type="range" min="0" max="100" step="5" data-vol="voice"></label>
+        <div class="set-row"><span>حجم الخط</span>
+          <div class="seg" data-set="textSize">
+            <button type="button" class="btn" data-val="0">صغير</button><button type="button" class="btn" data-val="1">متوسط</button><button type="button" class="btn" data-val="2">كبير</button>
+          </div>
+        </div>
+        <div class="set-row"><span>سرعة النص</span>
+          <div class="seg" data-set="textSpeed">
+            <button type="button" class="btn" data-val="0">بطيئة</button><button type="button" class="btn" data-val="1">عادية</button><button type="button" class="btn" data-val="2">سريعة</button><button type="button" class="btn" data-val="3">فورية</button>
+          </div>
+        </div>
+        <p class="muted keys-help">لوحة المفاتيح: المسافة أو الإدخال للمتابعة، الأرقام ١–٤ للاختيار، زر الخروج للقائمة.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ov-saves" class="overlay" hidden>
+    <div class="sheet">
+      <div class="sheet-head"><h2 id="saves-title" class="sheet-title">تحميل</h2><button type="button" class="btn btn-close" data-action="close">إغلاق</button></div>
+      <div id="saves-list" class="col"></div>
+    </div>
+  </div>
+
+  <div id="ov-gallery" class="overlay" hidden>
+    <div class="sheet sheet-tall">
+      <div class="sheet-head"><h2 class="sheet-title">معرض النهايات</h2><button type="button" class="btn btn-close" data-action="close">إغلاق</button></div>
+      <p id="gallery-count" class="muted"></p>
+      <ul id="gallery-list" class="gallery-list"></ul>
+    </div>
+  </div>
+
+  <div id="ov-confirm" class="overlay" hidden>
+    <div class="sheet">
+      <p id="confirm-text" class="confirm-text"></p>
+      <div class="row">
+        <button type="button" class="btn btn-big btn-primary" data-action="yes">نعم</button>
+        <button type="button" class="btn btn-big" data-action="no">لا</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ov-error" class="overlay" hidden>
+    <div class="sheet">
+      <p class="confirm-text">حدث خطأ غير متوقع. جرّب تحميل آخر حفظ.</p>
+      <div class="row"><button type="button" class="btn btn-big" data-action="menu">القائمة الرئيسية</button></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
