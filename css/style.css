@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- game layout: portrait = scene on top, panel below ---------- */
 #screen-game { display: flex; flex-direction: column; background: var(--bg); }
-#scene-wrap { position: relative; flex: 0 0 auto; height: clamp(190px, 86vw, 54dvh); overflow: hidden; }
+#scene-wrap { position: relative; flex: 0 0 auto; height: clamp(190px, 118vw, 56dvh); overflow: hidden; }
 .scene { position: absolute; inset: 0; overflow: hidden; background: #03060c; }
 .scene-art { position: absolute; inset: 0; }
 .scene-art svg { display: block; width: 100%; height: 100%; }
@@ -133,6 +133,7 @@ button { font: inherit; color: inherit; }
 }
 .portrait { height: 100%; aspect-ratio: 2 / 3; max-width: 30%; position: relative; transition: filter .25s, opacity .25s, transform .25s; }
 .portrait svg { width: 100%; height: 100%; display: block; }
+.scene.exploring .stage { opacity: 0; transition: opacity .3s; }
 .portrait.dim { filter: brightness(.45) saturate(.6); }
 .portrait.speaking { transform: translateY(-2%); z-index: 1; }
 .portrait-fallback {
@@ -306,4 +307,11 @@ button { font: inherit; color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
+/* landscape phones: keep more of the scene visible */
+@media (orientation: landscape) and (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  .panel { max-height: 52%; padding: 6px 12px; gap: 6px; }
+  .dialogue { min-height: 0; }
+  .choice { min-height: 44px; padding: 4px 12px; }
+  .choices { gap: 6px; }
 }

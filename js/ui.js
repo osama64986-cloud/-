@@ -166,6 +166,8 @@ export class UI {
   ready(kind) {
     const b = document.body.dataset;
     b.wait = kind;
+    // while exploring, fade the characters out so they don't cover the clickable objects
+    document.getElementById('scene')?.classList.toggle('exploring', kind === 'explore');
     b.step = String((Number(b.step) || 0) + 1);
   }
 

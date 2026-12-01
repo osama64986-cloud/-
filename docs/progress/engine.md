@@ -16,3 +16,7 @@
 
 ## Decisions
 - DECISIONS.md items 8–17.
+
+## Status (23:30)
+- All green: node tests 15/15, sim OK on fixtures and real data (5 endings + copy forced/betrayed), playthrough OK on fixtures and real data (4 viewports, ~13 min full on real data; use --quick for ~1 min).
+- Known: sim on real data is heuristic (state space too big for exhaustive) — a few nodes reported "NEVER VISITED" are only not proven reachable.
