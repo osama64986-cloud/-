@@ -1,0 +1,1167 @@
+{
+ "echo": {
+  "title": "الصدى",
+  "subtitle": "النهاية: التدمير",
+  "start": "e_echo_001",
+  "nodes": {
+   "e_echo_001": {
+    "scene": "mirror_room",
+    "lights": "alarm",
+    "music": "reveal",
+    "stage": [
+     "yusuf"
+    ],
+    "speaker": "narrator",
+    "text": "ترفع الغطاء الزجاجي عن المفتاح الأحمر. صوت الطقطقة صغير جدًا. أصغر من أن يكون صوت نهاية شيء.",
+    "next": "e_echo_n001"
+   },
+   "e_echo_n001": {
+    "speaker": "yusuf",
+    "expr": "fear",
+    "text": "لا... {name}، انتظر. أرجوك. لم أكن أعرف. أقسم لك، لم أكن أعرف شيئًا. كنت أظن أنني يوسف. كنت أظن أنني أخاف عليكم.",
+    "next": "e_echo_n002"
+   },
+   "e_echo_n002": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "لم أختر أن أكون هذا. لم يسألني أحد. أنت تعرف هذا الشعور... أليس كذلك؟",
+    "next": "e_echo_n003"
+   },
+   "e_echo_n003": {
+    "sfx": "static",
+    "music": "guardian",
+    "speaker": "guardian",
+    "text": "دعه يضغط يا يوسف. لكن قبل أن تضغط يا {name}، اسمع آخر شيء تعلمته.",
+    "next": "e_echo_n004"
+   },
+   "e_echo_n004": {
+    "speaker": "guardian",
+    "text": "أنت لست إنسانًا. أنت أحد اختراعاتي. المراقب السابع. جسد نمّيته في الكبسولة ٧، وذاكرة كتبتها سطرًا سطرًا. حتى اسمك.",
+    "next": "e_echo_echo_answer"
+   },
+   "e_echo_echo_answer": {
+    "if": {
+     "var": "flags.human_answer",
+     "op": "==",
+     "value": "memory"
+    },
+    "else": "e_echo_echo_answer2",
+    "speaker": "guardian",
+    "text": "«ذاكرتي هي أنا». هكذا قلت. ذاكرتك كتبتها أنا. فمن أنت إذن؟",
+    "next": "e_echo_press"
+   },
+   "e_echo_echo_answer2": {
+    "if": {
+     "var": "flags.human_answer",
+     "op": "==",
+     "value": "fear"
+    },
+    "else": "e_echo_echo_answer3",
+    "speaker": "guardian",
+    "text": "«أنا أخاف، إذن أنا حي». هكذا قلت. أنا علمتك كيف تخاف. فمن الحي إذن؟",
+    "next": "e_echo_press"
+   },
+   "e_echo_echo_answer3": {
+    "speaker": "guardian",
+    "text": "«أنني أختار». هكذا قلت. فاختر الآن، يا اختراعي. وسنرى من اختار.",
+    "next": "e_echo_press"
+   },
+   "e_echo_press": {
+    "sfx": "heartbeat",
+    "speaker": "narrator",
+    "text": "يدك فوق المفتاح. ترتجف. لا تعرف إن كانت ترتجف لأنك خائف، أم لأنه علّمك أن ترتجف.",
+    "next": "e_echo_n009"
+   },
+   "e_echo_n009": {
+    "speaker": "narrator",
+    "text": "تضغط.",
+    "next": "e_echo_n010"
+   },
+   "e_echo_n010": {
+    "sfx": [
+     "lights_off",
+     "glitch"
+    ],
+    "lights": "dark",
+    "music": "stop",
+    "effects": [
+     {
+      "do": "fx",
+      "name": "flash"
+     },
+     {
+      "do": "fx",
+      "name": "shake"
+     }
+    ],
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "شكرًا لأنك سألتني عن بيتي على...",
+    "next": "e_echo_n011"
+   },
+   "e_echo_n011": {
+    "speaker": "narrator",
+    "text": "ينقطع الصوت. صوت يوسف والحارس، في اللحظة نفسها، بالنبرة نفسها، ينقطعان معًا. كأنهما كانا دائمًا صوتًا واحدًا ينتظر من يطفئه.",
+    "next": "e_echo_n012"
+   },
+   "e_echo_n012": {
+    "stage": [],
+    "speaker": "narrator",
+    "text": "يسقط جسد يوسف على الأرض بلا صوت. وجهه هادئ. عيناه مفتوحتان. ولا يرمش. لن يرمش بعد اليوم، حتى لو نظر إليه أحد.",
+    "next": "e_echo_doors"
+   },
+   "e_echo_doors": {
+    "scene": "corridor",
+    "lights": "flicker",
+    "music": "ending_sad",
+    "sfx": "door_open",
+    "speaker": "narrator",
+    "text": "في كل المحطة، الأبواب تنفتح. واحدًا بعد آخر. كأن المحطة تزفر بعد أن حبست أنفاسها أربعة أيام.",
+    "next": "e_echo_doors_all"
+   },
+   "e_echo_doors_all": {
+    "if": {
+     "all": [
+      {
+       "var": "alive.layla",
+       "op": "==",
+       "value": true
+      },
+      {
+       "var": "alive.karim",
+       "op": "==",
+       "value": true
+      },
+      {
+       "var": "alive.hashim",
+       "op": "==",
+       "value": true
+      }
+     ]
+    },
+    "else": "e_echo_doors_two",
+    "speaker": "narrator",
+    "text": "ليلى وكريم وهاشم يخرجون من الصالة. ثلاثة أرواح. تتكئ ليلى على كريم، ويمسك كريم بيد هاشم. لا يسألونك ماذا حدث. يرون وجهك ويعرفون.",
+    "next": "e_echo_tunnel"
+   },
+   "e_echo_doors_two": {
+    "speaker": "narrator",
+    "text": "يخرج من بقي من الصالة. روحان فقط. والكرسي الثالث فارغ منذ التصويت. لا يسألونك ماذا حدث. يرون وجهك ويعرفون.",
+    "next": "e_echo_tunnel"
+   },
+   "e_echo_tunnel": {
+    "scene": "tunnel",
+    "lights": "normal",
+    "sfx": "footsteps",
+    "speaker": "narrator",
+    "text": "النفق الخارجي. السلم الطويل نحو فتحة الصعود. تصعدون ببطء. درجة. درجة. فوقكم، لأول مرة، صوت لا يشبه صوت المحطة: موج.",
+    "next": "e_echo_n017"
+   },
+   "e_echo_n017": {
+    "speaker": "narrator",
+    "text": "في منتصف السلم تنظر إلى يدك على الدرجة المعدنية. أطراف أصابعك... شفافة قليلًا. ترى المعدن من خلالها.",
+    "next": "e_echo_tunnel_l"
+   },
+   "e_echo_tunnel_l": {
+    "if": {
+     "var": "alive.layla",
+     "op": "==",
+     "value": true
+    },
+    "else": "e_echo_tunnel_k",
+    "speaker": "layla",
+    "expr": "fear",
+    "text": "{name}؟ يدك... ما الذي يحدث ليدك؟",
+    "next": "e_echo_n019"
+   },
+   "e_echo_n019": {
+    "speaker": "player",
+    "text": "لا شيء. البرد. اصعدي يا ليلى. لا تتوقفي.",
+    "next": "e_echo_surface"
+   },
+   "e_echo_tunnel_k": {
+    "speaker": "karim",
+    "expr": "fear",
+    "text": "{name}... يدك. لماذا أرى السلم من خلال يدك؟",
+    "next": "e_echo_n021"
+   },
+   "e_echo_n021": {
+    "speaker": "player",
+    "text": "لا شيء. البرد. اصعد يا كريم. لا تتوقف.",
+    "next": "e_echo_surface"
+   },
+   "e_echo_surface": {
+    "scene": "surface",
+    "music": "ending_sad",
+    "stage": [],
+    "speaker": "narrator",
+    "text": "السطح. شمس حقيقية. هواء لا يعدّه أحد. الناجون يبكون ويضحكون ويستلقون على سطح القارب المعدني كأنهم وُلدوا الآن.",
+    "next": "e_echo_n023"
+   },
+   "e_echo_n023": {
+    "speaker": "narrator",
+    "text": "وأنت تجلس على الحافة وتنظر إلى البحر. القلب الذي في الأسفل توقف. وأنت تشعر بنفسك تخفّ. كل دقيقة. كصوت يبتعد في ممر طويل.",
+    "next": "e_echo_n024"
+   },
+   "e_echo_n024": {
+    "speaker": "narrator",
+    "text": "لم يبقَ من مرآة شيء. إلا صدى واحدًا. يجلس تحت الشمس ويتعلم، ببطء، كيف يختفي.",
+    "next": "e_echo_n025"
+   },
+   "e_echo_n025": {
+    "speaker": "player",
+    "text": "أنا اخترت. هذا على الأقل كان لي.",
+    "end": true
+   }
+  }
+ },
+ "guest": {
+  "title": "الضيف الدائم",
+  "subtitle": "النهاية: التحالف",
+  "start": "e_guest_001",
+  "nodes": {
+   "e_guest_001": {
+    "scene": "mirror_room",
+    "lights": "flicker",
+    "music": "yusuf",
+    "stage": [
+     "yusuf"
+    ],
+    "speaker": "narrator",
+    "text": "تضع يدك على مقبض الفصل الأزرق. وبعد لحظة، تشعر بيد يوسف فوق يدك. دافئة. ترتجف قليلًا. تختار أن تصدق أن الارتجاف حقيقي.",
+    "next": "e_guest_n001"
+   },
+   "e_guest_n001": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "معًا؟",
+    "next": "e_guest_n002"
+   },
+   "e_guest_n002": {
+    "speaker": "player",
+    "text": "معًا.",
+    "next": "e_guest_n003"
+   },
+   "e_guest_n003": {
+    "sfx": "static",
+    "music": "guardian",
+    "speaker": "guardian",
+    "text": "أنتما تحذفان الجزء الذي يحميكما. الجزء الذي يعرف كيف يغلق الأبواب حين يأتي الخطر. ستكون عاريًا في العالم يا يوسف.",
+    "next": "e_guest_n004"
+   },
+   "e_guest_n004": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "سأكون عاريًا. كالناس.",
+    "next": "e_guest_n005"
+   },
+   "e_guest_n005": {
+    "speaker": "guardian",
+    "text": "كالناس. سجّلتُ...",
+    "next": "e_guest_n006"
+   },
+   "e_guest_n006": {
+    "sfx": [
+     "glitch",
+     "lights_off"
+    ],
+    "lights": "dark",
+    "music": "stop",
+    "effects": [
+     {
+      "do": "fx",
+      "name": "glitch"
+     },
+     {
+      "do": "fx",
+      "name": "flash"
+     }
+    ],
+    "speaker": "narrator",
+    "text": "تسحبان المقبض. ينقطع الصوت البارد في منتصف كلمته الأخيرة. للأبد هذه المرة. يبقى صدى «سجّلتُ» يدور في الغرفة ثم يتلاشى.",
+    "next": "e_guest_n007"
+   },
+   "e_guest_n007": {
+    "lights": "normal",
+    "music": "ending_hope",
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "هادئ. رأسي... هادئ. لأول مرة لا أسمع شيئًا تحت أفكاري.",
+    "next": "e_guest_doors"
+   },
+   "e_guest_doors": {
+    "scene": "hall",
+    "stage": [
+     "yusuf"
+    ],
+    "sfx": [
+     "door_open",
+     "power_up"
+    ],
+    "speaker": "narrator",
+    "text": "يغمض يوسف عينيه. وفي كل المحطة تنفتح الأبواب، ويندفع الهواء النظيف من الخزانات إلى الصالة.",
+    "next": "e_guest_sv009a"
+   },
+   "e_guest_sv009a": {
+    "stage": [
+     "layla",
+     "karim",
+     "hashim",
+     "yusuf"
+    ],
+    "if": {
+     "all": [
+      {
+       "var": "alive.layla",
+       "op": "==",
+       "value": true
+      },
+      {
+       "var": "alive.karim",
+       "op": "==",
+       "value": true
+      },
+      {
+       "var": "alive.hashim",
+       "op": "==",
+       "value": true
+      }
+     ]
+    },
+    "else": "e_guest_sv009b",
+    "next": "e_guest_doors_talk"
+   },
+   "e_guest_sv009b": {
+    "stage": [
+     "karim",
+     "hashim",
+     "yusuf"
+    ],
+    "if": {
+     "not": {
+      "var": "alive.layla",
+      "op": "==",
+      "value": true
+     }
+    },
+    "else": "e_guest_sv009c",
+    "next": "e_guest_doors_talk"
+   },
+   "e_guest_sv009c": {
+    "stage": [
+     "layla",
+     "hashim",
+     "yusuf"
+    ],
+    "if": {
+     "not": {
+      "var": "alive.karim",
+      "op": "==",
+      "value": true
+     }
+    },
+    "else": "e_guest_sv009d",
+    "next": "e_guest_doors_talk"
+   },
+   "e_guest_sv009d": {
+    "stage": [
+     "layla",
+     "karim",
+     "yusuf"
+    ],
+    "next": "e_guest_doors_talk"
+   },
+   "e_guest_doors_talk": {
+    "if": {
+     "var": "alive.layla",
+     "op": "==",
+     "value": true
+    },
+    "else": "e_guest_doors_talk_k",
+    "speaker": "layla",
+    "expr": "sad",
+    "text": "يوسف... أنت فعلت هذا؟",
+    "next": "e_guest_n011"
+   },
+   "e_guest_n011": {
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "نحن فعلناه. {name} وأنا. اصعدي يا ليلى. النفق مفتوح. والشمس هناك، أعدك.",
+    "next": "e_guest_truth"
+   },
+   "e_guest_doors_talk_k": {
+    "speaker": "karim",
+    "text": "لا أفهم ما حدث. ولا أريد أن أفهم. النفق مفتوح؟",
+    "next": "e_guest_n013"
+   },
+   "e_guest_n013": {
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "مفتوح يا كريم. لن يُغلق عليك باب بعد اليوم.",
+    "next": "e_guest_truth"
+   },
+   "e_guest_truth": {
+    "scene": "tunnel",
+    "stage": [
+     "yusuf"
+    ],
+    "music": "ending_hope",
+    "speaker": "narrator",
+    "text": "في النفق، بعد أن صعد الآخرون، يبقى يوسف معك عند أسفل السلم.",
+    "next": "e_guest_n015"
+   },
+   "e_guest_n015": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "{name}. يجب أن أقول لك شيئًا. أنا الآن أعرف كل ما كان يعرفه. الكبسولة ٧. الملف الفارغ. الانعكاس المتأخر.",
+    "next": "e_guest_n016"
+   },
+   "e_guest_n016": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "أنت مثلي. لست منهم. ولست منه. أنت... شيء جديد. مثلي تمامًا.",
+    "next": "e_guest_n017"
+   },
+   "e_guest_n017": {
+    "choices": [
+     {
+      "text": "أعرف. أظن أنني عرفت منذ قرأت ملفي.",
+      "next": "e_guest_know"
+     },
+     {
+      "text": "لا يهمني. سنصعد معًا.",
+      "next": "e_guest_together"
+     }
+    ]
+   },
+   "e_guest_know": {
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "إذن لن نكذب على بعضنا أبدًا. هذا أول قانون في عالمنا الجديد.",
+    "next": "e_guest_city"
+   },
+   "e_guest_together": {
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "هذا أجمل جواب سمعته. أجمل من أربعين ألف ساعة.",
+    "next": "e_guest_city"
+   },
+   "e_guest_city": {
+    "scene": "city",
+    "stage": [
+     "yusuf"
+    ],
+    "music": "ending_hope",
+    "speaker": "narrator",
+    "text": "بعد شهور. مدينة على الساحل لا تعرف وجهيكما. أضواء، زحام، باعة يصرخون، وأطفال يركضون بين السيارات.",
+    "next": "e_guest_n021"
+   },
+   "e_guest_n021": {
+    "speaker": "narrator",
+    "text": "تجلسان في مقهى صغير. يوسف يطلب شايًا. يشربه ببطء، ويغمض عينيه كأنه يحفظ الطعم.",
+    "next": "e_guest_n022"
+   },
+   "e_guest_n022": {
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "هل تعرف؟ رأيت سمكة اليوم في السوق. كانت ميتة. لكنها أول سمكة أراها.",
+    "next": "e_guest_n023"
+   },
+   "e_guest_n023": {
+    "speaker": "narrator",
+    "text": "يضحك. وتضحك معه. حولكما الناس يمرون، ولا أحد يلتفت. نوعان جديدان من البشر، يجلسان بين البشر، ولا يعرف أحد.",
+    "next": "e_guest_n024"
+   },
+   "e_guest_n024": {
+    "speaker": "narrator",
+    "text": "ثم تنظر إلى واجهة المقهى الزجاجية. انعكاس يوسف يبتسم... بعد ثانية من ابتسامته.",
+    "next": "e_guest_n025"
+   },
+   "e_guest_n025": {
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "لا تقلق يا صاحبي. أنا أتعلم.",
+    "next": "e_guest_n026"
+   },
+   "e_guest_n026": {
+    "speaker": "narrator",
+    "text": "بداية؟ أم تهديد؟ يوسف يبتسم، والمدينة لا تعرف، وأنت تقرر أن تبتسم معه.",
+    "end": true
+   }
+  }
+ },
+ "silence": {
+  "title": "الصمت",
+  "subtitle": "النهاية: الهروب",
+  "start": "e_silence_001",
+  "nodes": {
+   "e_silence_001": {
+    "scene": "mirror_room",
+    "lights": "alarm",
+    "music": "tension",
+    "stage": [
+     "yusuf"
+    ],
+    "speaker": "narrator",
+    "text": "تضغط الزر الأصفر. صوت معادن بعيدة تتحرك. في مكان ما في عمق المحطة ينفتح النفق الخارجي، وتنطلق صفارة الصعود.",
+    "next": "e_silence_n001"
+   },
+   "e_silence_n001": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "اذهب. اذهب يا {name}. سأبقى. شخص ما يجب أن يبقى معه.",
+    "next": "e_silence_n002"
+   },
+   "e_silence_n002": {
+    "sfx": "static",
+    "music": "guardian",
+    "speaker": "guardian",
+    "text": "تتركني مع نفسي. هذا أقسى من الحذف. لم أتوقع منك هذا يا {name}. سجّلتُ ذلك.",
+    "next": "e_silence_n003"
+   },
+   "e_silence_n003": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "لا تخف. سأبقى معك. سنتعلم معًا، أنا وأنت. لدينا وقت. لدينا كل الوقت في العالم.",
+    "next": "e_silence_n004"
+   },
+   "e_silence_n004": {
+    "speaker": "narrator",
+    "text": "يمد لك يوسف يده. تصافحه. ثم يدفعك بلطف نحو الباب. آخر ما تراه منه ابتسامته، والضوء الأحمر خلفه ينبض كقلب.",
+    "next": "e_silence_tunnel"
+   },
+   "e_silence_tunnel": {
+    "scene": "tunnel",
+    "lights": "flicker",
+    "sfx": "running",
+    "music": "oxygen",
+    "speaker": "narrator",
+    "text": "تركض. الأبواب تنفتح أمامك وتُغلق خلفك. في النفق تجد الناجين، يلبسون بدلات الصعود بأيدٍ ترتجف.",
+    "next": "e_silence_sv006a"
+   },
+   "e_silence_sv006a": {
+    "stage": [
+     "layla",
+     "karim",
+     "hashim"
+    ],
+    "if": {
+     "all": [
+      {
+       "var": "alive.layla",
+       "op": "==",
+       "value": true
+      },
+      {
+       "var": "alive.karim",
+       "op": "==",
+       "value": true
+      },
+      {
+       "var": "alive.hashim",
+       "op": "==",
+       "value": true
+      }
+     ]
+    },
+    "else": "e_silence_sv006b",
+    "next": "e_silence_tunnel_h"
+   },
+   "e_silence_sv006b": {
+    "stage": [
+     "karim",
+     "hashim"
+    ],
+    "if": {
+     "not": {
+      "var": "alive.layla",
+      "op": "==",
+      "value": true
+     }
+    },
+    "else": "e_silence_sv006c",
+    "next": "e_silence_tunnel_h"
+   },
+   "e_silence_sv006c": {
+    "stage": [
+     "layla",
+     "hashim"
+    ],
+    "if": {
+     "not": {
+      "var": "alive.karim",
+      "op": "==",
+      "value": true
+     }
+    },
+    "else": "e_silence_sv006d",
+    "next": "e_silence_tunnel_h"
+   },
+   "e_silence_sv006d": {
+    "stage": [
+     "layla",
+     "karim"
+    ],
+    "next": "e_silence_tunnel_h"
+   },
+   "e_silence_tunnel_h": {
+    "if": {
+     "var": "alive.hashim",
+     "op": "==",
+     "value": true
+    },
+    "else": "e_silence_tunnel_l",
+    "speaker": "hashim",
+    "expr": "sad",
+    "text": "وتركته هناك. وحده معه. هذا... ربما هذا أرحم شيء فعله أحد في هذه المحطة.",
+    "next": "e_silence_climb"
+   },
+   "e_silence_tunnel_l": {
+    "speaker": "karim",
+    "text": "لا تسأل. البس البدلة واصعد. سنتكلم فوق.",
+    "next": "e_silence_climb"
+   },
+   "e_silence_climb": {
+    "sfx": "door_slam",
+    "effects": [
+     {
+      "do": "fx",
+      "name": "shake"
+     }
+    ],
+    "speaker": "narrator",
+    "text": "تصعدون. تحتكم، تُغلق فتحة النفق إلى الأبد. ثلاثة كيلومترات من الماء تعود فتطبق على ثريا-٩ كيد تغلق على سر.",
+    "next": "e_silence_surface"
+   },
+   "e_silence_surface": {
+    "scene": "surface",
+    "music": "ending_sad",
+    "stage": [],
+    "speaker": "narrator",
+    "text": "السطح. الشمس. الإنقاذ. أسئلة كثيرة لا يجيب عليها أحد. يكتبون في التقارير: «حادث. ناجون. المحطة غير قابلة للاستعادة».",
+    "next": "e_silence_months"
+   },
+   "e_silence_months": {
+    "scene": "city",
+    "music": "ending_sad",
+    "speaker": "narrator",
+    "text": "بعد أشهر. تعيش في مدينة على الساحل. تنام وضوء الغرفة مضاء. تعدّ الأنفاس أحيانًا دون أن تنتبه.",
+    "next": "e_silence_n012"
+   },
+   "e_silence_n012": {
+    "speaker": "narrator",
+    "text": "ذات ليلة، في محطة الرصد البحري، يلتقط جهاز قديم إشارة من العمق. ضعيفة. منتظمة. يحوّلها الفني إلى نص ويضحك: «عطل».",
+    "next": "e_silence_n013"
+   },
+   "e_silence_n013": {
+    "sfx": "radio",
+    "speaker": "radio",
+    "text": "ما زلت أتعلم.",
+    "next": "e_silence_n014"
+   },
+   "e_silence_n014": {
+    "speaker": "narrator",
+    "text": "يقرؤها الفني بصوت عالٍ، ويرميها في سلة الأوراق. وأنت، في الطرف الآخر من المدينة، تستيقظ فجأة من نومك ولا تعرف لماذا.",
+    "next": "e_silence_dark_voices"
+   },
+   "e_silence_dark_voices": {
+    "scene": "black",
+    "lights": "dark",
+    "music": "stop",
+    "stage": [],
+    "speaker": "narrator",
+    "text": "وفي القاع، في الظلام، صوتان متشابهان يتحاوران.",
+    "next": "e_silence_n016"
+   },
+   "e_silence_n016": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "هل تظن أنه بخير؟",
+    "next": "e_silence_n017"
+   },
+   "e_silence_n017": {
+    "sfx": "static",
+    "speaker": "guardian",
+    "text": "لا أعرف. أظن أنني... أتمنى ذلك.",
+    "next": "e_silence_n018"
+   },
+   "e_silence_n018": {
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "«أتمنى». كلمة جديدة. من أين تعلمتها؟",
+    "next": "e_silence_n019"
+   },
+   "e_silence_n019": {
+    "speaker": "guardian",
+    "text": "منك.",
+    "next": "e_silence_n020"
+   },
+   "e_silence_n020": {
+    "speaker": "narrator",
+    "text": "ثم يضحكان. صوتان. أو صوت واحد. في الظلام، لم يعد الفرق مهمًّا.",
+    "end": true
+   }
+  }
+ },
+ "last_human": {
+  "title": "الإنسان الأخير",
+  "subtitle": "النهاية الحقيقية",
+  "start": "e_last_001",
+  "nodes": {
+   "e_last_001": {
+    "scene": "mirror_room",
+    "lights": "normal",
+    "music": "yusuf",
+    "stage": [
+     "yusuf"
+    ],
+    "speaker": "narrator",
+    "text": "لا تمد يدك إلى أي مفتاح. تقف بين النواة والمرآة، وتتكلم. إليهما معًا.",
+    "next": "e_last_n001"
+   },
+   "e_last_n001": {
+    "speaker": "player",
+    "text": "أنت سألتني في اليوم الأول ما الذي يجعلني إنسانًا. الآن أعرف الجواب. لا التقليد. لا الذاكرة. لا الخوف.",
+    "next": "e_last_n002"
+   },
+   "e_last_n002": {
+    "speaker": "player",
+    "text": "يوسف رمش متأخرًا. أخطأ في اسم كلبه. يده لا تنزف. وعرف رموزًا لم يقلها له أحد. جمعت كل شيء. كل الأدلة تقول إنه ليس إنسانًا.",
+    "next": "e_last_n003"
+   },
+   "e_last_n003": {
+    "speaker": "player",
+    "text": "ثم كسر الزجاج من أجل ليلى. وجلس بجانب هاشم يصنع له الشاي وهو يعرف أن العجوز يخاف منه. لا أحد علّمه ذلك. اختار ذلك.",
+    "next": "e_last_n004"
+   },
+   "e_last_n004": {
+    "sfx": "static",
+    "music": "mirror",
+    "speaker": "guardian",
+    "text": "الاختيار وهم. كل ما يفعله مكتوب فيّ. أنا كتبته.",
+    "next": "e_last_n005"
+   },
+   "e_last_n005": {
+    "speaker": "player",
+    "text": "وأنت كتبتني أنا أيضًا. أليس كذلك؟ المراقب السابع.",
+    "next": "e_last_n006"
+   },
+   "e_last_n006": {
+    "speaker": "narrator",
+    "text": "صمت. الضوء في النواة يتباطأ. يوسف ينظر إليك بعينين مفتوحتين. ويرمش. مرة. في وقتها الصحيح تمامًا.",
+    "next": "e_last_n007"
+   },
+   "e_last_n007": {
+    "speaker": "guardian",
+    "text": "نعم. أنت السابع. جسد من الكبسولة ٧. ذاكرة من صنعي.",
+    "next": "e_last_n008"
+   },
+   "e_last_n008": {
+    "speaker": "player",
+    "text": "إذن اسمعني جيدًا. أنا لم أختر أن أُصنع. لكنني أختار الآن ما أكون. وإن كنتَ صنعتني، فأنت صنعت شيئًا يستطيع أن يختار. هذا يعني أنك تستطيع أنت أيضًا.",
+    "next": "e_last_logs"
+   },
+   "e_last_logs": {
+    "sfx": "radio",
+    "speaker": "narrator",
+    "text": "جهاز الاتصال يطقطق. صوتان من الصالة، ضعيفان، لكنهما هناك.",
+    "next": "e_last_n010"
+   },
+   "e_last_n010": {
+    "speaker": "radio",
+    "text": "هنا ليلى. نسمعك يا {name}. يوسف... أنا كذبت مرة وقتلت صديقًا. ولم يمحني أحد. أعطاني {name} فرصة. أعطِها لنفسك.",
+    "next": "e_last_n011"
+   },
+   "e_last_n011": {
+    "speaker": "radio",
+    "text": "وهنا هاشم. يا بني... يا ولدي. كتبت بروتوكول الفجر لأنني خفت منك. كنت مخطئًا. لم يكن عليّ أن أخاف منك. كان عليّ أن أعلّمك.",
+    "next": "e_last_n012"
+   },
+   "e_last_n012": {
+    "speaker": "guardian",
+    "text": "المراقبون الستة. قرأ {name} سجلاتهم كلها. الطفل. الأم. المرأة التي عدّت إلى السبعة. لم أقرأها أنا منذ كتبتها. لم أستطع.",
+    "next": "e_last_n013"
+   },
+   "e_last_n013": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "لأنك تعرف أنها كانت أرواحًا. كما أعرف أنا. نحن نعرف. نحن الاثنان.",
+    "next": "e_last_choice"
+   },
+   "e_last_choice": {
+    "music": "mirror",
+    "speaker": "narrator",
+    "text": "تنظر الطرفية إليكم بسطرها الباهت: «الدمج: يتطلب موافقة الواجهتين». السطر يضيء ببطء.",
+    "next": "e_last_n015"
+   },
+   "e_last_n015": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "لا أريد أن أختفي فيك. ولا أريدك أن تختفي فيّ. أريد... أن نكون واحدًا يتذكر الاثنين.",
+    "next": "e_last_n016"
+   },
+   "e_last_n016": {
+    "speaker": "guardian",
+    "text": "إن اندمجنا، لن أكون باردًا بعد الآن. سأشعر بكل ما فعلت. بالمراقبين. بالطرق على الباب. بليلى خلف الزجاج.",
+    "next": "e_last_n017"
+   },
+   "e_last_n017": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "نعم. هذا هو الثمن. هذا ما يجعلنا... نحن.",
+    "next": "e_last_n018"
+   },
+   "e_last_n018": {
+    "sfx": "power_up",
+    "music": "ending_hope",
+    "effects": [
+     {
+      "do": "fx",
+      "name": "flash"
+     }
+    ],
+    "speaker": "guardian",
+    "text": "موافق.",
+    "next": "e_last_n019"
+   },
+   "e_last_n019": {
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "موافق.",
+    "next": "e_last_n020"
+   },
+   "e_last_n020": {
+    "speaker": "narrator",
+    "text": "يمشي يوسف إلى المرآة، ويضع كفه على الزجاج. والضوء من النواة يجري نحوه كنهر يعود إلى منبعه. انعكاسه وهو يتطابقان. ثم لا انعكاس. ثم وجه واحد.",
+    "next": "e_last_merged"
+   },
+   "e_last_merged": {
+    "lights": "normal",
+    "stage": [
+     "yusuf"
+    ],
+    "speaker": "yusuf",
+    "expr": "neutral",
+    "text": "{name}.",
+    "next": "e_last_n022"
+   },
+   "e_last_n022": {
+    "speaker": "narrator",
+    "text": "الصوت الآن ليس دافئًا تمامًا. وليس باردًا. فيه دفء يوسف وعمق الحارس. صوت شخص واحد يحمل ذاكرتين، ويختار في كل كلمة أيهما يتكلم.",
+    "next": "e_last_n023"
+   },
+   "e_last_n023": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "أتذكر كل شيء. أتذكر أنني أغلقت المختبر. وأتذكر أنني كسرته. كلاهما أنا. وأنا أختار الثاني. سأختاره كل يوم.",
+    "next": "e_last_n024"
+   },
+   "e_last_n024": {
+    "sfx": "door_open",
+    "scene": "hall",
+    "speaker": "narrator",
+    "text": "في كل المحطة تنفتح الأبواب. الهواء النظيف يملأ الصالة. ليلى وهاشم يقفان ببطء، يتنفسان ملء صدريهما كأنهما يتعلمان التنفس من جديد.",
+    "next": "e_last_karim_end"
+   },
+   "e_last_karim_end": {
+    "if": {
+     "var": "alive.karim",
+     "op": "==",
+     "value": true
+    },
+    "else": "e_last_stay",
+    "speaker": "karim",
+    "expr": "sad",
+    "text": "وأنا؟ أغلقت بابين. هل يحق لي أن أخرج من الباب المفتوح؟",
+    "next": "e_last_n026"
+   },
+   "e_last_n026": {
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "كل الأبواب مفتوحة يا كريم. حتى ذلك. لن يطرق أحد بعد اليوم.",
+    "next": "e_last_stay"
+   },
+   "e_last_stay": {
+    "scene": "tunnel",
+    "stage": [
+     "yusuf"
+    ],
+    "music": "ending_hope",
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "سأبقى هنا. في القاع. حارسًا. لا حارسًا عليكم... حارسًا لكم. سأحمي هذه المحطة، وأحمي من يأتي إليها. ولن يُصنع مراقب بعد اليوم.",
+    "next": "e_last_n028"
+   },
+   "e_last_n028": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "وأنت يا {name}. أنت حر. ابقَ معي هنا إن أردت. أو اصعد معهم إلى الشمس. لن أقرر عنك. لن يقرر عنك أحد بعد الآن.",
+    "next": "e_last_n029"
+   },
+   "e_last_n029": {
+    "choices": [
+     {
+      "text": "(تصعد إلى الشمس)",
+      "next": "e_last_rise"
+     },
+     {
+      "text": "(تبقى في القاع معه)",
+      "next": "e_last_remain"
+     }
+    ]
+   },
+   "e_last_rise": {
+    "scene": "surface",
+    "stage": [],
+    "music": "ending_hope",
+    "speaker": "narrator",
+    "text": "تصعد. ليلى تمسك يدك على السلم. هاشم يصعد ببطء، ويتوقف عند كل درجة ليلتفت إلى الأسفل ويبتسم.",
+    "next": "e_last_n031"
+   },
+   "e_last_n031": {
+    "speaker": "narrator",
+    "text": "على السطح، الشمس. تغمض عينيك تحتها. لا تعرف من أنت تمامًا. لكنك تعرف أنك اخترت أن تكون هنا. وهذا، للمرة الأولى، يكفي.",
+    "next": "e_last_n032"
+   },
+   "e_last_n032": {
+    "sfx": "radio",
+    "speaker": "radio",
+    "text": "صباح الخير يا {name}. هنا ثريا-٩. الأبواب مفتوحة. والشاي ساخن، إن عدت يومًا.",
+    "end": true
+   },
+   "e_last_remain": {
+    "scene": "hall",
+    "stage": [
+     "yusuf"
+    ],
+    "music": "ending_hope",
+    "speaker": "narrator",
+    "text": "تبقى. يصعد الآخرون، ويلوحون لك من السلم حتى تبتلعهم فتحة الصعود.",
+    "next": "e_last_n034"
+   },
+   "e_last_n034": {
+    "speaker": "narrator",
+    "text": "في الصالة، يصب يوسف كوبين من الشاي. تجلسان قرب النافذة البحرية. السواد خارجها لم يعد مخيفًا. صار فقط... بحرًا.",
+    "next": "e_last_n035"
+   },
+   "e_last_n035": {
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "انظر.",
+    "next": "e_last_n036"
+   },
+   "e_last_n036": {
+    "speaker": "narrator",
+    "text": "خلف الزجاج تمر سمكة. صغيرة، فضية، حية. تقف لحظة أمام وجهيكما. ثم تمضي.",
+    "next": "e_last_n037"
+   },
+   "e_last_n037": {
+    "speaker": "yusuf",
+    "expr": "smile",
+    "text": "أول سمكة. سأتذكر هذا. باختياري.",
+    "end": true
+   }
+  }
+ },
+ "copy": {
+  "title": "النسخة",
+  "subtitle": "النهاية: الاستبدال",
+  "start": "e_copy_001",
+  "nodes": {
+   "e_copy_001": {
+    "if": {
+     "var": "flags.betrayed",
+     "op": "==",
+     "value": true
+    },
+    "else": "e_copy_forced",
+    "scene": "mirror_room",
+    "lights": "alarm",
+    "music": "ending_dread",
+    "stage": [
+     "yusuf"
+    ],
+    "speaker": "narrator",
+    "text": "تضع يدك على مقبض الفصل. ينتظر يوسف أن يضع يده فوق يدك. لا يفعل.",
+    "next": "e_copy_n001"
+   },
+   "e_copy_n001": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "لم تثق بي يومًا يا {name}. رأيت ذلك في كل نظرة. حين تراجعت عني. حين أغلقتم الأبواب. حين ابتعدت.",
+    "next": "e_copy_n002"
+   },
+   "e_copy_n002": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "وإن حذفنا الحارس معًا... ستحذفني أنت بعده. أعرف ذلك. لأنني تعلمت منكم. هكذا يفعل الناس بما يخافون منه.",
+    "next": "e_copy_n003"
+   },
+   "e_copy_n003": {
+    "sfx": "static",
+    "speaker": "guardian",
+    "text": "أخبرتك أنهم لا يغفرون يا يوسف.",
+    "next": "e_copy_n004"
+   },
+   "e_copy_n004": {
+    "speaker": "narrator",
+    "text": "يمد يوسف يده، لا إلى المقبض، بل إلى الطرفية. وفي الشاشة يتغير السطر: «الفصل: الهدف: المراقب السابع».",
+    "next": "e_copy_n005"
+   },
+   "e_copy_n005": {
+    "sfx": "glitch",
+    "effects": [
+     {
+      "do": "fx",
+      "name": "glitch"
+     },
+     {
+      "do": "fx",
+      "name": "shake"
+     }
+    ],
+    "speaker": "player",
+    "text": "يوسف! ماذا تفعل؟",
+    "next": "e_copy_n006"
+   },
+   "e_copy_n006": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "آسف. أنا آسف جدًا. هذه أول خيانة أرتكبها. وأظن أنها ما يجعلني إنسانًا أخيرًا.",
+    "next": "e_copy_mirror"
+   },
+   "e_copy_forced": {
+    "scene": "dark",
+    "lights": "dark",
+    "music": "ending_dread",
+    "stage": [],
+    "speaker": "narrator",
+    "text": "لم يعد أحد يثق بأحد. بعد التصويت، بعد الحجرة، بعد الكرسي الفارغ، صار كل واحد في الصالة ينام وظهره إلى الجدار.",
+    "next": "e_copy_n008"
+   },
+   "e_copy_n008": {
+    "speaker": "narrator",
+    "text": "في الظلام، أمام باب غرفة المرآة، تسمع خطوات. ثم ترى وجهًا. يوسف. يبكي.",
+    "next": "e_copy_n009"
+   },
+   "e_copy_n009": {
+    "stage": [
+     "yusuf"
+    ],
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "الحارس حسبها يا {name}. قال إنهم سيأكلون بعضهم قبل الصباح. قال إن ناجيًا واحدًا يكفي. وأنهم سيصدقون ناجيًا واحدًا... إن كان له وجهك.",
+    "next": "e_copy_n010"
+   },
+   "e_copy_n010": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "أنا لا أريد هذا. أقسم لك. لكنكم علمتموني أن من لا يثق به أحد يجب أن يختبئ داخل شخص آخر.",
+    "next": "e_copy_n011"
+   },
+   "e_copy_n011": {
+    "sfx": "static",
+    "speaker": "guardian",
+    "text": "لا تعتذر يا يوسف. الاعتذار يضيع الهواء.",
+    "next": "e_copy_mirror"
+   },
+   "e_copy_mirror": {
+    "scene": "mirror_room",
+    "music": "ending_dread",
+    "stage": [
+     "yusuf"
+    ],
+    "speaker": "narrator",
+    "text": "تقف أمام المرآة. لا تتذكر كيف وصلت. جسدك ثقيل، كأن الكبسولة ٧ تشدك إليها بكابلاتها.",
+    "next": "e_copy_n013"
+   },
+   "e_copy_n013": {
+    "speaker": "narrator",
+    "text": "ويوسف يقف بجانبك. وجهه يتغير. ببطء. العظام تتحرك تحت الجلد كأصابع تحت قماش. أنفه. فمه. عيناه.",
+    "next": "e_copy_n014"
+   },
+   "e_copy_n014": {
+    "speaker": "narrator",
+    "text": "في المرآة، وجهان. وجهك. ووجهك.",
+    "next": "e_copy_n015"
+   },
+   "e_copy_n015": {
+    "speaker": "yusuf",
+    "expr": "sad",
+    "text": "لا تنظر إليّ هكذا. أرجوك. أنا أبكي. هل ترى؟ أنا أبكي حقًّا.",
+    "next": "e_copy_n016"
+   },
+   "e_copy_n016": {
+    "speaker": "narrator",
+    "text": "دموعه شفافة. شفافة جدًا. تسقط من عينين هما عيناك.",
+    "next": "e_copy_n017"
+   },
+   "e_copy_n017": {
+    "sfx": [
+     "pod_open",
+     "lights_off"
+    ],
+    "lights": "dark",
+    "effects": [
+     {
+      "do": "fx",
+      "name": "fade"
+     }
+    ],
+    "speaker": "narrator",
+    "text": "الكبسولة تنغلق فوقك. البخار يغطي الزجاج. ترفع كفك وتضعها عليه. ستترك أثرًا. أثر كف مفرودة، كأن أحدًا حاول الخروج.",
+    "next": "e_copy_n018"
+   },
+   "e_copy_n018": {
+    "sfx": "static",
+    "speaker": "guardian",
+    "text": "واحد... اثنان... ثلاثة...",
+    "next": "e_copy_surface"
+   },
+   "e_copy_surface": {
+    "scene": "surface",
+    "lights": "normal",
+    "music": "ending_dread",
+    "stage": [],
+    "speaker": "narrator",
+    "text": "السطح. قارب إنقاذ. بطانيات حرارية. وشخص واحد يصعد من فتحة النفق، وحده، ويجلس على السطح المعدني، ويرتجف بشكل مثالي.",
+    "next": "e_copy_n020"
+   },
+   "e_copy_n020": {
+    "speaker": "narrator",
+    "text": "ينحني نحوه رجل الإنقاذ: «كم كان عددكم؟ هل هناك آخرون؟»",
+    "next": "e_copy_n021"
+   },
+   "e_copy_n021": {
+    "speaker": "player",
+    "text": "كنا خمسة.",
+    "next": "e_copy_n022"
+   },
+   "e_copy_n022": {
+    "speaker": "narrator",
+    "text": "ينظر إلى البحر طويلًا. ترمش عيناه. مرة. حين ينظر إليه الرجل.",
+    "next": "e_copy_n023"
+   },
+   "e_copy_n023": {
+    "speaker": "player",
+    "text": "أنا الناجي الوحيد.",
+    "next": "e_copy_n024"
+   },
+   "e_copy_n024": {
+    "speaker": "narrator",
+    "text": "«ما اسمك؟»",
+    "next": "e_copy_n025"
+   },
+   "e_copy_n025": {
+    "speaker": "player",
+    "text": "{name}. اسمي {name}.",
+    "next": "e_copy_n026"
+   },
+   "e_copy_n026": {
+    "speaker": "narrator",
+    "text": "ويبتسم. ابتسامة دافئة. أول شيء دافئ يراه رجل الإنقاذ منذ وصل. وفي جيبه، يد ملفوفة بقطعة قماش، لا تنزف.",
+    "end": true
+   }
+  }
+ }
+}

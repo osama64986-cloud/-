@@ -1,0 +1,1481 @@
+{
+ "id": "ch2",
+ "title": "الفصل الثاني",
+ "subtitle": "ليلى",
+ "start": "c2_001",
+ "nodes": {
+  "c2_001": {
+   "scene": "hall",
+   "lights": "normal",
+   "music": "ambient",
+   "stage": [
+    "karim",
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "speaker": "narrator",
+   "text": "صباح لا شمس فيه. فقط الأضواء تشتد قليلًا لتقول إن يومًا جديدًا بدأ. لوحة الأكسجين فوق الباب: ٥٨٪.",
+   "next": "c2_n001"
+  },
+  "c2_n001": {
+   "speaker": "karim",
+   "text": "الحساب بسيط. خمسة أشخاص، وهواء ينقص كل ساعة. إن لم نفعل شيئًا، فبعد أربعة أيام نبدأ بالنوم ولا نستيقظ.",
+   "next": "c2_n002"
+  },
+  "c2_n002": {
+   "speaker": "hashim",
+   "text": "نقسم الحركة إذن. من لا يعمل، يجلس. ومن يجلس، يتنفس ببطء. هكذا كنا نفعل في التدريب... قبل سنوات كثيرة.",
+   "next": "c2_n003"
+  },
+  "c2_n003": {
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "سأعدّ لكم شايًا. شاي بلا سكر وبماء مكرر، لكنه شاي. لا يمكن أن نموت قبل أن نشرب شايًا.",
+   "next": "c2_n004"
+  },
+  "c2_n004": {
+   "speaker": "layla",
+   "expr": "smile",
+   "text": "يوسف، أنت مستحيل.",
+   "next": "c2_c1_backup"
+  },
+  "c2_c1_backup": {
+   "if": {
+    "not": {
+     "var": "clue.1",
+     "op": "==",
+     "value": true
+    }
+   },
+   "else": "c2_childhood2",
+   "speaker": "narrator",
+   "text": "يصبّ يوسف الشاي في الأكواب، ويتكلم دون أن يرفع عينيه عن الكوب. راقبه.",
+   "next": "c2_n006"
+  },
+  "c2_n006": {
+   "speaker": "yusuf",
+   "text": "سمعت التهوية في الليل. تعمل ثم تتوقف، تعمل ثم تتوقف. كأنها تتنفس معنا.",
+   "slip": {
+    "clue": 1,
+    "window": 3.0,
+    "caught": "c2_c1b_caught",
+    "missed": "c2_childhood2"
+   }
+  },
+  "c2_c1b_caught": {
+   "speaker": "narrator",
+   "text": "هذه المرة لا شك. عيناه مفتوحتان طوال الجملة كعيني تمثال. ثم، حين انتبه أنك تنظر إليه... رمش.",
+   "next": "c2_childhood2"
+  },
+  "c2_childhood2": {
+   "stage": [
+    "karim",
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "speaker": "narrator",
+   "text": "يجلس الجميع حول الطاولة. الأكواب الساخنة بين الأيدي. للحظة يبدو المشهد عاديًا، كأنكم فريق في استراحة.",
+   "next": "c2_n009"
+  },
+  "c2_n009": {
+   "choices": [
+    {
+     "text": "يوسف، احكِ لنا مرة أخرى عن بيتك على النهر.",
+     "next": "c2_childhood_again"
+    },
+    {
+     "text": "(تشرب بصمت)",
+     "next": "c2_childhood_silent"
+    }
+   ]
+  },
+  "c2_childhood_again": {
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "بيت النهر؟ آه. كان صغيرًا، أبيض، والماء يصل إلى العتبة في الشتاء. وكانت عندي قطة رمادية، اسمها قمر. تنام على صدري كل ليلة.",
+   "next": "c2_n011"
+  },
+  "c2_n011": {
+   "speaker": "narrator",
+   "text": "قطة. اسمها قمر. أمس كان كلبًا أسود اسمه نجم. يقفز في الماء ويهز نفسه عليه.",
+   "next": "c2_n012"
+  },
+  "c2_n012": {
+   "choices": [
+    {
+     "text": "أمس قلت إنه كان عندك كلب اسمه نجم.",
+     "next": "c2_childhood_catch"
+    },
+    {
+     "text": "(تحتفظ بالملاحظة لنفسك)",
+     "next": "c2_childhood_keep"
+    }
+   ]
+  },
+  "c2_childhood_catch": {
+   "effects": [
+    {
+     "do": "clue",
+     "id": 10
+    },
+    {
+     "do": "trust",
+     "who": "yusuf",
+     "by": -5
+    }
+   ],
+   "speaker": "yusuf",
+   "expr": "blank",
+   "text": "كلب؟ أنا قلت... كلب؟",
+   "next": "c2_n014"
+  },
+  "c2_n014": {
+   "speaker": "narrator",
+   "text": "يتوقف يوسف. وجهه يفرغ للحظة من كل تعبير، كشاشة انقطع عنها التيار. ثم تعود الابتسامة دفعة واحدة.",
+   "next": "c2_n015"
+  },
+  "c2_n015": {
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "آه، نعم! كان عندي الاثنان. نجم وقمر. يتشاجران طوال الوقت. ذاكرتي ضعيفة منذ الإغلاق، سامحني.",
+   "next": "c2_n016"
+  },
+  "c2_n016": {
+   "speaker": "layla",
+   "text": "كلنا ذاكرتنا ضعيفة يا يوسف. لا عليك.",
+   "next": "c2_hall_explore_intro"
+  },
+  "c2_childhood_keep": {
+   "effects": [
+    {
+     "do": "clue",
+     "id": 10
+    }
+   ],
+   "speaker": "narrator",
+   "text": "لا تقول شيئًا. تكتبها في رأسك: كلب اسمه نجم أمس. قطة اسمها قمر اليوم. وهو لم ينتبه.",
+   "next": "c2_hall_explore_intro"
+  },
+  "c2_childhood_silent": {
+   "speaker": "narrator",
+   "text": "تشرب. الشاي مرّ وساخن. يحكي يوسف شيئًا عن النهر لكنك لا تسمع إلا صوت الماء خلف الجدران.",
+   "next": "c2_hall_explore_intro"
+  },
+  "c2_hall_explore_intro": {
+   "speaker": "karim",
+   "text": "من لا يفعل شيئًا لا يتكلم. {name}، تحرّك. انظر إن كان في هذه الصالة شيء ينفعنا.",
+   "next": "c2_hall_explore"
+  },
+  "c2_hall_explore": {
+   "scene": "hall",
+   "explore": {
+    "prompt": "ابحث في الصالة المركزية",
+    "spots": [
+     {
+      "obj": "board",
+      "next": "c2_h_board",
+      "once": true
+     },
+     {
+      "obj": "kitchen",
+      "next": "c2_h_kitchen",
+      "once": true
+     },
+     {
+      "obj": "window",
+      "next": "c2_h_window",
+      "once": true
+     },
+     {
+      "obj": "speaker",
+      "next": "c2_h_speaker",
+      "once": true
+     }
+    ],
+    "exit": {
+     "label": "اذهب مع ليلى إلى المختبر",
+     "next": "c2_to_lab",
+     "min_seen": 2
+    }
+   }
+  },
+  "c2_h_board": {
+   "speaker": "narrator",
+   "text": "لوحة الإعلانات. جدول المناوبات القديم، صور لحفلة عيد ميلاد، وورقة صغيرة مثبتة بدبوس أحمر في الزاوية.",
+   "next": "c2_n022"
+  },
+  "c2_n022": {
+   "speaker": "narrator",
+   "text": "«رمز غرفة التحكم الجديد: ٤٨٢٠. لا تخبروا أحدًا. لا أحد. — كريم». التاريخ: يوم أمس.",
+   "effects": [
+    {
+     "do": "flag",
+     "name": "saw_code_note",
+     "value": true
+    }
+   ],
+   "next": "c2_n023"
+  },
+  "c2_n023": {
+   "speaker": "player",
+   "text": "كريم غيّر الرمز أمس... بعد الإغلاق. لماذا؟",
+   "back": true
+  },
+  "c2_h_kitchen": {
+   "speaker": "narrator",
+   "text": "ركن الطعام. علب محفوظة مرتبة في صفوف. على كل صف اسم: ليلى، كريم، هاشم، يوسف. وصف جديد باسمك أنت.",
+   "next": "c2_n025"
+  },
+  "c2_n025": {
+   "speaker": "narrator",
+   "text": "صف ليلى ناقص. صف كريم ناقص. صف هاشم ناقص قليلًا. صف يوسف... كامل. لم يُفتح منه شيء منذ ثلاثة أيام.",
+   "next": "c2_n026"
+  },
+  "c2_n026": {
+   "speaker": "player",
+   "text": "يوسف يعدّ الشاي للجميع. فمتى يأكل هو؟",
+   "back": true
+  },
+  "c2_h_window": {
+   "sfx": "metal_groan",
+   "speaker": "narrator",
+   "text": "النافذة البحرية. الضوء الخارجي يكشف مترين من الماء الأسود، ثم لا شيء. على الزجاج من الخارج طبقة ملح بيضاء.",
+   "next": "c2_n028"
+  },
+  "c2_n028": {
+   "speaker": "narrator",
+   "text": "وعلى الملح، كتابة. حروف تشكلت كأن إصبعًا رسمها من الخارج: «٧». تفرك عينيك. تنظر مجددًا. مجرد شقوق.",
+   "back": true
+  },
+  "c2_h_speaker": {
+   "speaker": "narrator",
+   "text": "مكبر الصوت في السقف. شبكة معدنية سوداء، وخلفها ضوء أخضر صغير جدًا. يومض. يومض. كأنه يتنفس.",
+   "next": "c2_n030"
+  },
+  "c2_n030": {
+   "speaker": "player",
+   "text": "هل تسمعني الآن؟",
+   "next": "c2_n031"
+  },
+  "c2_n031": {
+   "speaker": "narrator",
+   "text": "لا جواب. الضوء يومض مرة واحدة أطول من غيرها. كأنه هزّ رأسه.",
+   "back": true
+  },
+  "c2_to_lab": {
+   "scene": "corridor",
+   "stage": [
+    "layla"
+   ],
+   "music": "ambient",
+   "sfx": "footsteps",
+   "speaker": "layla",
+   "text": "قلب هاشم يتعب. في المختبر دواء يحتاجه، ومعدات لقياس الأكسجين في الدم. تعال معي، لا أحب المشي وحدي في هذا الممر.",
+   "next": "c2_n033"
+  },
+  "c2_n033": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "هل تعرف؟ في الليل، حين يصرّ الهيكل، أظن أن المحطة تتكلم. تقول لي أشياء.",
+   "next": "c2_n034"
+  },
+  "c2_n034": {
+   "choices": [
+    {
+     "text": "ماذا تقول لك؟",
+     "next": "c2_lab_talk",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": 5
+      }
+     ]
+    },
+    {
+     "text": "الهيكل يصرّ لأن الضغط عالٍ. هذا كل شيء.",
+     "next": "c2_lab_cold"
+    }
+   ]
+  },
+  "c2_lab_talk": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "تقول: «أنتِ تعرفين لماذا أنتِ هنا». سخيف، أليس كذلك؟ طبيبة تسمع الجدران.",
+   "next": "c2_lab_enter"
+  },
+  "c2_lab_cold": {
+   "speaker": "layla",
+   "text": "معك حق. الضغط. فيزياء. لا شيء آخر.",
+   "next": "c2_lab_enter"
+  },
+  "c2_lab_enter": {
+   "scene": "lab",
+   "stage": [
+    "layla"
+   ],
+   "sfx": "door_open",
+   "speaker": "narrator",
+   "text": "المختبر الطبي بارد ونظيف بشكل مزعج. رائحة معقم حادة. الضوء الأبيض يجعل كل شيء يبدو مكشوفًا.",
+   "next": "c2_n038"
+  },
+  "c2_n038": {
+   "speaker": "layla",
+   "text": "سأجهز الدواء. ابحث عن أنابيب الأكسجين الصغيرة، يجب أن تكون في مكان ما هنا.",
+   "next": "c2_lab_explore"
+  },
+  "c2_lab_explore": {
+   "scene": "lab",
+   "explore": {
+    "prompt": "ابحث في المختبر الطبي",
+    "spots": [
+     {
+      "obj": "cabinet",
+      "next": "c2_l_cabinet",
+      "once": true
+     },
+     {
+      "obj": "bed",
+      "next": "c2_l_bed",
+      "once": true
+     },
+     {
+      "obj": "oxygen_valve",
+      "next": "c2_l_valve",
+      "once": true
+     },
+     {
+      "obj": "glass_door",
+      "next": "c2_l_glass",
+      "once": true
+     }
+    ],
+    "exit": {
+     "label": "افتح حاسوب المختبر",
+     "next": "c2_computer",
+     "min_seen": 2
+    }
+   }
+  },
+  "c2_l_cabinet": {
+   "speaker": "narrator",
+   "text": "خزانة الأدوية. علب مرتبة بعناية مرضية. وفي الرف الأعلى، وراء كل شيء، صندوق صغير عليه شريط أحمر.",
+   "next": "c2_n041"
+  },
+  "c2_n041": {
+   "speaker": "narrator",
+   "text": "داخله قوارير زجاجية فارغة. على كل واحدة ملصق: «دفعة ١١٠٣ — موقوفة. لا تُستخدم». وتحتها بخط صغير: «سامر».",
+   "effects": [
+    {
+     "do": "flag",
+     "name": "saw_vial",
+     "value": true
+    }
+   ],
+   "back": true
+  },
+  "c2_l_bed": {
+   "speaker": "narrator",
+   "text": "سرير الفحص. الشرشف مشدود بلا تجعيدة واحدة. وعلى الحافة المعدنية آثار حزام قديم. حزام لتقييد شخص كان يتحرك كثيرًا.",
+   "back": true
+  },
+  "c2_l_valve": {
+   "speaker": "narrator",
+   "text": "صمام الأكسجين الخاص بالمختبر. ورقة مثبتة عليه: «متصل بالخزان الاحتياطي في المستودع. لا يُفتح إلا بأمر الطبيبة».",
+   "next": "c2_n044"
+  },
+  "c2_n044": {
+   "speaker": "narrator",
+   "text": "إذا ضاق الهواء، فهذا الأنبوب هو الطريق الوحيد إلى هنا.",
+   "back": true
+  },
+  "c2_l_glass": {
+   "speaker": "narrator",
+   "text": "الباب الزجاجي سميك. زجاج مقاوم للضغط. على إطاره قفل مغناطيسي يضيء بالأخضر. ما دام أخضر، فأنت حر.",
+   "back": true
+  },
+  "c2_computer": {
+   "speaker": "narrator",
+   "text": "حاسوب المختبر. الشاشة تطلب كلمة سر من أربعة أرقام. في الزاوية ملف واحد مخفي باسم: «تقرير».",
+   "puzzle": {
+    "type": "code",
+    "answer": "1103",
+    "prompt": "كلمة سر حاسوب المختبر",
+    "hint": "رقم مكتوب على قوارير لا يجب أن تُستخدم",
+    "success": "c2_report",
+    "skip": "c2_report_skip"
+   }
+  },
+  "c2_report_skip": {
+   "sfx": "error",
+   "speaker": "narrator",
+   "text": "خطأ ثالث. تبتعد عن الشاشة. ثم تشعر بيد على كتفك.",
+   "next": "c2_n048"
+  },
+  "c2_n048": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "١١٠٣. اكتبها. كنت سأخبرك يومًا ما على أي حال.",
+   "next": "c2_report"
+  },
+  "c2_report": {
+   "sfx": "typing",
+   "effects": [
+    {
+     "do": "flag",
+     "name": "read_report",
+     "value": true
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يفتح الملف. «تجربة ١١٠٣. المريض: د. سامر الخطيب. السبب الحقيقي للوفاة: جرعة خاطئة من المركّب التجريبي. حُسبت الجرعة بشكل خاطئ».",
+   "next": "c2_n050"
+  },
+  "c2_n050": {
+   "speaker": "narrator",
+   "text": "وتحت: «التقرير الرسمي المرسل إلى السطح: سكتة قلبية مفاجئة». التوقيع: د. ليلى الحداد.",
+   "next": "c2_n051"
+  },
+  "c2_n051": {
+   "stage": [
+    "layla"
+   ],
+   "music": "tension",
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "لم أرد أن تقرأه هكذا.",
+   "next": "c2_n052"
+  },
+  "c2_n052": {
+   "speaker": "narrator",
+   "text": "تقف ليلى خلفك. الدواء في يدها. لا تبكي. وجهها هادئ بطريقة أسوأ من البكاء.",
+   "next": "c2_n053"
+  },
+  "c2_n053": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "كان سامر صديقي. أخطأت في الحساب. صفر واحد في المكان الخطأ. مات وهو يبتسم لي، لأنه كان يثق بي.",
+   "next": "c2_n054"
+  },
+  "c2_n054": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "وكتبت أنه قلبه. لأنني جبانة. ولأن المشروع كان سيُغلق. ولأنني... أردت أن أبقى طبيبة.",
+   "next": "c2_n055"
+  },
+  "c2_n055": {
+   "speaker": "layla",
+   "expr": "fear",
+   "text": "ومنذ ذلك اليوم أعرف. هذه المحطة ليست حادثًا. هذه المحطة عقاب. عقابي أنا. وأنتم عالقون معي.",
+   "next": "c2_n056"
+  },
+  "c2_n056": {
+   "choices": [
+    {
+     "text": "أنتِ لستِ سبب ما يحدث هنا. الخطأ لا يجعلك وحشًا.",
+     "next": "c2_comfort",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": 10
+      }
+     ]
+    },
+    {
+     "text": "كان يجب أن تقولي الحقيقة.",
+     "next": "c2_judge",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": -10
+      }
+     ]
+    },
+    {
+     "text": "لماذا تخبرينني أنا؟",
+     "next": "c2_why_me",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": 5
+      }
+     ]
+    }
+   ]
+  },
+  "c2_comfort": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "تقولها كأنك تعرف. شكرًا. حتى لو كنت تكذب، شكرًا.",
+   "next": "c2_seal"
+  },
+  "c2_judge": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "أعرف. أعرف ذلك كل ليلة. لا تحتاج أن تقوله لي.",
+   "next": "c2_seal"
+  },
+  "c2_why_me": {
+   "speaker": "layla",
+   "text": "لأنك الوحيد هنا الذي لم يعرفني قبل هذا. ربما لهذا يسهل أن أقول.",
+   "next": "c2_seal"
+  },
+  "c2_seal": {
+   "stage": [
+    "layla"
+   ],
+   "speaker": "layla",
+   "text": "خذ الدواء إلى هاشم. سأبحث عن الأنابيب وألحق بك.",
+   "next": "c2_n061"
+  },
+  "c2_n061": {
+   "scene": "lab",
+   "sfx": "footsteps",
+   "speaker": "narrator",
+   "text": "تخرج من الباب الزجاجي. خطوة. خطوتان. ثم تسمع خلفك صوت القفل.",
+   "next": "c2_n062"
+  },
+  "c2_n062": {
+   "sfx": "door_lock",
+   "lights": "alarm",
+   "music": "guardian",
+   "stage": [],
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "تلتفت. القفل المغناطيسي أحمر. ليلى خلف الزجاج، يدها على المقبض، تشده. لا يتحرك.",
+   "next": "c2_n063"
+  },
+  "c2_n063": {
+   "sfx": "oxygen_hiss",
+   "speaker": "narrator",
+   "text": "ثم الهسيس. فتحات التهوية في المختبر تسحب الهواء إلى الخارج. ترى الغبار يطير نحو السقف كأن الغرفة تشهق.",
+   "next": "c2_n064"
+  },
+  "c2_n064": {
+   "sfx": "static",
+   "speaker": "guardian",
+   "text": "صباح الخير يا دكتورة. صباح الخير يا {name}.",
+   "next": "c2_guardian_demand"
+  },
+  "c2_guardian_demand": {
+   "stage": [
+    "karim",
+    "hashim"
+   ],
+   "sfx": "running",
+   "speaker": "narrator",
+   "text": "يصل كريم راكضًا، وخلفه هاشم يجر قدميه ويلهث. يوسف ليس معهما، بقي في مستودع الأكسجين يصلح الأنابيب.",
+   "next": "c2_n066"
+  },
+  "c2_n066": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "افتح الباب! افتحه الآن!",
+   "next": "c2_n067"
+  },
+  "c2_n067": {
+   "speaker": "guardian",
+   "text": "الباب سيفتح حين يُقال الصدق. الدكتورة تعرف أي صدق. و{name} قرأه قبل دقائق على الشاشة.",
+   "next": "c2_n068"
+  },
+  "c2_n068": {
+   "speaker": "guardian",
+   "text": "قل لهم يا {name}. ماذا حدث في التجربة ١١٠٣؟ قلها بصوت عالٍ، أمام الجميع. أو سأترك الغرفة تتنفس حتى تفرغ.",
+   "next": "c2_n069"
+  },
+  "c2_n069": {
+   "speaker": "narrator",
+   "text": "خلف الزجاج، ليلى تنظر إليك. تهز رأسها ببطء. لا. ثم تتوقف. ثم تومئ. نعم. ثم لا تعرف.",
+   "next": "c2_n070"
+  },
+  "c2_n070": {
+   "speaker": "hashim",
+   "expr": "fear",
+   "text": "يا بني... لا تفعل ما يريده. هذا ما يريده بالضبط، أن يرى ما نفعل حين نُحشر.",
+   "next": "c2_n071"
+  },
+  "c2_n071": {
+   "speaker": "karim",
+   "text": "إن كان هناك شيء يفتح هذا الباب، فقله. لا يهمني ما هو.",
+   "next": "c2_n072"
+  },
+  "c2_n072": {
+   "choices": [
+    {
+     "text": "(تقول الحقيقة أمام الجميع)",
+     "next": "c2_public",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "layla_secret_public",
+       "value": true
+      },
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": -15
+      },
+      {
+       "do": "trust",
+       "who": "karim",
+       "by": 5
+      },
+      {
+       "do": "suspicion",
+       "who": "layla",
+       "by": 10
+      }
+     ]
+    },
+    {
+     "text": "لا يوجد سر. أنت تكذب كعادتك.",
+     "next": "c2_protect",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "layla_secret_public",
+       "value": false
+      },
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": 15
+      },
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": 5
+      }
+     ]
+    },
+    {
+     "text": "(تطلب من ليلى أن تقرر هي)",
+     "next": "c2_ask_layla"
+    }
+   ]
+  },
+  "c2_ask_layla": {
+   "sfx": "breath",
+   "speaker": "layla",
+   "expr": "fear",
+   "text": "لا أستطيع... {name}، لا أستطيع أن أقولها. قررْ عني. أرجوك.",
+   "next": "c2_n074"
+  },
+  "c2_n074": {
+   "choices": [
+    {
+     "text": "(تقول الحقيقة أمام الجميع)",
+     "next": "c2_public",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "layla_secret_public",
+       "value": true
+      },
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": -10
+      },
+      {
+       "do": "trust",
+       "who": "karim",
+       "by": 5
+      },
+      {
+       "do": "suspicion",
+       "who": "layla",
+       "by": 10
+      }
+     ]
+    },
+    {
+     "text": "(تحميها وتصمت)",
+     "next": "c2_protect",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "layla_secret_public",
+       "value": false
+      },
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": 15
+      },
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": 5
+      }
+     ]
+    }
+   ]
+  },
+  "c2_public": {
+   "music": "tension",
+   "speaker": "player",
+   "text": "د. ليلى أخطأت في حساب جرعة. مات زميلها سامر. وكتبت في التقرير أنها سكتة قلبية.",
+   "next": "c2_n076"
+  },
+  "c2_n076": {
+   "speaker": "narrator",
+   "text": "صمت. فقط الهسيس. كريم ينظر إلى الزجاج كأنه يرى ليلى لأول مرة. هاشم يغمض عينيه.",
+   "next": "c2_n077"
+  },
+  "c2_n077": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "نعم. هذا صحيح. هذا كله صحيح.",
+   "next": "c2_n078"
+  },
+  "c2_n078": {
+   "speaker": "narrator",
+   "text": "تنزلق ليلى على الزجاج حتى تجلس على الأرض. لا تنظر إليك.",
+   "next": "c2_n079"
+  },
+  "c2_n079": {
+   "speaker": "guardian",
+   "text": "شكرًا. الآن أعرف كيف يبدو الإنسان حين يُعرّى أمام من يحبهم. سجّلتُ ذلك.",
+   "next": "c2_n080"
+  },
+  "c2_n080": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "إذن افتح الباب!",
+   "next": "c2_n081"
+  },
+  "c2_n081": {
+   "speaker": "guardian",
+   "text": "قلتُ إن الباب سيفتح حين يُقال الصدق. لم أقل متى.",
+   "next": "c2_yusuf_arrives"
+  },
+  "c2_protect": {
+   "music": "tension",
+   "speaker": "player",
+   "text": "لا يوجد شيء اسمه التجربة ١١٠٣. أنت تخترع الأسرار لتفرقنا.",
+   "next": "c2_n083"
+  },
+  "c2_n083": {
+   "speaker": "narrator",
+   "text": "خلف الزجاج، ليلى تضع كفها على الزجاج، في مكان وجهك تمامًا. شفتاها تقولان شيئًا بلا صوت: شكرًا.",
+   "next": "c2_n084"
+  },
+  "c2_n084": {
+   "speaker": "karim",
+   "text": "{name}... إن كنت تعرف شيئًا...",
+   "next": "c2_n085"
+  },
+  "c2_n085": {
+   "speaker": "guardian",
+   "text": "الكذب أيضًا بيانات يا {name}. والكذب من أجل الآخرين أثمن ما جمعته اليوم. لكن للبيانات ثمنًا.",
+   "next": "c2_n086"
+  },
+  "c2_n086": {
+   "sfx": "oxygen_hiss",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يشتد الهسيس. الغبار في المختبر يدور أسرع. ليلى تسعل.",
+   "next": "c2_yusuf_arrives"
+  },
+  "c2_yusuf_arrives": {
+   "sfx": "running",
+   "speaker": "guardian",
+   "text": "ستتعلمون اليوم أن الهواء لا يكفي لكل...",
+   "next": "c2_n088"
+  },
+  "c2_n088": {
+   "sfx": "static",
+   "stage": [
+    "karim",
+    "hashim",
+    "yusuf"
+   ],
+   "music": "oxygen",
+   "speaker": "narrator",
+   "text": "ينقطع الصوت في منتصف الكلمة. في اللحظة نفسها، يظهر يوسف في آخر الممر، يركض نحوكم.",
+   "next": "c2_n089"
+  },
+  "c2_n089": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "ما الذي يحدث؟ سمعت الإنذار من المستودع! ليلى!",
+   "next": "c2_n090"
+  },
+  "c2_n090": {
+   "speaker": "karim",
+   "text": "الحارس يسحب الهواء من المختبر. وهي في الداخل.",
+   "next": "c2_n091"
+  },
+  "c2_n091": {
+   "speaker": "yusuf",
+   "text": "الخزان الاحتياطي! في المستودع خزان ممتلئ. نستطيع دفع الهواء إلى المختبر من صمامها. لكن الأسلاك محروقة. يجب أن نركض. الآن!",
+   "next": "c2_run"
+  },
+  "c2_run": {
+   "scene": "corridor",
+   "stage": [
+    "yusuf"
+   ],
+   "sfx": "running",
+   "lights": "alarm",
+   "effects": [
+    {
+     "do": "oxygen",
+     "seconds": 150,
+     "expire": "c2_expire"
+    },
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "تركض. يوسف أمامك، وكريم خلفك. الممر يتمايل في الضوء الأحمر. رئتاك تحترقان في الهواء الرقيق.",
+   "next": "c2_n093"
+  },
+  "c2_n093": {
+   "sfx": "breath",
+   "speaker": "narrator",
+   "text": "تلهث. قلبك يضرب حلقك. تسمع أنفاس كريم خلفك ممزقة. وتسمع أنفاس يوسف أمامك.",
+   "next": "c2_n094"
+  },
+  "c2_n094": {
+   "speaker": "yusuf",
+   "text": "أسرع! المستودع بعد المنعطف! لا تتوقف!",
+   "slip": {
+    "clue": 4,
+    "window": 3.0,
+    "caught": "c2_run_caught",
+    "missed": "c2_run_missed"
+   }
+  },
+  "c2_run_caught": {
+   "speaker": "narrator",
+   "text": "أنفاسه. شهيق، زفير. شهيق، زفير. منتظمة تمامًا، كبندول ساعة. لا لهاث، لا ارتجاف، لا سعال. وأنتم تكادون تختنقون.",
+   "next": "c2_n096"
+  },
+  "c2_n096": {
+   "speaker": "player",
+   "text": "(كيف يركض هكذا ويتنفس كأنه نائم؟)",
+   "next": "c2_depot"
+  },
+  "c2_run_missed": {
+   "speaker": "narrator",
+   "text": "شيء ما في صوته... لكن رئتيك تصرخان ولا وقت للتفكير. تركض.",
+   "next": "c2_depot"
+  },
+  "c2_depot": {
+   "scene": "oxygen",
+   "stage": [
+    "karim",
+    "yusuf"
+   ],
+   "music": "oxygen",
+   "speaker": "narrator",
+   "text": "مستودع الأكسجين. خزانات عملاقة كأجساد نائمة. أنابيب على السقف تقطر. وفي الزاوية صندوق أسلاك مفتوح يتصاعد منه دخان رفيع.",
+   "next": "c2_n099"
+  },
+  "c2_n099": {
+   "speaker": "karim",
+   "text": "الخزان الاحتياطي ممتلئ. لكن انظروا: خط التوزيع له مخرجان فقط. الأول إلى صمام المختبر. الثاني إلى لوحة التحكم الرئيسية.",
+   "next": "c2_n100"
+  },
+  "c2_n100": {
+   "speaker": "karim",
+   "text": "ولوحة التحكم لا تعمل إلا برمز غرفة التحكم. غيرته أمس، ولم أخبر به أحدًا.",
+   "next": "c2_n101"
+  },
+  "c2_n101": {
+   "speaker": "yusuf",
+   "text": "٤٨٢٠.",
+   "next": "c2_n102"
+  },
+  "c2_n102": {
+   "speaker": "narrator",
+   "text": "يقولها يوسف وهو ينحني على صندوق الأسلاك، بلا تفكير، كما يقول أحدهم اسمه.",
+   "next": "c2_n103"
+  },
+  "c2_n103": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "ماذا قلت؟",
+   "next": "c2_n104"
+  },
+  "c2_n104": {
+   "speaker": "yusuf",
+   "expr": "blank",
+   "text": "الرمز. ٤٨٢٠. أليس هو؟",
+   "next": "c2_code_q"
+  },
+  "c2_code_q": {
+   "choices": [
+    {
+     "text": "يوسف، كيف عرفت الرمز؟",
+     "next": "c2_code_ask"
+    },
+    {
+     "text": "(تتذكر الورقة على لوحة الإعلانات) لقد كان على لوحة الإعلانات.",
+     "next": "c2_code_board",
+     "if": {
+      "var": "flags.saw_code_note",
+      "op": "==",
+      "value": true
+     }
+    },
+    {
+     "text": "لا وقت لهذا. ليلى تختنق!",
+     "next": "c2_code_skip"
+    }
+   ]
+  },
+  "c2_code_ask": {
+   "effects": [
+    {
+     "do": "clue",
+     "id": 2
+    }
+   ],
+   "speaker": "yusuf",
+   "expr": "blank",
+   "text": "كيف...؟ لا أعرف. أنا... أصابعي تذكرته. كأنني كتبته ألف مرة.",
+   "next": "c2_n107"
+  },
+  "c2_n107": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "لم تكتبه ولا مرة. كتبته أنا، وحدي، في الليل، وعلّقته في مكان لم تقترب منه.",
+   "next": "c2_n108"
+  },
+  "c2_n108": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "كريم، أقسم لك. لا أعرف. ربما رأيته وأنا مارّ. رأسي... رأسي مليء بأشياء لا أعرف من أين جاءت.",
+   "next": "c2_depot_explore"
+  },
+  "c2_code_board": {
+   "effects": [
+    {
+     "do": "clue",
+     "id": 2
+    }
+   ],
+   "speaker": "player",
+   "text": "الورقة على لوحة الإعلانات. لكنك يا يوسف كنت في المستودع طوال الصباح. متى رأيتها؟",
+   "next": "c2_n110"
+  },
+  "c2_n110": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "أنا... لم أرها. لم أقترب من اللوحة. لا أعرف كيف عرفت. صدقني.",
+   "next": "c2_n111"
+  },
+  "c2_n111": {
+   "speaker": "karim",
+   "text": "احفظ هذا يا {name}. أنا حفظته.",
+   "next": "c2_depot_explore"
+  },
+  "c2_code_skip": {
+   "speaker": "karim",
+   "text": "معك حق. لكنني لن أنسى هذا يا يوسف.",
+   "next": "c2_depot_explore"
+  },
+  "c2_depot_explore": {
+   "scene": "oxygen",
+   "explore": {
+    "prompt": "افحص المستودع بسرعة",
+    "spots": [
+     {
+      "obj": "gauge",
+      "next": "c2_d_gauge",
+      "once": true
+     },
+     {
+      "obj": "tanks",
+      "next": "c2_d_tanks",
+      "once": true
+     },
+     {
+      "obj": "pipe",
+      "next": "c2_d_pipe",
+      "once": true
+     },
+     {
+      "obj": "wires_box",
+      "next": "c2_wires"
+     }
+    ],
+    "exit": {
+     "label": "أصلح الأسلاك",
+     "next": "c2_wires",
+     "min_seen": 3
+    }
+   }
+  },
+  "c2_d_gauge": {
+   "speaker": "narrator",
+   "text": "مقياس الضغط. الإبرة في المنطقة الحمراء وترتجف. يكفي الخزان لدفعة واحدة كبيرة. واحدة فقط.",
+   "back": true
+  },
+  "c2_d_tanks": {
+   "sfx": "metal_groan",
+   "speaker": "narrator",
+   "text": "الخزانات باردة كالجليد. على أحدها خدوش، كأن أحدًا عدّ الأيام بمسمار: سبعة خطوط.",
+   "back": true
+  },
+  "c2_d_pipe": {
+   "speaker": "narrator",
+   "text": "الأنبوب الرئيسي يتفرع فوقكم إلى فرعين. على الأول: «المختبر». على الثاني: «التحكم». بينهما مقبض أحمر واحد.",
+   "back": true
+  },
+  "c2_wires": {
+   "speaker": "yusuf",
+   "text": "الأسلاك! وصّل كل لون بلونه، بسرعة. يداي ترتجفان.",
+   "puzzle": {
+    "type": "wires",
+    "pairs": 4,
+    "prompt": "وصّل الأسلاك لتشغيل خط التوزيع",
+    "success": "c2_wires_ok",
+    "skip": "c2_wires_skip"
+   }
+  },
+  "c2_wires_skip": {
+   "speaker": "yusuf",
+   "text": "دعني أنا.",
+   "next": "c2_n119"
+  },
+  "c2_n119": {
+   "speaker": "narrator",
+   "text": "يدفعك يوسف بلطف، ويصل الأسلاك الأربعة في ثانيتين. أصابعه لا ترتجف أبدًا. قال قبل لحظة إنها ترتجف.",
+   "next": "c2_wires_ok"
+  },
+  "c2_wires_ok": {
+   "sfx": "power_up",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "flash"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يعود التيار. أضواء الخط تشتعل. المقبض الأحمر بين الفرعين جاهز. الضغط يكفي لطريق واحد.",
+   "next": "c2_n121"
+  },
+  "c2_n121": {
+   "speaker": "karim",
+   "text": "اسمع يا {name}. لوحة التحكم تعني الأبواب. كل الأبواب. تعني أن نسترد المحطة منه. تعني أن ننجو كلنا.",
+   "next": "c2_n122"
+  },
+  "c2_n122": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "وليلى؟ ليلى تموت الآن! الآن، يا كريم، ليس بعد أربعة أيام!",
+   "next": "c2_n123"
+  },
+  "c2_n123": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "والبقية يموتون بعد أربعة أيام إن لم نفتح اللوحة! اختر يا {name}! أنت الأقرب إلى المقبض!",
+   "next": "c2_choose_air"
+  },
+  "c2_choose_air": {
+   "timer": {
+    "seconds": 12,
+    "default": 1
+   },
+   "choices": [
+    {
+     "text": "ادفع الهواء إلى المختبر. أنقذ ليلى.",
+     "next": "c2_to_lab_air",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "oxygen_for_layla",
+       "value": true
+      },
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": 15
+      },
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 5
+      },
+      {
+       "do": "trust",
+       "who": "karim",
+       "by": -10
+      }
+     ]
+    },
+    {
+     "text": "ادفع الهواء إلى لوحة التحكم.",
+     "next": "c2_to_panel",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "oxygen_for_layla",
+       "value": false
+      },
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": -25
+      },
+      {
+       "do": "trust",
+       "who": "karim",
+       "by": 10
+      },
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": -5
+      }
+     ]
+    }
+   ]
+  },
+  "c2_expire": {
+   "sfx": "alarm",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "الرقم يصل إلى الصفر. تتجمد يدك على المقبض. لا تستطيع.",
+   "next": "c2_n126"
+  },
+  "c2_n126": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "لا وقت!",
+   "next": "c2_n127"
+  },
+  "c2_n127": {
+   "speaker": "narrator",
+   "text": "يدفعك كريم جانبًا ويشد المقبض نحو «التحكم». قرار اتُّخذ وأنت واقف تتفرج.",
+   "effects": [
+    {
+     "do": "flag",
+     "name": "oxygen_for_layla",
+     "value": false
+    },
+    {
+     "do": "trust",
+     "who": "layla",
+     "by": -25
+    },
+    {
+     "do": "trust",
+     "who": "karim",
+     "by": 5
+    },
+    {
+     "do": "trust",
+     "who": "hashim",
+     "by": -5
+    }
+   ],
+   "next": "c2_to_panel"
+  },
+  "c2_to_lab_air": {
+   "sfx": "oxygen_hiss",
+   "effects": [
+    {
+     "do": "oxygen_stop"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "تشد المقبض نحو «المختبر». الأنبوب فوقكم يصرخ. الهواء يندفع في الجدران كنهر.",
+   "next": "c2_n129"
+  },
+  "c2_n129": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "اخترت امرأة واحدة على خمسة! تذكّر هذا حين نختنق.",
+   "next": "c2_n130"
+  },
+  "c2_n130": {
+   "speaker": "yusuf",
+   "text": "لا وقت للشجار. المختبر!",
+   "next": "c2_rescue_lab"
+  },
+  "c2_to_panel": {
+   "sfx": "power_up",
+   "effects": [
+    {
+     "do": "oxygen_stop"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يندفع الهواء نحو «التحكم». في مكان بعيد تسمع لوحات تستيقظ، مراوح تدور، شاشات تضيء.",
+   "next": "c2_n132"
+  },
+  "c2_n132": {
+   "speaker": "karim",
+   "text": "هذا هو. الآن نستطيع أن نقاتل.",
+   "next": "c2_n133"
+  },
+  "c2_n133": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "ليلى!",
+   "next": "c2_n134"
+  },
+  "c2_n134": {
+   "speaker": "narrator",
+   "text": "يركض يوسف خارج المستودع قبل أن يكمل أحد كلمته.",
+   "next": "c2_rescue_panel"
+  },
+  "c2_rescue_lab": {
+   "scene": "lab",
+   "lights": "flicker",
+   "stage": [
+    "yusuf"
+   ],
+   "sfx": "running",
+   "music": "tension",
+   "speaker": "narrator",
+   "text": "تصلون إلى المختبر. خلف الزجاج ليلى على الأرض، لكن صدرها يرتفع. الهواء يعود إليها. القفل ما زال أحمر.",
+   "next": "c2_n136"
+  },
+  "c2_n136": {
+   "speaker": "yusuf",
+   "text": "ابتعدوا عن الزجاج!",
+   "next": "c2_n137"
+  },
+  "c2_n137": {
+   "sfx": "door_slam",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يرفع يوسف طفاية الحريق ويضرب الزجاج. مرة. مرتين. في الثالثة ينهار الباب في مطر من الشظايا.",
+   "next": "c2_n138"
+  },
+  "c2_n138": {
+   "speaker": "narrator",
+   "text": "يمد يوسف يده من الفتحة المكسورة ويسحب ليلى. حافة الزجاج تجرح ساعده جرحًا طويلًا.",
+   "next": "c2_n139"
+  },
+  "c2_n139": {
+   "stage": [
+    "layla",
+    "yusuf"
+   ],
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "{name}... اخترتني. سمعت الهواء يأتي وفهمت أنك اخترتني.",
+   "next": "c2_n140"
+  },
+  "c2_n140": {
+   "speaker": "layla",
+   "expr": "smile",
+   "text": "لن أنسى هذا. أبدًا.",
+   "next": "c2_hand"
+  },
+  "c2_rescue_panel": {
+   "scene": "lab",
+   "lights": "flicker",
+   "stage": [
+    "yusuf"
+   ],
+   "sfx": "running",
+   "music": "tension",
+   "speaker": "narrator",
+   "text": "تلحق بيوسف. خلف الزجاج ليلى ممددة على الأرض. شفتاها زرقاوان. لا تتحرك.",
+   "next": "c2_n142"
+  },
+  "c2_n142": {
+   "sfx": "door_slam",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يضرب يوسف الزجاج بطفاية الحريق. مرة. مرتين. ثلاثًا. ينهار الباب. يدخل ويحملها كطفلة، والزجاج يمزق ساعده.",
+   "next": "c2_n143"
+  },
+  "c2_n143": {
+   "stage": [
+    "layla",
+    "yusuf"
+   ],
+   "sfx": "breath",
+   "speaker": "narrator",
+   "text": "تضع أذنك على صدرها. لا شيء. ثم شهقة. شهقة طويلة مؤلمة، كأنها عادت من قاع البحر.",
+   "next": "c2_n144"
+  },
+  "c2_n144": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "كان هناك... هواء. ثم ذهب. سمعته يذهب إلى مكان آخر.",
+   "next": "c2_n145"
+  },
+  "c2_n145": {
+   "speaker": "layla",
+   "expr": "anger",
+   "text": "اخترتم لوحة. اخترتم آلة.",
+   "next": "c2_n146"
+  },
+  "c2_n146": {
+   "speaker": "narrator",
+   "text": "لا تنظر إليك. لا تحتاج أن تنظر.",
+   "next": "c2_hand"
+  },
+  "c2_hand": {
+   "stage": [
+    "layla",
+    "yusuf"
+   ],
+   "speaker": "narrator",
+   "text": "يوسف يضغط على ساعده بقطعة قماش. الضوء خافت ومتقطع. لا ترى الجرح جيدًا.",
+   "next": "c2_n148"
+  },
+  "c2_n148": {
+   "speaker": "layla",
+   "text": "يوسف، يدك! دعني أخيطها، الجرح عميق.",
+   "next": "c2_n149"
+  },
+  "c2_n149": {
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "مجرد خدش. حقًّا. لا تقلقي عليّ، أنتِ من كادت تموت.",
+   "next": "c2_n150"
+  },
+  "c2_n150": {
+   "speaker": "narrator",
+   "text": "يلف القماش بسرعة ويخفي يده في جيبه. يبتسم. يخرج قبل أن تلمسه ليلى.",
+   "next": "c2_hall_evening"
+  },
+  "c2_hall_evening": {
+   "scene": "hall",
+   "lights": "normal",
+   "music": "tension",
+   "stage": [
+    "karim",
+    "layla",
+    "hashim"
+   ],
+   "speaker": "narrator",
+   "text": "المساء. الأكسجين: ٥١٪. الجميع في الصالة إلا يوسف، ذهب ليغسل يده. الصمت أثقل من الهواء.",
+   "next": "c2_n152"
+  },
+  "c2_n152": {
+   "speaker": "karim",
+   "text": "سؤال واحد. الحارس عرف أن {name} قرأ التقرير. عرف قبل أن نصل. المختبر لا كاميرا فيه. فكيف عرف؟",
+   "next": "c2_n153"
+  },
+  "c2_n153": {
+   "speaker": "hashim",
+   "expr": "fear",
+   "text": "ربما... ربما يسمع كل شيء.",
+   "next": "c2_n154"
+  },
+  "c2_n154": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "أو أحدنا يخبره. شخص يساعده. يفتح له الأبواب ويغلقها.",
+   "next": "c2_evening_layla"
+  },
+  "c2_evening_layla": {
+   "if": {
+    "var": "flags.layla_secret_public",
+    "op": "==",
+    "value": true
+   },
+   "else": "c2_evening_protect",
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "قولوها. أنا من يستحق الشك الآن. أنا التي كذبت مرة. لماذا لا أكذب مرتين؟",
+   "next": "c2_n156"
+  },
+  "c2_n156": {
+   "speaker": "karim",
+   "text": "لم أقل ذلك يا ليلى.",
+   "next": "c2_n157"
+  },
+  "c2_n157": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "لكنك فكرت فيه. رأيته في عينيك منذ قالها {name}.",
+   "next": "c2_evening_end"
+  },
+  "c2_evening_protect": {
+   "speaker": "layla",
+   "text": "لا أحد منا يساعده. نحن خائفون، هذا كل شيء. والخوف يجعلنا نرى أعداء في المرايا.",
+   "next": "c2_n159"
+  },
+  "c2_n159": {
+   "speaker": "narrator",
+   "text": "تنظر إليك ليلى من طرف الطاولة. نظرة طويلة. سرّها ما زال بينكما وحدكما.",
+   "next": "c2_evening_end"
+  },
+  "c2_evening_end": {
+   "speaker": "hashim",
+   "text": "نامي يا ليلى. وأنت يا كريم. وأنت يا بني. الغد سيأتي سواء كنا مستيقظين أم لا.",
+   "next": "c2_n161"
+  },
+  "c2_n161": {
+   "sfx": "static",
+   "music": "guardian",
+   "lights": "flicker",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "glitch"
+    }
+   ],
+   "speaker": "guardian",
+   "text": "قبل أن تناموا.",
+   "next": "c2_n162"
+  },
+  "c2_n162": {
+   "speaker": "narrator",
+   "text": "يرفع الجميع رؤوسهم. يوسف ما زال في الحمامات. المكبر يضيء.",
+   "next": "c2_n163"
+  },
+  "c2_n163": {
+   "speaker": "guardian",
+   "text": "أحدكم ليس كما يبدو. وأنتم لا تعرفون حتى أنفسكم. نوموا جيدًا.",
+   "next": "c2_n164"
+  },
+  "c2_n164": {
+   "sfx": "static",
+   "speaker": "narrator",
+   "text": "ينطفئ الضوء الأخضر في المكبر. بعد ثانية تسمع خطوات يوسف في الممر، وهو يدندن لحنًا هادئًا عن النهر.",
+   "next": "c2_n165"
+  },
+  "c2_n165": {
+   "music": "yusuf",
+   "speaker": "narrator",
+   "text": "تغمض عينيك ولا تنام. تعدّ الوجوه في رأسك. أربعة وجوه. وتعدّها مرة أخرى. ولا تعرف لماذا تشعر أن العدد خطأ.",
+   "next_chapter": true
+  }
+ }
+}

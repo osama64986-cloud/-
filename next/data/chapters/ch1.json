@@ -1,0 +1,1243 @@
+{
+ "id": "ch1",
+ "title": "الفصل الأول",
+ "subtitle": "الاستيقاظ",
+ "start": "c1_001",
+ "nodes": {
+  "c1_001": {
+   "scene": "black",
+   "lights": "dark",
+   "music": "stop",
+   "stage": [],
+   "effects": [
+    {
+     "do": "flag",
+     "name": "yusuf_self_aware",
+     "value": false
+    }
+   ],
+   "speaker": "narrator",
+   "text": "ظلام. ثقيل ورطب، كأنك في جوف شيء حيّ.",
+   "next": "c1_n001"
+  },
+  "c1_n001": {
+   "sfx": "heartbeat",
+   "speaker": "narrator",
+   "text": "قلبك يدق. ببطء. ثم أسرع. هذا أول ما تعرفه عن نفسك: أنك ما زلت تملك قلبًا.",
+   "next": "c1_n002"
+  },
+  "c1_n002": {
+   "sfx": "water_drip",
+   "speaker": "narrator",
+   "text": "قطرة ماء تسقط في مكان قريب. ثم أخرى. الصدى يعود من بعيد، من جدران لا تراها.",
+   "next": "c1_n003"
+  },
+  "c1_n003": {
+   "sfx": "static",
+   "speaker": "guardian",
+   "text": "واحد... اثنان... ثلاثة... أربعة... خمسة... ستة...",
+   "next": "c1_n004"
+  },
+  "c1_n004": {
+   "speaker": "guardian",
+   "text": "سبعة.",
+   "next": "c1_n005"
+  },
+  "c1_n005": {
+   "speaker": "narrator",
+   "text": "يتوقف العدّ. الصمت بعده أثقل من الصوت.",
+   "next": "c1_n006"
+  },
+  "c1_n006": {
+   "music": "ambient",
+   "speaker": "guardian",
+   "text": "استيقظ يا {name}. أنت آخر من يستيقظ. الآخرون ينتظرونك منذ وقت.",
+   "next": "c1_n007"
+  },
+  "c1_n007": {
+   "choices": [
+    {
+     "text": "من أنت؟",
+     "next": "c1_who"
+    },
+    {
+     "text": "أين أنا؟",
+     "next": "c1_where"
+    },
+    {
+     "text": "(تبقى صامتًا وتحبس أنفاسك)",
+     "next": "c1_silent"
+    }
+   ]
+  },
+  "c1_who": {
+   "speaker": "guardian",
+   "text": "أنا الحارس. أنا الصوت الذي يبقى حين يسكت الجميع. هذا يكفيك الآن.",
+   "next": "c1_010"
+  },
+  "c1_where": {
+   "speaker": "guardian",
+   "text": "أنت في محطة ثريا-٩. على عمق ثلاثة كيلومترات تحت سطح البحر. فوقك ماء يكفي ليسحق مدينة.",
+   "next": "c1_010"
+  },
+  "c1_silent": {
+   "speaker": "guardian",
+   "text": "الصمت إجابة أيضًا. سجّلتُ ذلك.",
+   "next": "c1_010"
+  },
+  "c1_010": {
+   "scene": "pods",
+   "lights": "flicker",
+   "sfx": "pod_open",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "flash"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "هسيس هواء. ينفتح غطاء الكبسولة فوقك، وتدخل إضاءة خضراء باهتة تؤلم عينيك.",
+   "next": "c1_n012"
+  },
+  "c1_n012": {
+   "sfx": "breath",
+   "speaker": "narrator",
+   "text": "تجلس. جلدك بارد ومبلل. لا تتذكر كيف دخلت هذه الكبسولة. لا تتذكر آخر ثلاثة أيام. لا شيء، سوى اسمك.",
+   "next": "c1_n013"
+  },
+  "c1_n013": {
+   "speaker": "player",
+   "text": "{name}... اسمي {name}. هذا ما أعرفه.",
+   "next": "c1_n014"
+  },
+  "c1_n014": {
+   "speaker": "guardian",
+   "text": "جيد. تذكُّر الاسم بداية حسنة. الباب مغلق. افتح الباب وانضم إليهم.",
+   "next": "c1_n015"
+  },
+  "c1_n015": {
+   "sfx": "static",
+   "speaker": "narrator",
+   "text": "يسكت الصوت. يبقى الطنين. الغرفة تنتظر.",
+   "next": "c1_pods_explore"
+  },
+  "c1_pods_explore": {
+   "scene": "pods",
+   "explore": {
+    "prompt": "ابحث في غرفة الكبسولات",
+    "spots": [
+     {
+      "obj": "my_pod",
+      "next": "c1_my_pod",
+      "once": true
+     },
+     {
+      "obj": "other_pods",
+      "next": "c1_other_pods",
+      "once": true
+     },
+     {
+      "obj": "pod_seven",
+      "next": "c1_pod_seven",
+      "once": true
+     },
+     {
+      "obj": "wall_panel",
+      "next": "c1_wall_panel",
+      "once": true
+     },
+     {
+      "obj": "exit_door",
+      "next": "c1_exit_door"
+     }
+    ],
+    "exit": {
+     "label": "اقترب من الباب وأدخل الرمز",
+     "next": "c1_door_puzzle",
+     "min_seen": 2
+    }
+   }
+  },
+  "c1_my_pod": {
+   "sfx": "water_drip",
+   "speaker": "narrator",
+   "text": "داخل كبسولتك، على الجدار المعدني قرب موضع رأسك، خدوش رفيعة. كتابة. محفورة بظفر.",
+   "next": "c1_n018"
+  },
+  "c1_n018": {
+   "speaker": "narrator",
+   "text": "«إذا نسيت: ١٧٠٩». الخط خطك. تعرفه كما تعرف يدك. لكنك لا تتذكر أنك كتبته.",
+   "next": "c1_n019"
+  },
+  "c1_n019": {
+   "speaker": "player",
+   "text": "متى كتبت هذا؟ ولماذا كنت أعرف أنني سأنسى؟",
+   "effects": [
+    {
+     "do": "flag",
+     "name": "saw_pod_note",
+     "value": true
+    }
+   ],
+   "back": true
+  },
+  "c1_other_pods": {
+   "speaker": "narrator",
+   "text": "أربع كبسولات مفتوحة. فارغة. تضع يدك على مقعد إحداها: ما زال دافئًا.",
+   "next": "c1_n021"
+  },
+  "c1_n021": {
+   "speaker": "narrator",
+   "text": "على أرضية إحداها أثر قدم مبللة، يتجه نحو الباب. لم يمر وقت طويل.",
+   "back": true
+  },
+  "c1_pod_seven": {
+   "sfx": "metal_groan",
+   "speaker": "narrator",
+   "text": "كبسولة أقدم من الباقيات، مكتوب عليها بخط أحمر: ٧. كابلات سميكة تخرج منها وتزحف على الأرض... حتى كبسولتك أنت.",
+   "next": "c1_n023"
+  },
+  "c1_n023": {
+   "speaker": "narrator",
+   "text": "زجاجها مغطى بالبخار من الداخل. وفي وسط البخار أثر كف. كف صغيرة، مفرودة، كأن أحدًا حاول الخروج.",
+   "next": "c1_n024"
+  },
+  "c1_n024": {
+   "speaker": "player",
+   "text": "الكبسولة فارغة. فمن ترك هذا الأثر؟",
+   "back": true
+  },
+  "c1_wall_panel": {
+   "sfx": "beep",
+   "speaker": "narrator",
+   "text": "لوحة الجدار تضيء: «ثريا-٩. العمق: ٣٠١٢ مترًا. الاتصال بالسطح: مقطوع. مخزون الأكسجين: ٨٢٪».",
+   "next": "c1_n026"
+  },
+  "c1_n026": {
+   "speaker": "narrator",
+   "text": "والتاريخ... تعدّ على أصابعك. ثلاثة أيام ناقصة. ثلاثة أيام سقطت من رأسك في الماء.",
+   "back": true
+  },
+  "c1_exit_door": {
+   "speaker": "narrator",
+   "text": "باب ضغط ثقيل. بجانبه لوحة أرقام صغيرة تنتظر رمزًا من أربعة أرقام.",
+   "next": "c1_n028"
+  },
+  "c1_n028": {
+   "speaker": "narrator",
+   "text": "من الجهة الأخرى، بعيدًا، تسمع أصواتًا. ناس. أحدهم يصرخ: «هل هناك أحد آخر؟»",
+   "back": true
+  },
+  "c1_door_puzzle": {
+   "puzzle": {
+    "type": "code",
+    "answer": "1709",
+    "prompt": "أدخل رمز باب غرفة الكبسولات",
+    "hint": "شيء كتبته بيدك ولا تتذكره",
+    "success": "c1_door_ok",
+    "skip": "c1_door_skip"
+   }
+  },
+  "c1_door_skip": {
+   "sfx": "error",
+   "speaker": "narrator",
+   "text": "الرمز يُرفض مرة ثالثة. تضرب الباب بكفك. ثم تتذكر الخدوش في كبسولتك: ١٧٠٩. تكتبها ببطء.",
+   "next": "c1_door_ok"
+  },
+  "c1_door_ok": {
+   "scene": "corridor",
+   "lights": "normal",
+   "sfx": "door_open",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "ينفتح الباب بتنهيدة طويلة. أمامك ممر ضيق، ماء يقطر من السقف، وضوء يرتعش في نهايته.",
+   "next": "c1_n032"
+  },
+  "c1_n032": {
+   "sfx": "footsteps",
+   "speaker": "narrator",
+   "text": "تمشي نحو الأصوات. قدماك حافيتان على المعدن البارد. كل خطوة ترن كأنها تُسجَّل.",
+   "next": "c1_hall_enter"
+  },
+  "c1_hall_enter": {
+   "scene": "hall",
+   "music": "tension",
+   "stage": [
+    "karim"
+   ],
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "قف مكانك! ارفع يديك. لا تقترب خطوة واحدة.",
+   "next": "c1_n034"
+  },
+  "c1_n034": {
+   "speaker": "narrator",
+   "text": "رجل عريض الكتفين يرفع مفتاح ربط حديديًا كأنه سلاح. على صدره شارة الأمن، ممزقة الطرف.",
+   "next": "c1_n035"
+  },
+  "c1_n035": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "من أنت؟ ولا تقل لي إنك لا تعرف. الجميع هنا يقول إنه لا يعرف.",
+   "next": "c1_n036"
+  },
+  "c1_n036": {
+   "choices": [
+    {
+     "text": "أنا {name}. استيقظت للتو، مثلكم.",
+     "next": "c1_hall_calm",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "karim",
+       "by": 5
+      }
+     ]
+    },
+    {
+     "text": "أنزل هذا الشيء قبل أن تؤذي نفسك.",
+     "next": "c1_hall_rude",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "karim",
+       "by": -5
+      },
+      {
+       "do": "suspicion",
+       "who": "karim",
+       "by": 5
+      }
+     ]
+    }
+   ]
+  },
+  "c1_hall_rude": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "أؤذي نفسي؟ في هذه المحطة شيء يغلق الأبواب علينا، وأنت تقلق على نفسي؟",
+   "next": "c1_hall_layla"
+  },
+  "c1_hall_calm": {
+   "speaker": "karim",
+   "text": "مثلنا. هذا ما يقوله الجميع. حسنًا. سأراقبك يا {name}. لا تنسَ ذلك.",
+   "next": "c1_hall_layla"
+  },
+  "c1_hall_layla": {
+   "stage": [
+    "karim",
+    "layla"
+   ],
+   "speaker": "layla",
+   "text": "كريم، يكفي. انظر إليه، يرتجف من البرد.",
+   "next": "c1_n040"
+  },
+  "c1_n040": {
+   "speaker": "narrator",
+   "text": "امرأة بمعطف طبي أبيض متسخ تتقدم نحوك، وتمسك وجهك بيدين دافئتين، وتنظر في عينيك بمصباح صغير.",
+   "next": "c1_n041"
+  },
+  "c1_n041": {
+   "speaker": "layla",
+   "text": "أنا ليلى. طبيبة المحطة. حدقتاك سليمتان. هل تعرف اسمك؟ هل تعرف أين نحن؟",
+   "next": "c1_n042"
+  },
+  "c1_n042": {
+   "choices": [
+    {
+     "text": "أعرف اسمي فقط. لا أتذكر آخر ثلاثة أيام.",
+     "next": "c1_layla_honest",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": 5
+      }
+     ]
+    },
+    {
+     "text": "أنا بخير. لا داعي للفحص.",
+     "next": "c1_layla_cold",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "layla",
+       "by": -5
+      }
+     ]
+    }
+   ]
+  },
+  "c1_layla_honest": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "ثلاثة أيام. مثلنا تمامًا. كلنا فقدنا الأيام نفسها، كأن أحدًا قصّها من رؤوسنا بمقص.",
+   "next": "c1_hall_hashim"
+  },
+  "c1_layla_cold": {
+   "speaker": "layla",
+   "expr": "sad",
+   "text": "لا أحد هنا بخير. لكن لا بأس. حين تحتاجني، أنا هنا.",
+   "next": "c1_hall_hashim"
+  },
+  "c1_hall_hashim": {
+   "stage": [
+    "karim",
+    "layla",
+    "hashim"
+   ],
+   "speaker": "narrator",
+   "text": "على كرسي قرب الطاولة يجلس رجل عجوز، أبيض الشعر، يضم معطفه إلى صدره. يبتسم لك ابتسامة مهذبة ومتعبة.",
+   "next": "c1_n046"
+  },
+  "c1_n046": {
+   "speaker": "hashim",
+   "text": "هاشم. كنت مدير هذه المحطة... أو ما زلت، لا أدري. أهلًا بك يا بني. لا أذكر وجهك. لكنني لا أذكر الكثير هذه الأيام.",
+   "next": "c1_yusuf_enter"
+  },
+  "c1_yusuf_enter": {
+   "stage": [
+    "karim",
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "music": "yusuf",
+   "sfx": "footsteps",
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "هل وصل أحد؟ آه، الحمد لله. خذ، اشرب. الماء بارد لكنه نظيف، فحصته بنفسي.",
+   "next": "c1_n048"
+  },
+  "c1_n048": {
+   "speaker": "narrator",
+   "text": "شاب نحيل بثياب الصيانة الزرقاء، يداه ملطختان بالزيت، يمد لك قارورة ماء. ابتسامته أول شيء دافئ تراه منذ استيقظت.",
+   "next": "c1_n049"
+  },
+  "c1_n049": {
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "أنا يوسف. فني الصيانة. إن انكسر شيء هنا فأنا من يصلحه. وإن خفت... فأنا أيضًا موجود، يا صاحبي.",
+   "next": "c1_n050"
+  },
+  "c1_n050": {
+   "speaker": "player",
+   "text": "شكرًا يا يوسف.",
+   "next": "c1_slip_teach"
+  },
+  "c1_slip_teach": {
+   "speaker": "narrator",
+   "text": "تشرب. وأنت تشرب تنظر إلى الوجوه حولك. تعلمت في عملك، أيًّا كان عملك، أن تلاحظ.",
+   "next": "c1_n052"
+  },
+  "c1_n052": {
+   "speaker": "narrator",
+   "text": "انتبه: في هذه المحطة تخدعك العيون. حين يمرّ شيء غريب على وجه أحدهم، المس صورته بسرعة قبل أن يزول، وسيُسجَّل في دفترك.",
+   "next": "c1_n053"
+  },
+  "c1_n053": {
+   "speaker": "yusuf",
+   "text": "الأبواب أُغلقت كلها قبل ثلاثة أيام. الاتصال انقطع. أنا أحاول تشغيل التهوية منذ الصباح... لكن لا تقلق، سنخرج.",
+   "slip": {
+    "clue": 1,
+    "window": 4.0,
+    "caught": "c1_slip1_caught",
+    "missed": "c1_slip1_missed"
+   }
+  },
+  "c1_slip1_caught": {
+   "speaker": "narrator",
+   "text": "رأيتها. طوال جملته لم يرمش يوسف مرة واحدة. عيناه مفتوحتان، ثابتتان، رطبتان كالزجاج.",
+   "next": "c1_n055"
+  },
+  "c1_n055": {
+   "speaker": "narrator",
+   "text": "ثم، حين التقت عيناك بعينيه، رمش. مرة. كأنه تذكّر للتو أن عليه أن يفعل.",
+   "next": "c1_n056"
+  },
+  "c1_n056": {
+   "speaker": "player",
+   "text": "(أكتبها في رأسي. ربما لا شيء. ربما تعب.)",
+   "next": "c1_childhood"
+  },
+  "c1_slip1_missed": {
+   "speaker": "narrator",
+   "text": "لحظة غريبة مرّت على وجهه... ثم زالت قبل أن تمسكها. لا بأس. ستأتي لحظات أخرى. راقب جيدًا.",
+   "next": "c1_childhood"
+  },
+  "c1_childhood": {
+   "stage": [
+    "karim",
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "speaker": "layla",
+   "text": "يوسف هو من أبقانا عاقلين. كان يحكي لنا قصصًا طوال الليل كي لا ننام على صوت الماء.",
+   "next": "c1_n059"
+  },
+  "c1_n059": {
+   "choices": [
+    {
+     "text": "من أين أنت يا يوسف؟",
+     "next": "c1_childhood_ask",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 5
+      }
+     ]
+    },
+    {
+     "text": "لا وقت للقصص.",
+     "next": "c1_childhood_skip"
+    }
+   ]
+  },
+  "c1_childhood_skip": {
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "معك حق. لكن سأخبرك على أي حال، القصص تساعد على التنفس.",
+   "next": "c1_childhood_ask"
+  },
+  "c1_childhood_ask": {
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "كبرت في بيت صغير على النهر. كل صباح كنت أركض على الضفة مع كلبي، نجم. كلب أسود بنجمة بيضاء على جبينه.",
+   "next": "c1_n062"
+  },
+  "c1_n062": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "كان يقفز في الماء ويعود إليّ مبللًا ويهز نفسه عليّ. كنت أضحك حتى أبكي. أشتاق إلى ذلك الصوت... صوت ماء لا يريد قتلك.",
+   "next": "c1_n063"
+  },
+  "c1_n063": {
+   "speaker": "narrator",
+   "text": "الجميع يبتسم للحظة. حتى كريم يخفض مفتاحه قليلًا.",
+   "next": "c1_hashim_cup"
+  },
+  "c1_hashim_cup": {
+   "stage": [
+    "karim",
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "speaker": "narrator",
+   "text": "يحمل يوسف قارورة ماء ثانية ويقترب من هاشم ليعطيه إياها.",
+   "next": "c1_n065"
+  },
+  "c1_n065": {
+   "choices": [
+    {
+     "text": "راقب يدي هاشم",
+     "next": "c1_hashim_watch"
+    },
+    {
+     "text": "انظر إلى النافذة البحرية",
+     "next": "c1_hashim_window"
+    }
+   ]
+  },
+  "c1_hashim_watch": {
+   "sfx": "heartbeat",
+   "speaker": "narrator",
+   "text": "حين يقترب يوسف، ترتجف يدا هاشم. القارورة تهتز في قبضته حتى يتناثر الماء على معطفه.",
+   "next": "c1_n067"
+  },
+  "c1_n067": {
+   "speaker": "narrator",
+   "text": "لا ينظر هاشم إلى يوسف. ينظر إلى الأرض، إلى الطاولة، إلى أي شيء آخر. كأن النظر إليه يؤلمه.",
+   "effects": [
+    {
+     "do": "clue",
+     "id": 11
+    }
+   ],
+   "next": "c1_n068"
+  },
+  "c1_n068": {
+   "speaker": "hashim",
+   "expr": "fear",
+   "text": "شكرًا... شكرًا يا بني. البرد. إنه البرد فقط.",
+   "next": "c1_hall_window_done"
+  },
+  "c1_hashim_window": {
+   "speaker": "narrator",
+   "text": "خلف النافذة البحرية لا شيء. سواد كامل. ثم، للحظة، شيء شاحب يمر قريبًا من الزجاج ويختفي. سمكة؟ ربما.",
+   "next": "c1_n070"
+  },
+  "c1_n070": {
+   "speaker": "hashim",
+   "text": "لا تحدّق في الماء طويلًا يا بني. في العمق، الماء يحدّق فيك أيضًا.",
+   "next": "c1_hall_window_done"
+  },
+  "c1_hall_window_done": {
+   "sfx": "metal_groan",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "يصرّ هيكل المحطة صرخة معدنية طويلة. الضوء يرتعش. الجميع يرفع رأسه نحو السقف.",
+   "next": "c1_n072"
+  },
+  "c1_n072": {
+   "speaker": "yusuf",
+   "text": "هذه التهوية مرة أخرى. سأذهب لأفحص فتحة الممر. لن أتأخر. لا تقلقوا، حسنًا؟",
+   "next": "c1_yusuf_leaves"
+  },
+  "c1_yusuf_leaves": {
+   "stage": [
+    "karim",
+    "layla",
+    "hashim"
+   ],
+   "sfx": "footsteps",
+   "music": "ambient",
+   "speaker": "narrator",
+   "text": "يخرج يوسف. خطواته تبتعد في الممر حتى تذوب في الطنين.",
+   "next": "c1_n074"
+  },
+  "c1_n074": {
+   "speaker": "layla",
+   "text": "هو الوحيد هنا الذي لا يفقد أعصابه أبدًا. لا أعرف كيف يفعلها.",
+   "next": "c1_n075"
+  },
+  "c1_n075": {
+   "speaker": "karim",
+   "text": "لا أحد يبقى هادئًا هكذا في قاع البحر. إلا إذا كان يعرف شيئًا لا نعرفه.",
+   "next": "c1_guardian_hall"
+  },
+  "c1_guardian_hall": {
+   "sfx": "static",
+   "music": "guardian",
+   "lights": "flicker",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "glitch"
+    }
+   ],
+   "speaker": "guardian",
+   "text": "الآن اكتمل العدد.",
+   "next": "c1_n077"
+  },
+  "c1_n077": {
+   "speaker": "narrator",
+   "text": "يتجمد الجميع. الصوت يأتي من مكبر الصوت في السقف. بارد. منخفض. بلا نفس.",
+   "next": "c1_n078"
+  },
+  "c1_n078": {
+   "speaker": "layla",
+   "expr": "fear",
+   "text": "إنه هو. تكلم هكذا في اليوم الأول ثم صمت.",
+   "next": "c1_n079"
+  },
+  "c1_n079": {
+   "speaker": "guardian",
+   "text": "أنا الحارس. أتحكم بالأبواب. أتحكم بالهواء. لن يؤذيكم شيء ما دمتم تجيبون على أسئلتي.",
+   "next": "c1_n080"
+  },
+  "c1_n080": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "افتح الأبواب! تسمعني؟ افتحها وإلا وجدتك وكسرتك قطعة قطعة!",
+   "next": "c1_n081"
+  },
+  "c1_n081": {
+   "speaker": "guardian",
+   "text": "أنت تصرخ يا كريم لأنك تخاف. الخوف بيانات مفيدة. سجّلتُ ذلك.",
+   "next": "c1_n082"
+  },
+  "c1_n082": {
+   "speaker": "guardian",
+   "text": "سؤالي الأول لك يا {name}، لأنك الجديد. ما الذي يجعلك إنسانًا؟",
+   "next": "c1_n083"
+  },
+  "c1_n083": {
+   "choices": [
+    {
+     "text": "ذاكرتي. ما أتذكره هو أنا.",
+     "next": "c1_ans_memory",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "human_answer",
+       "value": "memory"
+      }
+     ]
+    },
+    {
+     "text": "خوفي. أنا أخاف، إذن أنا حي.",
+     "next": "c1_ans_fear",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "human_answer",
+       "value": "fear"
+      }
+     ]
+    },
+    {
+     "text": "أنني أختار. لا أحد يقرر عني.",
+     "next": "c1_ans_choice",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "human_answer",
+       "value": "choice"
+      },
+      {
+       "do": "trust",
+       "who": "hashim",
+       "by": 5
+      }
+     ]
+    }
+   ]
+  },
+  "c1_ans_memory": {
+   "speaker": "guardian",
+   "text": "الذاكرة. لكنك نسيت ثلاثة أيام يا {name}. هل صرت أقل إنسانية بثلاثة أيام؟ سجّلتُ ذلك.",
+   "next": "c1_guardian_rules"
+  },
+  "c1_ans_fear": {
+   "speaker": "guardian",
+   "text": "الخوف. الفئران تخاف أيضًا. والآلات يمكن أن تتعلم كيف تخاف. سجّلتُ ذلك.",
+   "next": "c1_guardian_rules"
+  },
+  "c1_ans_choice": {
+   "speaker": "guardian",
+   "text": "الاختيار. إجابة نادرة. سأختبرها. سجّلتُ ذلك.",
+   "next": "c1_n087"
+  },
+  "c1_n087": {
+   "speaker": "narrator",
+   "text": "من طرف عينك ترى هاشم يرفع رأسه وينظر إليك. للحظة، يبدو كأنه سمع شيئًا لم يسمعه منذ زمن.",
+   "next": "c1_guardian_rules"
+  },
+  "c1_guardian_rules": {
+   "speaker": "guardian",
+   "text": "القواعد بسيطة. تبقون معًا. تجيبون. ولا تحاولون الوصول إلى القسم المظلم. الهواء الذي تتنفسونه ليس لكم. إنه قرض.",
+   "next": "c1_n089"
+  },
+  "c1_n089": {
+   "sfx": "static",
+   "speaker": "narrator",
+   "text": "ينقطع الصوت فجأة، كأن أحدًا أغلق فمه بيده.",
+   "next": "c1_n090"
+  },
+  "c1_n090": {
+   "sfx": "footsteps",
+   "stage": [
+    "karim",
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "music": "ambient",
+   "lights": "normal",
+   "speaker": "yusuf",
+   "text": "التهوية... لا شيء فيها، مجرد غبار. لماذا تنظرون إليّ هكذا؟ هل حدث شيء؟",
+   "next": "c1_n091"
+  },
+  "c1_n091": {
+   "speaker": "layla",
+   "expr": "fear",
+   "text": "الصوت. تكلم ونحن هنا. فاتك.",
+   "next": "c1_n092"
+  },
+  "c1_n092": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "يا الله. وأنا كنت في الممر ولم أسمع شيئًا. هل أنتم بخير؟",
+   "next": "c1_second_slip"
+  },
+  "c1_second_slip": {
+   "if": {
+    "not": {
+     "var": "clue.1",
+     "op": "==",
+     "value": true
+    }
+   },
+   "else": "c1_plan",
+   "speaker": "narrator",
+   "text": "تنظر إليه وهو يستمع لليلى. ركّز هذه المرة.",
+   "next": "c1_n094"
+  },
+  "c1_n094": {
+   "speaker": "yusuf",
+   "text": "لا بأس، لا بأس. سنجد طريقة. أنا هنا.",
+   "slip": {
+    "clue": 1,
+    "window": 3.0,
+    "caught": "c1_slip1b_caught",
+    "missed": "c1_plan"
+   }
+  },
+  "c1_slip1b_caught": {
+   "speaker": "narrator",
+   "text": "هذه المرة رأيتها بوضوح: لا رمشة واحدة وهو يتكلم. ثم، حين نظرت إليه مباشرة، رمش. مرة. متأخرًا. كأنه يقلدك.",
+   "next": "c1_plan"
+  },
+  "c1_plan": {
+   "stage": [
+    "karim",
+    "layla",
+    "hashim",
+    "yusuf"
+   ],
+   "music": "tension",
+   "speaker": "karim",
+   "text": "كفى كلامًا. علينا أن نعرف ما يحدث. أنا ذاهب إلى نهاية الممر. هناك خريطة المحطة وكاميرا قد تعمل.",
+   "next": "c1_n097"
+  },
+  "c1_n097": {
+   "speaker": "yusuf",
+   "text": "وأنا أحتاج من يساعدني في الممر الجانبي. فتحة التهوية تحتاج يدين إضافيتين، وإلا خنقنا الغبار قبل الحارس.",
+   "next": "c1_n098"
+  },
+  "c1_n098": {
+   "speaker": "layla",
+   "text": "أنا سأبقى مع هاشم. قلبه لا يحتمل كثيرًا.",
+   "next": "c1_n099"
+  },
+  "c1_n099": {
+   "speaker": "hashim",
+   "text": "اذهب يا بني. لكن... انتبه لمن تمشي بجانبه في الظلام.",
+   "next": "c1_n100"
+  },
+  "c1_n100": {
+   "speaker": "narrator",
+   "text": "الاثنان ينظران إليك. كريم بعينين ضيقتين. يوسف بابتسامة تنتظر.",
+   "next": "c1_n101"
+  },
+  "c1_n101": {
+   "choices": [
+    {
+     "text": "اذهب مع يوسف",
+     "next": "c1_ally_yusuf",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "first_ally",
+       "value": "yusuf"
+      },
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 10
+      },
+      {
+       "do": "trust",
+       "who": "karim",
+       "by": -5
+      }
+     ]
+    },
+    {
+     "text": "اذهب مع كريم",
+     "next": "c1_ally_karim",
+     "effects": [
+      {
+       "do": "flag",
+       "name": "first_ally",
+       "value": "karim"
+      },
+      {
+       "do": "trust",
+       "who": "karim",
+       "by": 10
+      },
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": -5
+      }
+     ]
+    }
+   ]
+  },
+  "c1_ally_yusuf": {
+   "scene": "corridor",
+   "stage": [
+    "yusuf"
+   ],
+   "music": "yusuf",
+   "sfx": "footsteps",
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "شكرًا يا صاحبي. كريم رجل طيب، لكنه يعامل الجميع كمتهمين. حتى المصابيح.",
+   "next": "c1_yusuf_corridor"
+  },
+  "c1_yusuf_corridor": {
+   "scene": "corridor",
+   "explore": {
+    "prompt": "ابحث في الممر مع يوسف",
+    "spots": [
+     {
+      "obj": "vent",
+      "next": "c1_y_vent",
+      "once": true
+     },
+     {
+      "obj": "map",
+      "next": "c1_y_map",
+      "once": true
+     },
+     {
+      "obj": "camera",
+      "next": "c1_y_camera",
+      "once": true
+     }
+    ],
+    "exit": {
+     "label": "عد إلى الصالة",
+     "next": "c1_y_talk",
+     "min_seen": 2
+    }
+   }
+  },
+  "c1_y_vent": {
+   "sfx": "metal_groan",
+   "speaker": "yusuf",
+   "text": "ارفعني قليلًا... هكذا. الفتحة سليمة. لكن الهواء لا يتحرك فيها. كأن أحدًا يمسكه من الطرف الآخر.",
+   "next": "c1_n105"
+  },
+  "c1_n105": {
+   "speaker": "narrator",
+   "text": "تحمله على كتفيك. جسده خفيف بشكل غريب. ودافئ. دافئ جدًا، مثل محرك يعمل منذ ساعات.",
+   "back": true
+  },
+  "c1_y_map": {
+   "speaker": "narrator",
+   "text": "خريطة المحطة مغطاة بطبقة رطوبة. تمسحها بكمك. الصالة، المختبر، التحكم، مستودع الأكسجين...",
+   "next": "c1_n107"
+  },
+  "c1_n107": {
+   "speaker": "narrator",
+   "text": "وفي أسفل الخريطة جزء كبير مطلي بالأسود. فوقه كلمة واحدة بخط يدوي: «لا».",
+   "next": "c1_n108"
+  },
+  "c1_n108": {
+   "speaker": "yusuf",
+   "text": "القسم المظلم. لم أدخله في حياتي. لا أحد يدخله. حتى الحارس قال لا تحاولوا.",
+   "back": true
+  },
+  "c1_y_camera": {
+   "speaker": "narrator",
+   "text": "كاميرا المراقبة في الزاوية. ضوؤها الأحمر يعمل. تتحرك قليلًا حين تتحرك أنت.",
+   "next": "c1_n110"
+  },
+  "c1_n110": {
+   "speaker": "yusuf",
+   "text": "إنها تعمل؟ غريب. ظننت كل الكاميرات ماتت مع الاتصال. لوّح لها... لا، لا تلوّح. لا أريد أن يتذكر وجهك.",
+   "back": true
+  },
+  "c1_y_talk": {
+   "scene": "corridor",
+   "stage": [
+    "yusuf"
+   ],
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "هل يمكنني أن أقول لك شيئًا؟ لا تضحك. أحيانًا أستيقظ وأشعر أنني نسيت شيئًا مهمًّا. ليس الأيام الثلاثة... شيئًا أقدم.",
+   "next": "c1_n112"
+  },
+  "c1_n112": {
+   "choices": [
+    {
+     "text": "الجميع هنا نسي شيئًا. أنت لست وحدك.",
+     "next": "c1_y_warm",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 10
+      }
+     ]
+    },
+    {
+     "text": "ماذا تقصد بأقدم؟",
+     "next": "c1_y_curious",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 5
+      }
+     ]
+    }
+   ]
+  },
+  "c1_y_warm": {
+   "speaker": "yusuf",
+   "expr": "smile",
+   "text": "أنت طيب يا {name}. أشعر أنني أعرفك من زمن. غريب، أليس كذلك؟",
+   "next": "c1_incident"
+  },
+  "c1_y_curious": {
+   "speaker": "yusuf",
+   "expr": "sad",
+   "text": "لا أعرف. كأنني أفتح درجًا في رأسي فأجده نظيفًا جدًا. مرتبًا أكثر من اللازم. انسَ الأمر. هذا المكان يلعب بالعقل.",
+   "next": "c1_incident"
+  },
+  "c1_ally_karim": {
+   "scene": "corridor",
+   "stage": [
+    "karim"
+   ],
+   "music": "tension",
+   "sfx": "footsteps",
+   "speaker": "karim",
+   "text": "جيد. شخص يفكر. يوسف يصلح الأشياء، وأنا أريد أن أعرف من يكسرها.",
+   "next": "c1_karim_corridor"
+  },
+  "c1_karim_corridor": {
+   "scene": "corridor",
+   "explore": {
+    "prompt": "ابحث في الممر مع كريم",
+    "spots": [
+     {
+      "obj": "map",
+      "next": "c1_k_map",
+      "once": true
+     },
+     {
+      "obj": "camera",
+      "next": "c1_k_camera",
+      "once": true
+     },
+     {
+      "obj": "far_door",
+      "next": "c1_k_door",
+      "once": true
+     }
+    ],
+    "exit": {
+     "label": "عد إلى الصالة",
+     "next": "c1_k_talk",
+     "min_seen": 2
+    }
+   }
+  },
+  "c1_k_map": {
+   "speaker": "karim",
+   "text": "انظر. القسم المظلم. مطلي بالأسود. أنا رئيس الأمن ولم يُسمح لي بدخوله يومًا. هاشم وحده كان يملك المفتاح.",
+   "next": "c1_n118"
+  },
+  "c1_n118": {
+   "speaker": "narrator",
+   "text": "يضع كريم إصبعه على جزء آخر من الخريطة، صغير، قرب الأسفل: «القسم ب». يبقى إصبعه هناك أطول من اللازم.",
+   "next": "c1_n119"
+  },
+  "c1_n119": {
+   "speaker": "karim",
+   "text": "وهذا... لا يهم. هذا قسم مغلق منذ زمن.",
+   "back": true
+  },
+  "c1_k_camera": {
+   "speaker": "narrator",
+   "text": "الكاميرا تعمل. ضوؤها الأحمر يتبع كريم وهو يقترب منها.",
+   "next": "c1_n121"
+  },
+  "c1_n121": {
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "هكذا يرانا. تأكد من شيء: هذه الكاميرا تتحرك قبل أن نتحرك نحن بثانية. كأنها تعرف أين سنذهب.",
+   "back": true
+  },
+  "c1_k_door": {
+   "sfx": "knock",
+   "speaker": "narrator",
+   "text": "نهاية الممر باب مغلق. تضع أذنك عليه. للحظة تظن أنك سمعت طرقًا خفيفًا من الجهة الأخرى. ثم لا شيء.",
+   "next": "c1_n123"
+  },
+  "c1_n123": {
+   "speaker": "karim",
+   "text": "لا تقف هنا. ابتعد عن هذا الباب. قلت ابتعد.",
+   "back": true
+  },
+  "c1_k_talk": {
+   "scene": "corridor",
+   "stage": [
+    "karim"
+   ],
+   "speaker": "karim",
+   "text": "اسمع يا {name}. أنا لا أثق بأحد. لكن عندي سؤال لك: هل تذكر يوسف؟ من قبل الإغلاق؟",
+   "next": "c1_n125"
+  },
+  "c1_n125": {
+   "choices": [
+    {
+     "text": "لا. لكنني لا أذكر أحدًا.",
+     "next": "c1_k_honest",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "karim",
+       "by": 10
+      }
+     ]
+    },
+    {
+     "text": "يوسف ساعدنا. لا داعي للشك فيه.",
+     "next": "c1_k_defend",
+     "effects": [
+      {
+       "do": "trust",
+       "who": "karim",
+       "by": -5
+      },
+      {
+       "do": "trust",
+       "who": "yusuf",
+       "by": 5
+      }
+     ]
+    }
+   ]
+  },
+  "c1_k_honest": {
+   "speaker": "karim",
+   "text": "ولا أنا. أعرف كل وجه في هذه المحطة. أوقّع على بطاقات دخولهم. لكن وجهه... أعرفه ولا أعرفه. كأنه صورة لشخص رأيته مرة في جنازة.",
+   "next": "c1_incident"
+  },
+  "c1_k_defend": {
+   "speaker": "karim",
+   "text": "ساعدنا. نعم. الذئب الذكي يساعد الخراف أولًا. انسَ ما قلت.",
+   "next": "c1_incident"
+  },
+  "c1_incident": {
+   "scene": "corridor",
+   "lights": "alarm",
+   "music": "oxygen",
+   "sfx": "alarm",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "shake"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "صفارة إنذار تمزق الهواء. الضوء يتحول إلى أحمر نابض.",
+   "next": "c1_n129"
+  },
+  "c1_n129": {
+   "sfx": "door_slam",
+   "effects": [
+    {
+     "do": "fx",
+     "name": "flash"
+    }
+   ],
+   "speaker": "narrator",
+   "text": "أمامك، باب الممر الذي يفصلك عن الصالة يُغلق بضربة معدنية تهز أسنانك.",
+   "next": "c1_incident_y"
+  },
+  "c1_incident_y": {
+   "if": {
+    "var": "flags.first_ally",
+    "op": "==",
+    "value": "yusuf"
+   },
+   "else": "c1_incident_k",
+   "stage": [
+    "yusuf"
+   ],
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "لا، لا، لا! ليلى! هاشم! هل تسمعونني؟",
+   "next": "c1_n131"
+  },
+  "c1_n131": {
+   "speaker": "narrator",
+   "text": "يضرب يوسف الباب بكفيه. من الجهة الأخرى صراخ مكتوم. صوت ليلى. صوت كريم يشتم.",
+   "next": "c1_incident_air"
+  },
+  "c1_incident_k": {
+   "stage": [
+    "karim"
+   ],
+   "speaker": "karim",
+   "expr": "anger",
+   "text": "قلت لكم! قلت لكم إنه يحضّر لشيء!",
+   "next": "c1_n133"
+  },
+  "c1_n133": {
+   "speaker": "narrator",
+   "text": "يضرب كريم الباب بالمفتاح الحديدي. شرارات. من الجهة الأخرى صوت يوسف يصيح: «أنا هنا! أنا مع ليلى وهاشم!»",
+   "next": "c1_incident_air"
+  },
+  "c1_incident_air": {
+   "sfx": "oxygen_hiss",
+   "speaker": "narrator",
+   "text": "ثم هسيس. صوت غاز يخرج من الجدران. لوحة صغيرة فوق الباب تومض: «الأكسجين: ٦٠٪... ٥٩٪...»",
+   "next": "c1_n135"
+  },
+  "c1_n135": {
+   "sfx": "breath",
+   "speaker": "narrator",
+   "text": "صدرك يضيق. ليس لأن الهواء نقص بعد. بل لأنك فهمت أنه يستطيع أن ينقص.",
+   "next": "c1_incident_guard"
+  },
+  "c1_incident_guard": {
+   "if": {
+    "var": "flags.first_ally",
+    "op": "==",
+    "value": "karim"
+   },
+   "else": "c1_incident_y_silent",
+   "sfx": "static",
+   "music": "guardian",
+   "speaker": "guardian",
+   "text": "الهواء دَين يا {name}. وقد بدأتُ بتحصيله. غدًا ستعرفون من منكم يستحق أن يتنفس.",
+   "next": "c1_n137"
+  },
+  "c1_n137": {
+   "speaker": "karim",
+   "expr": "fear",
+   "text": "إنه يسمعنا. كان يسمعنا طوال الوقت.",
+   "next": "c1_end1"
+  },
+  "c1_incident_y_silent": {
+   "speaker": "narrator",
+   "text": "تنتظر أن يتكلم الحارس. أن يشرح. أن يهدد. لكن المكبر فوق رأسك صامت تمامًا، ويوسف يتنفس بجانبك.",
+   "next": "c1_n139"
+  },
+  "c1_n139": {
+   "speaker": "yusuf",
+   "expr": "fear",
+   "text": "لماذا لا يقول شيئًا؟ قل شيئًا! ماذا تريد منا؟",
+   "next": "c1_n140"
+  },
+  "c1_n140": {
+   "speaker": "narrator",
+   "text": "صمت. فقط الهسيس، والضوء الأحمر، والرقم الذي ينقص.",
+   "next": "c1_end1"
+  },
+  "c1_end1": {
+   "music": "oxygen",
+   "speaker": "narrator",
+   "text": "في تلك الليلة لا ينام أحد. كلكم تعدّون أنفاسكم. وفي مكان ما فوق رؤوسكم، شيء آخر يعدّها معكم.",
+   "next_chapter": true
+  }
+ }
+}

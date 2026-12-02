@@ -1,0 +1,129 @@
+/* css/art.css — scene ambience, lights modes and fx for «مرآة» (visual builder).
+   Engine puts .lights-* and .fx-* on the scene container (the element that holds sceneSVG()).
+   Only transform / opacity are animated (cheap on phones). */
+
+.art-scene, .art-title, .art-portrait, .art-guardian { display: block; width: 100%; height: 100%; }
+.art-scene, .art-title { background: #010204; }
+
+/* ---------- ambient animation ---------- */
+.art-flick { animation: art-flick 7s steps(1, end) infinite; }
+.art-flick2 { animation-duration: 11s; animation-delay: -3s; }
+@keyframes art-flick {
+  0%, 100% { opacity: 1; }
+  41% { opacity: .55; } 42% { opacity: 1; } 43% { opacity: .35; } 44% { opacity: .95; }
+  78% { opacity: .8; } 79% { opacity: 1; }
+}
+.art-caustic { animation: art-caustic 9s ease-in-out infinite alternate; }
+@keyframes art-caustic {
+  0% { transform: translate(0, 0); opacity: var(--o, 1); }
+  50% { transform: translate(14px, 6px); }
+  100% { transform: translate(-10px, -4px); }
+}
+.art-drift { animation: art-drift 18s ease-in-out infinite alternate; }
+@keyframes art-drift { 0% { transform: translate(0, 0); } 100% { transform: translate(12px, -34px); } }
+.art-bubbles { animation: art-bubbles 8s linear infinite; }
+@keyframes art-bubbles {
+  0% { transform: translateY(40px); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(-260px); opacity: 0; }
+}
+.art-glow { animation: art-glow 4.5s ease-in-out infinite alternate; }
+@keyframes art-glow { 0% { opacity: 1; } 100% { opacity: .62; } }
+.art-blink { animation: art-blink 1.6s steps(1, end) infinite; }
+@keyframes art-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+.art-slowpulse { animation: art-glow 7s ease-in-out infinite alternate; }
+.art-sway { animation: art-sway 12s ease-in-out infinite alternate; }
+@keyframes art-sway { 0% { transform: translateX(-8px); } 100% { transform: translateX(8px); } }
+.art-waves { animation: art-waves 6s ease-in-out infinite alternate; }
+@keyframes art-waves { 0% { transform: translateX(0); } 100% { transform: translateX(-30px); } }
+.art-tremble { animation: art-tremble .32s linear infinite; }
+@keyframes art-tremble {
+  0%, 100% { transform: translate(0, 0); } 25% { transform: translate(.6px, -.4px); }
+  50% { transform: translate(-.5px, .3px); } 75% { transform: translate(.4px, .5px); }
+}
+.art-dim { filter: brightness(.45) saturate(.6); }
+
+/* ---------- guardian ---------- */
+.art-g-ring, .art-g-lens, .art-g-core, .art-g-halo, .art-g-wave { transform-box: fill-box; transform-origin: center; }
+.art-guardian-idle .art-g-core { animation: art-glow 3.5s ease-in-out infinite alternate; }
+.art-guardian-idle .art-g-halo { opacity: .55; }
+.art-guardian-speaking .art-g-ring { animation: art-g-ring .5s ease-in-out infinite alternate; }
+.art-guardian-speaking .art-g-core { animation: art-g-core .23s ease-in-out infinite alternate; }
+.art-guardian-speaking .art-g-halo { animation: art-glow .7s ease-in-out infinite alternate; }
+.art-g-wave { opacity: 0; animation: art-g-wave 1.5s ease-out infinite; }
+@keyframes art-g-ring { 0% { opacity: .15; transform: scale(1); } 100% { opacity: .9; transform: scale(1.03); } }
+@keyframes art-g-core { 0% { transform: scale(.8); } 100% { transform: scale(1.5); } }
+@keyframes art-g-wave { 0% { opacity: .6; transform: scale(.75); } 100% { opacity: 0; transform: scale(1.18); } }
+
+/* ---------- lights modes (class on the scene container) ---------- */
+.art-l { display: none; pointer-events: none; }
+.lights-alarm .art-l-alarm { display: inline; animation: art-alarm 1.4s ease-in-out infinite; }
+@keyframes art-alarm { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.lights-dark .art-l-dark { display: inline; }
+.lights-dark .art-flick, .lights-dark .art-glow { animation-play-state: paused; }
+.lights-flicker .art-l-flicker { display: inline; opacity: 0; animation: art-lflicker 3.1s steps(1, end) infinite; }
+@keyframes art-lflicker {
+  0%, 100% { opacity: 0; } 8% { opacity: .85; } 10% { opacity: 0; } 13% { opacity: .6; } 15% { opacity: 0; }
+  47% { opacity: .9; } 52% { opacity: 0; } 71% { opacity: .4; } 73% { opacity: 0; }
+}
+
+/* ---------- fx (class on the container; finite so a forgotten class is harmless) ---------- */
+.fx-shake { animation: art-shake .5s linear 1; }
+@keyframes art-shake {
+  0%, 100% { transform: translate(0, 0); } 10% { transform: translate(-10px, 4px); } 20% { transform: translate(9px, -6px); }
+  30% { transform: translate(-7px, -3px); } 40% { transform: translate(7px, 5px); } 50% { transform: translate(-5px, 2px); }
+  60% { transform: translate(4px, -3px); } 70% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); }
+}
+.art-fx-flash { opacity: 0; pointer-events: none; }
+.fx-flash .art-fx-flash { animation: art-flash .6s ease-out 1; }
+.fx-flash:not(:has(.art-fx-flash)) { animation: art-flash-f .6s ease-out 1; }
+@keyframes art-flash { 0% { opacity: .95; } 100% { opacity: 0; } }
+@keyframes art-flash-f { 0% { filter: brightness(3); } 100% { filter: none; } }
+
+.art-glitch-layer { display: none; pointer-events: none; }
+.fx-glitch .art-glitch-layer { display: inline; }
+.fx-glitch .art-glitch-r, .fx-glitch .art-glitch-b { mix-blend-mode: screen; opacity: .75; }
+.fx-glitch .art-glitch-r { animation: art-gl-r .7s steps(1, end) 1 forwards; }
+.fx-glitch .art-glitch-b { animation: art-gl-b .7s steps(1, end) 1 forwards; }
+.fx-glitch > svg, .fx-glitch.art-scene, .fx-glitch .art-portrait { animation: art-gl-main .7s steps(1, end) 1; }
+@keyframes art-gl-r {
+  0% { transform: translate(-14px, 0); clip-path: inset(10% 0 60% 0); }
+  15% { transform: translate(10px, 0); clip-path: inset(55% 0 20% 0); }
+  30% { transform: translate(-22px, 0); clip-path: inset(30% 0 45% 0); }
+  45% { transform: translate(6px, 0); clip-path: inset(0 0 80% 0); }
+  60% { transform: translate(-8px, 0); clip-path: inset(70% 0 5% 0); }
+  80% { transform: translate(-4px, 0); clip-path: inset(40% 0 40% 0); }
+  100% { transform: none; opacity: 0; clip-path: inset(0); }
+}
+@keyframes art-gl-b {
+  0% { transform: translate(14px, 0); clip-path: inset(50% 0 25% 0); }
+  15% { transform: translate(-12px, 0); clip-path: inset(5% 0 70% 0); }
+  30% { transform: translate(20px, 0); clip-path: inset(62% 0 12% 0); }
+  45% { transform: translate(-6px, 0); clip-path: inset(20% 0 55% 0); }
+  60% { transform: translate(9px, 0); clip-path: inset(80% 0 0 0); }
+  80% { transform: translate(4px, 0); clip-path: inset(35% 0 45% 0); }
+  100% { transform: none; opacity: 0; clip-path: inset(0); }
+}
+@keyframes art-gl-main {
+  0%, 100% { transform: none; } 20% { transform: translateX(4px) skewX(-2deg); } 40% { transform: translateX(-3px); }
+  60% { transform: translateX(2px) skewX(1deg); } 80% { transform: none; }
+}
+
+.fx-fade { animation: art-fade 1.2s ease-in-out 1; }
+@keyframes art-fade { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ---------- reduced motion: keep the mood, drop the movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .art-flick, .art-caustic, .art-drift, .art-bubbles, .art-glow, .art-blink, .art-slowpulse, .art-sway, .art-waves,
+  .art-tremble, .art-g-ring, .art-g-core, .art-g-halo, .art-g-wave { animation: none !important; }
+  .art-guardian-speaking .art-g-ring { opacity: .8; }
+  .art-guardian-speaking .art-g-wave { opacity: .25; }
+  .lights-alarm .art-l-alarm { animation: none; opacity: .7; }
+  .lights-flicker .art-l-flicker { animation: none; opacity: .35; }
+  .fx-shake, .fx-glitch > svg, .fx-glitch.art-scene, .fx-glitch .art-portrait { animation: none; }
+  .fx-glitch .art-glitch-r, .fx-glitch .art-glitch-b { animation: none; opacity: .35; transform: translateX(-4px); }
+  .fx-glitch .art-glitch-b { transform: translateX(4px); }
+  .fx-flash .art-fx-flash { animation-duration: .25s; }
+  .fx-fade { animation-duration: .6s; }
+}
